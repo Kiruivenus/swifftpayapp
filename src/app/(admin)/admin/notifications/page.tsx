@@ -252,14 +252,14 @@ export default function NotificationsPage() {
     return (
         <div className="space-y-8 animate-in fade-in duration-700 font-sans text-slate-300">
             {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1E2533] pb-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1F1F1F] pb-6">
                 <div>
                     <h2 className="text-3xl font-extrabold text-white tracking-tight">Communications Center</h2>
                     <p className="text-slate-400 mt-1">Multi-channel campaign broadcasting, user targeting, and automated alerts dashboard.</p>
                 </div>
                 <button
                     onClick={() => { fetchData(); fetchEstimate(); }}
-                    className="flex items-center gap-2 px-4 py-2.5 bg-[#0D1017] hover:bg-[#0D1017]/80 text-slate-400 hover:text-white border border-[#1E2533] rounded-xl transition-all text-xs font-bold uppercase tracking-wider"
+                    className="flex items-center gap-2 px-4 py-2.5 bg-[#0A0A0A] hover:bg-[#0A0A0A]/80 text-slate-400 hover:text-white border border-[#1F1F1F] rounded-xl transition-all text-xs font-bold uppercase tracking-wider"
                 >
                     <RefreshCw size={14} /> Refresh Data
                 </button>
@@ -278,8 +278,8 @@ export default function NotificationsPage() {
                 
                 {/* Left: Campaign Composer & Visual Analytics */}
                 <div className="lg:col-span-2 space-y-6">
-                    <div className="bg-[#0D1017] border border-[#1E2533] rounded-2xl p-6 md:p-8 shadow-2xl relative">
-                        <div className="flex items-center justify-between border-b border-[#1E2533] pb-4 mb-6">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-6 md:p-8 shadow-2xl relative">
+                        <div className="flex items-center justify-between border-b border-[#1F1F1F] pb-4 mb-6">
                             <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-3">
                                 <Megaphone className="text-primary-orange animate-pulse" size={20} />
                                 Campaign Composer
@@ -287,7 +287,7 @@ export default function NotificationsPage() {
                             <div className="flex items-center gap-2">
                                 <button
                                     onClick={() => setShowPreviewModal(true)}
-                                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#07090E] border border-[#1E2533] text-slate-400 hover:text-white rounded-lg text-xs font-bold transition-all"
+                                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#000000] border border-[#1F1F1F] text-slate-400 hover:text-white rounded-lg text-xs font-bold transition-all"
                                 >
                                     <Eye size={12} /> Preview Template
                                 </button>
@@ -302,7 +302,7 @@ export default function NotificationsPage() {
                                     <select
                                         value={scope}
                                         onChange={(e) => setScope(e.target.value)}
-                                        className="w-full appearance-none px-4 py-3 bg-[#07090E] border border-[#1E2533] rounded-xl text-white font-bold text-sm focus:outline-none focus:border-primary-orange cursor-pointer pr-10"
+                                        className="w-full appearance-none px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-white font-bold text-sm focus:outline-none focus:border-primary-orange cursor-pointer pr-10"
                                     >
                                         {AUDIENCE_SEGMENTS.map(seg => (
                                             <option key={seg.value} value={seg.value}>
@@ -317,17 +317,17 @@ export default function NotificationsPage() {
                             {/* Dynamic delivery channels */}
                             <div className="space-y-2">
                                 <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest pl-0.5">Delivery Channels</label>
-                                <div className="flex flex-wrap gap-6 bg-[#07090E] p-4 border border-[#1E2533] rounded-xl">
+                                <div className="flex flex-wrap gap-6 bg-[#000000] p-4 border border-[#1F1F1F] rounded-xl">
                                     <ChannelToggle icon={<Smartphone size={16} />} label="Push Notifications" active={channels.push} onClick={() => setChannels({ ...channels, push: !channels.push })} />
-                                    <div className="w-px h-8 bg-[#1E2533] hidden sm:block" />
+                                    <div className="w-px h-8 bg-[#141414] hidden sm:block" />
                                     <ChannelToggle icon={<Mail size={16} />} label="Email Templates" active={channels.email} onClick={() => setChannels({ ...channels, email: !channels.email })} />
-                                    <div className="w-px h-8 bg-[#1E2533] hidden sm:block" />
+                                    <div className="w-px h-8 bg-[#141414] hidden sm:block" />
                                     <ChannelToggle icon={<Bell size={16} />} label="In-App Feed" active={channels.inApp} onClick={() => setChannels({ ...channels, inApp: !channels.inApp })} />
                                 </div>
                             </div>
 
                             {/* Message inputs */}
-                            <div className="space-y-4 pt-4 border-t border-[#1E2533]">
+                            <div className="space-y-4 pt-4 border-t border-[#1F1F1F]">
                                 <div className="space-y-2">
                                     <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest pl-0.5">Notification Title</label>
                                     <input
@@ -335,14 +335,14 @@ export default function NotificationsPage() {
                                         value={title}
                                         onChange={(e) => setTitle(e.target.value)}
                                         placeholder="e.g. System Security Update"
-                                        className="w-full px-4 py-3 bg-[#07090E] border border-[#1E2533] rounded-xl text-white placeholder:text-slate-600 focus:outline-none focus:border-primary-orange text-sm font-semibold"
+                                        className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-white placeholder:text-slate-600 focus:outline-none focus:border-primary-orange text-sm font-semibold"
                                     />
                                 </div>
 
                                 <div className="space-y-2">
                                     <div className="flex justify-between items-center px-0.5">
                                         <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Message Body</label>
-                                        <div className="flex items-center gap-1 bg-[#07090E] border border-[#1E2533] rounded-lg p-0.5">
+                                        <div className="flex items-center gap-1 bg-[#000000] border border-[#1F1F1F] rounded-lg p-0.5">
                                             <FormatBtn label="B" onClick={() => insertFormatting('bold')} />
                                             <FormatBtn label="I" onClick={() => insertFormatting('italic')} />
                                             <FormatBtn label="&lt;/&gt;" onClick={() => insertFormatting('code')} />
@@ -355,22 +355,22 @@ export default function NotificationsPage() {
                                         value={body}
                                         onChange={(e) => setBody(e.target.value)}
                                         placeholder="Enter markdown or plain text campaign messages..."
-                                        className="w-full px-4 py-3 bg-[#07090E] border border-[#1E2533] rounded-xl text-white placeholder:text-slate-600 focus:outline-none focus:border-primary-orange text-sm font-medium resize-none font-sans"
+                                        className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-white placeholder:text-slate-600 focus:outline-none focus:border-primary-orange text-sm font-medium resize-none font-sans"
                                     />
                                 </div>
                             </div>
 
                             {/* Delivery Options & Dispatch settings */}
-                            <div className="space-y-4 pt-4 border-t border-[#1E2533]">
+                            <div className="space-y-4 pt-4 border-t border-[#1F1F1F]">
                                 <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-                                    <div className="flex items-center gap-2 bg-[#07090E] border border-[#1E2533] rounded-xl p-1">
+                                    <div className="flex items-center gap-2 bg-[#000000] border border-[#1F1F1F] rounded-xl p-1">
                                         <ModeTab active={deliveryMode === 'now'} label="Send Now" onClick={() => setDeliveryMode('now')} />
                                         <ModeTab active={deliveryMode === 'draft'} label="Save Draft" onClick={() => setDeliveryMode('draft')} />
                                         <ModeTab active={deliveryMode === 'schedule'} label="Schedule" onClick={() => setDeliveryMode('schedule')} />
                                     </div>
 
                                     {deliveryMode === 'schedule' && (
-                                        <div className="flex items-center gap-2 bg-[#07090E] border border-[#1E2533] px-3 py-1.5 rounded-xl text-xs font-bold w-full sm:w-auto">
+                                        <div className="flex items-center gap-2 bg-[#000000] border border-[#1F1F1F] px-3 py-1.5 rounded-xl text-xs font-bold w-full sm:w-auto">
                                             <Calendar size={14} className="text-primary-orange" />
                                             <input
                                                 type="datetime-local"
@@ -384,8 +384,8 @@ export default function NotificationsPage() {
                             </div>
 
                             {/* Submit controls */}
-                            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#1E2533]">
-                                <div className="flex items-center gap-2 text-xs text-slate-500 font-bold bg-[#07090E] px-4 py-2.5 rounded-xl border border-[#1E2533] w-full sm:w-auto justify-center sm:justify-start">
+                            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#1F1F1F]">
+                                <div className="flex items-center gap-2 text-xs text-slate-500 font-bold bg-[#000000] px-4 py-2.5 rounded-xl border border-[#1F1F1F] w-full sm:w-auto justify-center sm:justify-start">
                                     {estimating ? <Loader2 className="animate-spin text-primary-orange" size={14} /> : <Users size={14} className="text-primary-orange" />}
                                     Target Audience: <span className="text-white font-mono">{typeof estimate === 'number' ? estimate.toLocaleString() : 'Calculating...'}</span> Users
                                 </div>
@@ -413,20 +413,20 @@ export default function NotificationsPage() {
                     </div>
 
                     {/* Chart Visualization Center */}
-                    <div className="bg-[#0D1017] border border-[#1E2533] rounded-2xl p-6 shadow-2xl">
-                        <div className="flex items-center justify-between border-b border-[#1E2533] pb-4 mb-6">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-6 shadow-2xl">
+                        <div className="flex items-center justify-between border-b border-[#1F1F1F] pb-4 mb-6">
                             <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-3">
                                 <TrendingUp className="text-primary-orange" size={20} />
                                 Delivery Analytics Graph
                             </h3>
-                            <div className="flex items-center gap-1 bg-[#07090E] border border-[#1E2533] rounded-lg p-0.5 text-[10px] font-black uppercase tracking-wider">
+                            <div className="flex items-center gap-1 bg-[#000000] border border-[#1F1F1F] rounded-lg p-0.5 text-[10px] font-black uppercase tracking-wider">
                                 <span className="px-2.5 py-1 bg-primary-orange text-white rounded">Weekly</span>
                                 <span className="px-2.5 py-1 text-slate-400 cursor-pointer">Monthly</span>
                             </div>
                         </div>
 
                         {/* Custom Visual SVG chart */}
-                        <div className="relative w-full h-[180px] bg-[#07090E]/40 border border-[#1E2533] rounded-xl p-4 flex flex-col justify-between">
+                        <div className="relative w-full h-[180px] bg-[#000000]/40 border border-[#1F1F1F] rounded-xl p-4 flex flex-col justify-between">
                             <div className="absolute top-4 left-4 flex gap-4 text-xs font-mono">
                                 <div className="flex items-center gap-1.5">
                                     <span className="w-2.5 h-2.5 rounded bg-primary-orange inline-block" />
@@ -451,9 +451,9 @@ export default function NotificationsPage() {
                                     </linearGradient>
                                 </defs>
                                 {/* Grid lines */}
-                                <line x1="0" y1="0" x2="600" y2="0" stroke="#1E2533" strokeDasharray="4 4" />
-                                <line x1="0" y1="50" x2="600" y2="50" stroke="#1E2533" strokeDasharray="4 4" />
-                                <line x1="0" y1="100" x2="600" y2="100" stroke="#1E2533" />
+                                <line x1="0" y1="0" x2="600" y2="0" stroke="#1F1F1F" strokeDasharray="4 4" />
+                                <line x1="0" y1="50" x2="600" y2="50" stroke="#1F1F1F" strokeDasharray="4 4" />
+                                <line x1="0" y1="100" x2="600" y2="100" stroke="#1F1F1F" />
                                 
                                 {/* Area and Lines paths */}
                                 <path d="M 0 80 Q 100 20 200 45 T 400 15 T 600 25 L 600 100 L 0 100 Z" fill="url(#deliveredGrad)" />
@@ -478,8 +478,8 @@ export default function NotificationsPage() {
 
                 {/* Right: Functional Settings Switched Dashboard */}
                 <div className="space-y-6">
-                    <div className="bg-[#0D1017] border border-[#1E2533] rounded-2xl p-6 shadow-2xl">
-                        <div className="border-b border-[#1E2533] pb-4 mb-6">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-6 shadow-2xl">
+                        <div className="border-b border-[#1F1F1F] pb-4 mb-6">
                             <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
                                 <Shield className="text-primary-orange" size={18} />
                                 Automated Alerts
@@ -493,20 +493,20 @@ export default function NotificationsPage() {
                             <TriggerToggle label="New Device Logged In" field="newDeviceLogin" settings={settings} onToggle={handleToggleSetting} />
                             <TriggerToggle label="Password Changed" field="passwordChanged" settings={settings} onToggle={handleToggleSetting} />
                             
-                            <div className="h-px bg-[#1E2533] my-2" />
+                            <div className="h-px bg-[#141414] my-2" />
                             
                             <TriggerToggle label="KYC Check Submitted" field="kycSubmitted" settings={settings} onToggle={handleToggleSetting} />
                             <TriggerToggle label="KYC Check Approved" field="kycApproved" settings={settings} onToggle={handleToggleSetting} />
                             <TriggerToggle label="KYC Check Rejected" field="kycRejected" settings={settings} onToggle={handleToggleSetting} />
                             
-                            <div className="h-px bg-[#1E2533] my-2" />
+                            <div className="h-px bg-[#141414] my-2" />
                             
                             <TriggerToggle label="Deposit Successful" field="depositSuccessful" settings={settings} onToggle={handleToggleSetting} />
                             <TriggerToggle label="Deposit Failed" field="depositFailed" settings={settings} onToggle={handleToggleSetting} />
                             <TriggerToggle label="Withdrawal Processed" field="withdrawalProcessed" settings={settings} onToggle={handleToggleSetting} />
                             <TriggerToggle label="Withdrawal Rejected" field="withdrawalRejected" settings={settings} onToggle={handleToggleSetting} />
                             
-                            <div className="h-px bg-[#1E2533] my-2" />
+                            <div className="h-px bg-[#141414] my-2" />
                             
                             <TriggerToggle label="Referral Reward Earned" field="referralReward" settings={settings} onToggle={handleToggleSetting} />
                             <TriggerToggle label="Account Suspended Alert" field="accountSuspended" settings={settings} onToggle={handleToggleSetting} />
@@ -529,8 +529,8 @@ export default function NotificationsPage() {
             </div>
 
             {/* Recent Campaigns Table */}
-            <div className="bg-[#0D1017] border border-[#1E2533] rounded-2xl overflow-hidden shadow-2xl">
-                <div className="p-6 border-b border-[#1E2533] flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl overflow-hidden shadow-2xl">
+                <div className="p-6 border-b border-[#1F1F1F] flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-3">
                         <History className="text-slate-500" size={18} />
                         Campaign Delivery Logs
@@ -544,7 +544,7 @@ export default function NotificationsPage() {
                                 placeholder="Search logs..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full pl-8 pr-3 py-1.5 bg-[#07090E] border border-[#1E2533] rounded-lg text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-primary-orange"
+                                className="w-full pl-8 pr-3 py-1.5 bg-[#000000] border border-[#1F1F1F] rounded-lg text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-primary-orange"
                             />
                         </div>
                         
@@ -552,7 +552,7 @@ export default function NotificationsPage() {
                             <select
                                 value={selectedSegmentFilter}
                                 onChange={(e) => setSelectedSegmentFilter(e.target.value)}
-                                className="w-full appearance-none pl-3 pr-8 py-1.5 bg-[#07090E] border border-[#1E2533] rounded-lg text-xs text-slate-400 font-bold uppercase tracking-wider cursor-pointer"
+                                className="w-full appearance-none pl-3 pr-8 py-1.5 bg-[#000000] border border-[#1F1F1F] rounded-lg text-xs text-slate-400 font-bold uppercase tracking-wider cursor-pointer"
                             >
                                 <option value="all">All Segments</option>
                                 {AUDIENCE_SEGMENTS.map(s => (
@@ -567,7 +567,7 @@ export default function NotificationsPage() {
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="bg-[#07090E]/50 border-b border-[#1E2533] text-[9px] font-black uppercase text-slate-500 tracking-widest font-sans">
+                            <tr className="bg-[#000000]/50 border-b border-[#1F1F1F] text-[9px] font-black uppercase text-slate-500 tracking-widest font-sans">
                                 <th className="px-6 py-4">Campaign Title</th>
                                 <th className="px-6 py-4">Audience</th>
                                 <th className="px-6 py-4">Channels</th>
@@ -578,7 +578,7 @@ export default function NotificationsPage() {
                                 <th className="px-6 py-4 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#1E2533] text-xs">
+                        <tbody className="divide-y divide-[#1F1F1F] text-xs">
                             {filteredBroadcasts.length === 0 ? (
                                 <tr>
                                     <td colSpan={8} className="px-6 py-12 text-center text-slate-500 italic">
@@ -597,7 +597,7 @@ export default function NotificationsPage() {
                                     if (b.channels?.inApp) channelsList.push('In-App');
 
                                     return (
-                                        <tr key={b._id} className="group hover:bg-[#07090E]/50 transition-colors duration-200">
+                                        <tr key={b._id} className="group hover:bg-[#000000]/50 transition-colors duration-200">
                                             <td className="px-6 py-4 font-bold text-white max-w-[200px] truncate">{b.title}</td>
                                             <td className="px-6 py-4 font-bold uppercase tracking-wider text-[10px] text-slate-400 font-sans">
                                                 {b.targetAudience?.scope?.replace('_', ' ')}
@@ -605,7 +605,7 @@ export default function NotificationsPage() {
                                             <td className="px-6 py-4 text-slate-400">
                                                 <div className="flex gap-1.5 flex-wrap">
                                                     {channelsList.map(c => (
-                                                        <span key={c} className="px-1.5 py-0.5 bg-[#07090E] border border-[#1E2533] rounded text-[9px] font-bold text-slate-400">{c}</span>
+                                                        <span key={c} className="px-1.5 py-0.5 bg-[#000000] border border-[#1F1F1F] rounded text-[9px] font-bold text-slate-400">{c}</span>
                                                     ))}
                                                 </div>
                                             </td>
@@ -632,7 +632,7 @@ export default function NotificationsPage() {
                                                     <button
                                                         onClick={() => handleAction('duplicate', b._id, b)}
                                                         title="Duplicate"
-                                                        className="p-2 text-slate-400 hover:text-white bg-[#07090E] border border-[#1E2533] hover:border-slate-700 rounded-lg transition-all"
+                                                        className="p-2 text-slate-400 hover:text-white bg-[#000000] border border-[#1F1F1F] hover:border-[#262626] rounded-lg transition-all"
                                                     >
                                                         <Copy size={12} />
                                                     </button>
@@ -640,7 +640,7 @@ export default function NotificationsPage() {
                                                         <button
                                                             onClick={() => handleAction('delete', b._id)}
                                                             title="Delete"
-                                                            className="p-2 text-slate-400 hover:text-rose-500 bg-[#07090E] border border-[#1E2533] hover:border-rose-950/30 rounded-lg transition-all"
+                                                            className="p-2 text-slate-400 hover:text-rose-500 bg-[#000000] border border-[#1F1F1F] hover:border-rose-950/30 rounded-lg transition-all"
                                                         >
                                                             <Trash2 size={12} />
                                                         </button>
@@ -649,7 +649,7 @@ export default function NotificationsPage() {
                                                         <button
                                                             onClick={() => handleAction('resend', b._id, b)}
                                                             title="Resend"
-                                                            className="p-2 text-slate-400 hover:text-white bg-[#07090E] border border-[#1E2533] hover:border-slate-700 rounded-lg transition-all"
+                                                            className="p-2 text-slate-400 hover:text-white bg-[#000000] border border-[#1F1F1F] hover:border-[#262626] rounded-lg transition-all"
                                                         >
                                                             <Play size={12} fill="currentColor" />
                                                         </button>
@@ -668,38 +668,38 @@ export default function NotificationsPage() {
             {/* Notification Preview Modal */}
             {showPreviewModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-in fade-in duration-300">
-                    <div className="bg-[#0D1017] border border-[#1E2533] max-w-4xl w-full rounded-2xl overflow-hidden shadow-2xl flex flex-col h-[85vh]">
-                        <div className="p-6 border-b border-[#1E2533] flex justify-between items-center bg-[#0D1017]">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] max-w-4xl w-full rounded-2xl overflow-hidden shadow-2xl flex flex-col h-[85vh]">
+                        <div className="p-6 border-b border-[#1F1F1F] flex justify-between items-center bg-[#0A0A0A]">
                             <div>
                                 <h3 className="text-base font-bold text-white uppercase tracking-wider">Multi-Channel Layout Preview</h3>
                                 <p className="text-xs text-slate-500 mt-1">Simulated delivery rendering of current composer details.</p>
                             </div>
                             <button
                                 onClick={() => setShowPreviewModal(false)}
-                                className="px-3.5 py-1.5 bg-[#07090E] border border-[#1E2533] text-xs font-bold hover:text-white rounded-lg"
+                                className="px-3.5 py-1.5 bg-[#000000] border border-[#1F1F1F] text-xs font-bold hover:text-white rounded-lg"
                             >
                                 Close Preview
                             </button>
                         </div>
                         
-                        <div className="flex-1 p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-8 custom-scrollbar bg-[#07090E]/30">
+                        <div className="flex-1 p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-8 custom-scrollbar bg-[#000000]/30">
                             
                             {/* Email template preview rendering */}
                             <div className="space-y-3">
                                 <h4 className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Email Format (HTML Template)</h4>
-                                <div className="border border-[#1E2533] bg-[#07090E] rounded-xl overflow-hidden font-sans text-xs shadow-inner">
-                                    <div className="p-4 border-b border-[#1E2533] bg-[#0D1017] flex items-center gap-2">
+                                <div className="border border-[#1F1F1F] bg-[#000000] rounded-xl overflow-hidden font-sans text-xs shadow-inner">
+                                    <div className="p-4 border-b border-[#1F1F1F] bg-[#0A0A0A] flex items-center gap-2">
                                         <div className="w-5 h-5 bg-primary-orange/10 border border-primary-orange/20 rounded flex items-center justify-center font-bold text-primary-orange text-xs">⚡</div>
                                         <span className="font-extrabold text-white">SwiftPay</span>
                                     </div>
                                     <div className="p-6 space-y-4">
-                                        <h3 className="text-sm font-bold text-white border-b border-[#1E2533]/50 pb-2">{title || 'Subject Line Preview'}</h3>
+                                        <h3 className="text-sm font-bold text-white border-b border-[#1F1F1F]/50 pb-2">{title || 'Subject Line Preview'}</h3>
                                         <p className="text-slate-400 whitespace-pre-wrap leading-relaxed">{body || 'Enter message body to view layout structure...'}</p>
                                         <div className="p-4 bg-primary-orange/5 border border-primary-orange/10 rounded-lg text-[10px] text-slate-400 leading-relaxed">
                                             <strong>Security Tip:</strong> SwiftPay representatives will never contact you requesting login hashes or OTP codes. If you did not request this communication, please contact support.
                                         </div>
                                     </div>
-                                    <div className="p-4 border-t border-[#1E2533] bg-[#0D1017] text-[9px] text-slate-600 text-center">
+                                    <div className="p-4 border-t border-[#1F1F1F] bg-[#0A0A0A] text-[9px] text-slate-600 text-center">
                                         &copy; {new Date().getFullYear()} SwiftPay. All rights reserved. <br /> Nairobi, Kenya
                                     </div>
                                 </div>
@@ -708,10 +708,10 @@ export default function NotificationsPage() {
                             {/* Mobile push preview rendering */}
                             <div className="space-y-3">
                                 <h4 className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Mobile Push Notification Format</h4>
-                                <div className="max-w-[320px] mx-auto border border-[#1E2533] bg-[#07090E] rounded-[2.5rem] p-3 shadow-inner relative h-[420px] flex flex-col justify-between">
+                                <div className="max-w-[320px] mx-auto border border-[#1F1F1F] bg-[#000000] rounded-[2.5rem] p-3 shadow-inner relative h-[420px] flex flex-col justify-between">
                                     
                                     {/* Mock notification banner */}
-                                    <div className="bg-[#0D1017]/95 border border-[#1E2533] p-4 rounded-2xl shadow-2xl space-y-2 mt-4">
+                                    <div className="bg-[#0A0A0A]/95 border border-[#1F1F1F] p-4 rounded-2xl shadow-2xl space-y-2 mt-4">
                                         <div className="flex justify-between items-center">
                                             <div className="flex items-center gap-1.5">
                                                 <div className="w-4 h-4 bg-primary-orange rounded flex items-center justify-center text-[10px]">⚡</div>
@@ -727,7 +727,7 @@ export default function NotificationsPage() {
 
                                     {/* Center placeholder */}
                                     <div className="flex-1 flex items-center justify-center">
-                                        <div className="w-12 h-1 bg-[#1E2533] rounded-full mt-4" />
+                                        <div className="w-12 h-1 bg-[#141414] rounded-full mt-4" />
                                     </div>
 
                                     {/* Phone bottom bar */}
@@ -755,7 +755,7 @@ function AnalyticsCard({ title, value, trend, type }: { title: string; value: an
     };
 
     return (
-        <div className="bg-[#0D1017] border border-[#1E2533] rounded-2xl p-5 hover:scale-[1.01] transition-all duration-300">
+        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-5 hover:scale-[1.01] transition-all duration-300">
             <div className="flex justify-between items-start">
                 <p className="text-[10px] font-black text-slate-500 uppercase tracking-wider">{title}</p>
                 <div className="w-7 h-7 rounded-lg bg-primary-orange/10 text-primary-orange flex items-center justify-center shrink-0">
@@ -791,7 +791,7 @@ function FormatBtn({ label, onClick }: { label: string; onClick: () => void }) {
     return (
         <button
             onClick={onClick}
-            className="px-2.5 py-1 text-slate-400 hover:text-white rounded text-[10px] font-extrabold uppercase tracking-wider hover:bg-[#1C202E] transition-all"
+            className="px-2.5 py-1 text-slate-400 hover:text-white rounded text-[10px] font-extrabold uppercase tracking-wider hover:bg-[#141414] transition-all"
         >
             {label}
         </button>
@@ -805,7 +805,7 @@ function ChannelToggle({ icon, label, active, onClick }: { icon: React.ReactNode
             <button
                 onClick={onClick}
                 className={`w-8 h-8 rounded-lg flex items-center justify-center border transition-all cursor-pointer ${
-                    active ? 'bg-primary-orange/10 border-primary-orange text-primary-orange shadow' : 'bg-[#07090E] border-[#1E2533] text-slate-600 hover:border-slate-800'
+                    active ? 'bg-primary-orange/10 border-primary-orange text-primary-orange shadow' : 'bg-[#000000] border-[#1F1F1F] text-slate-600 hover:border-[#1F1F1F]'
                 }`}
             >
                 {icon}
@@ -814,7 +814,7 @@ function ChannelToggle({ icon, label, active, onClick }: { icon: React.ReactNode
             <button
                 onClick={onClick}
                 className={`w-9 h-5 rounded-full relative transition-all shadow-inner cursor-pointer ${
-                    active ? 'bg-primary-orange' : 'bg-[#07090E] border border-[#1E2533]'
+                    active ? 'bg-primary-orange' : 'bg-[#000000] border border-[#1F1F1F]'
                 }`}
             >
                 <div className={`absolute top-0.5 w-4.5 h-4 rounded-full bg-white transition-all shadow-sm ${active ? 'left-4' : 'left-0.5'}`} />
@@ -827,12 +827,12 @@ function ChannelToggle({ icon, label, active, onClick }: { icon: React.ReactNode
 function TriggerToggle({ label, field, settings, onToggle }: { label: string; field: string; settings: any; onToggle: (k: string, v: boolean) => void }) {
     const active = settings ? !!settings[field] : true;
     return (
-        <div className="flex items-center justify-between p-3 rounded-xl border border-[#1E2533] bg-[#07090E]/50 group hover:border-[#2C374E] transition-all duration-200">
+        <div className="flex items-center justify-between p-3 rounded-xl border border-[#1F1F1F] bg-[#000000]/50 group hover:border-[#2C374E] transition-all duration-200">
             <span className="text-xs font-bold text-slate-300 group-hover:text-white transition-colors">{label}</span>
             <button
                 onClick={() => onToggle(field, !active)}
                 className={`w-9 h-5 rounded-full relative transition-all shadow-inner cursor-pointer ${
-                    active ? 'bg-emerald-600 shadow-emerald-500/20' : 'bg-slate-800'
+                    active ? 'bg-emerald-600 shadow-emerald-500/20' : 'bg-[#141414]'
                 }`}
             >
                 <div className={`absolute top-0.5 w-4.5 h-4 rounded-full bg-white transition-all shadow-sm ${active ? 'left-4' : 'left-0.5'}`} />

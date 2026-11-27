@@ -40,7 +40,7 @@ export default function BottomNav() {
             {isPayMenuOpen && (
                 <div
                     onClick={() => setIsPayMenuOpen(false)}
-                    className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-45 flex items-center justify-center animate-in fade-in duration-300"
+                    className="fixed inset-0 bg-black/80 backdrop-blur-md z-45 flex items-center justify-center animate-in fade-in duration-300"
                 >
                     {/* Dimming background */}
                     <div className="absolute inset-0" />
@@ -91,7 +91,7 @@ export default function BottomNav() {
 
             {/* Bottom Nav Bar */}
             <div className="fixed bottom-6 left-4 right-4 z-49 max-w-md mx-auto pointer-events-none">
-                <div className="bg-slate-900/90 border border-slate-800/80 rounded-3xl py-3.5 px-4 backdrop-blur-xl shadow-2xl flex items-center justify-between pointer-events-auto">
+                <div className="bg-[#0A0A0A]/90 border border-[#1F1F1F]/80 rounded-3xl py-3.5 px-4 backdrop-blur-xl shadow-2xl flex items-center justify-between pointer-events-auto">
                     {tabs.map((tab, idx) => {
                         if (idx === 2) {
                             // Center Pay Button
@@ -99,9 +99,9 @@ export default function BottomNav() {
                                 <div key="pay-center-btn" className="relative -top-7 flex flex-col items-center">
                                     <button
                                         onClick={() => setIsPayMenuOpen(!isPayMenuOpen)}
-                                        className={`w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-105 active:scale-95 border-4 border-slate-950 select-none ${
+                                        className={`w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-105 active:scale-95 border-4 border-black select-none ${
                                             isPayMenuOpen
-                                                ? 'bg-slate-800 text-white rotate-180 shadow-slate-900/50'
+                                                ? 'bg-[#141414] text-white rotate-180 shadow-slate-900/50'
                                                 : 'bg-gradient-to-tr from-orange-600 to-amber-500 text-white shadow-orange-600/20'
                                         }`}
                                     >

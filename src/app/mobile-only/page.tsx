@@ -38,7 +38,7 @@ export default function MobileOnlyPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#07090E] text-white flex flex-col items-center justify-center p-6 font-sans relative overflow-hidden">
+        <div className="min-h-screen bg-[#000000] text-white flex flex-col items-center justify-center p-6 font-sans relative overflow-hidden">
             {/* Glowing Accent Background */}
             <div className="absolute top-1/4 -left-20 w-80 h-80 bg-primary-orange/5 blur-[120px] rounded-full -z-10 animate-pulse duration-[6000ms]" />
             <div className="absolute bottom-1/4 -right-20 w-80 h-80 bg-primary-orange/5 blur-[120px] rounded-full -z-10 animate-pulse duration-[8000ms]" />
@@ -59,7 +59,7 @@ export default function MobileOnlyPage() {
                 </div>
 
                 {/* Primary Open App Action */}
-                <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-8 shadow-2xl relative overflow-hidden group max-w-md mx-auto">
+                <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl relative overflow-hidden group max-w-md mx-auto">
                     <div className="space-y-5">
                         <div className="w-12 h-12 bg-primary-orange/10 text-primary-orange rounded-2xl flex items-center justify-center mx-auto">
                             <Smartphone size={24} className="animate-bounce" />
@@ -79,14 +79,14 @@ export default function MobileOnlyPage() {
 
                 {/* Info & Download Center Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left max-w-xl mx-auto">
-                    <div className="p-6 bg-[#0D1017] border border-[#1E2533] rounded-2xl">
+                    <div className="p-6 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl">
                         <div className="w-9 h-9 bg-primary-orange/10 text-primary-orange rounded-xl flex items-center justify-center mb-3">
                             <Zap size={18} />
                         </div>
                         <h3 className="font-bold text-white text-sm">Instant Transactions</h3>
                         <p className="text-xs text-slate-500 leading-relaxed mt-1">Direct M-Pesa channels and peer transfers, optimized for native performance on your smartphone.</p>
                     </div>
-                    <div className="p-6 bg-[#0D1017] border border-[#1E2533] rounded-2xl">
+                    <div className="p-6 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl">
                         <div className="w-9 h-9 bg-primary-orange/10 text-primary-orange rounded-xl flex items-center justify-center mb-3">
                             <ShieldCheck size={18} />
                         </div>
@@ -96,7 +96,7 @@ export default function MobileOnlyPage() {
                 </div>
 
                 {/* QR and Store Badges Container */}
-                <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-8 max-w-xl mx-auto">
+                <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 max-w-xl mx-auto">
                     <div className="flex flex-col md:flex-row items-center gap-8">
                         <div className="flex-1 space-y-6 text-left">
                             <h2 className="text-xl font-bold text-white">Need to download <br />the app?</h2>
@@ -106,7 +106,7 @@ export default function MobileOnlyPage() {
                                     href="https://play.google.com"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex-1 flex items-center justify-center gap-3 px-4 py-3 bg-[#07090E] border border-[#1E2533] rounded-xl hover:border-slate-700 transition-all"
+                                    className="flex-1 flex items-center justify-center gap-3 px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl hover:border-[#262626] transition-all"
                                 >
                                     <Play size={18} className="text-primary-orange" fill="currentColor" />
                                     <div className="text-left">
@@ -118,7 +118,7 @@ export default function MobileOnlyPage() {
                                     href="https://apple.com/app-store"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex-1 flex items-center justify-center gap-3 px-4 py-3 bg-[#07090E] border border-[#1E2533] rounded-xl hover:border-slate-700 transition-all"
+                                    className="flex-1 flex items-center justify-center gap-3 px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl hover:border-[#262626] transition-all"
                                 >
                                     <Apple size={18} className="text-white" fill="currentColor" />
                                     <div className="text-left">
@@ -130,11 +130,11 @@ export default function MobileOnlyPage() {
                         </div>
 
                         {/* QR Code */}
-                        <div className="w-full max-w-[160px] aspect-square bg-[#07090E] border border-[#1E2533] rounded-2xl p-4 flex flex-col items-center justify-center gap-2 shrink-0">
+                        <div className="w-full max-w-[160px] aspect-square bg-[#000000] border border-[#1F1F1F] rounded-2xl p-4 flex flex-col items-center justify-center gap-2 shrink-0">
                             <div className="relative">
                                 <QrCode size={100} className="text-primary-orange/80" />
                                 <div className="absolute inset-0 flex items-center justify-center">
-                                    <div className="w-8 h-8 bg-[#07090E] rounded-lg border border-[#1E2533] flex items-center justify-center font-black text-xs text-primary-orange shadow-md">S</div>
+                                    <div className="w-8 h-8 bg-[#000000] rounded-lg border border-[#1F1F1F] flex items-center justify-center font-black text-xs text-primary-orange shadow-md">S</div>
                                 </div>
                             </div>
                             <p className="text-[8px] font-bold text-slate-600 uppercase tracking-wider">Scan to Download</p>
@@ -143,7 +143,7 @@ export default function MobileOnlyPage() {
                 </div>
 
                 {/* Footer Controls */}
-                <div className="flex flex-col items-center gap-4 pt-4 border-t border-[#1E2533] max-w-xl mx-auto">
+                <div className="flex flex-col items-center gap-4 pt-4 border-t border-[#1F1F1F] max-w-xl mx-auto">
                     <button
                         onClick={handleLogout}
                         className="flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-rose-400 transition-colors uppercase tracking-widest"

@@ -229,7 +229,7 @@ export default function DashboardPage() {
         <div className="space-y-8 animate-in fade-in duration-500 font-sans text-slate-100 max-w-[1600px] mx-auto pb-16">
             
             {/* Top Section / Professional Welcome */}
-            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 border-b border-[#1E2533] pb-6">
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 border-b border-[#1F1F1F] pb-6">
                 <div>
                     <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white flex items-center gap-3 font-sans">
                         Control Center
@@ -242,7 +242,7 @@ export default function DashboardPage() {
                 
                 {/* Clock / Last sync & Search */}
                 <div className="flex flex-wrap items-center gap-4">
-                    <div className="flex items-center gap-3 px-4 py-2.5 bg-[#0D1017] border border-[#1E2533] rounded-2xl shadow-inner font-mono text-xs text-slate-400">
+                    <div className="flex items-center gap-3 px-4 py-2.5 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl shadow-inner font-mono text-xs text-slate-400">
                         <Clock size={14} className="text-primary-orange" />
                         <span>System Time: <span className="text-white font-bold">{currentTime || '...'}</span></span>
                     </div>
@@ -341,7 +341,7 @@ export default function DashboardPage() {
                 
                 {/* Left: timescale chart dashboard */}
                 <div className="lg:col-span-2 space-y-6">
-                    <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-6 md:p-8 relative overflow-hidden shadow-2xl">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 md:p-8 relative overflow-hidden shadow-2xl">
                         
                         {/* Header options */}
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
@@ -361,7 +361,7 @@ export default function DashboardPage() {
                             </div>
                             
                             {/* Timeframe */}
-                            <div className="flex bg-[#07090E] border border-white/5 rounded-xl p-0.5 shadow-inner">
+                            <div className="flex bg-[#000000] border border-white/5 rounded-xl p-0.5 shadow-inner">
                                 {['daily', 'weekly', 'monthly'].map(t => (
                                     <button
                                         key={t}
@@ -386,10 +386,10 @@ export default function DashboardPage() {
                                         
                                         {/* Chart Grid Lines */}
                                         <div className="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20">
-                                            <div className="border-t border-slate-700 w-full h-px" />
-                                            <div className="border-t border-slate-700 w-full h-px" />
-                                            <div className="border-t border-slate-700 w-full h-px" />
-                                            <div className="border-t border-slate-700 w-full h-px" />
+                                            <div className="border-t border-[#262626] w-full h-px" />
+                                            <div className="border-t border-[#262626] w-full h-px" />
+                                            <div className="border-t border-[#262626] w-full h-px" />
+                                            <div className="border-t border-[#262626] w-full h-px" />
                                         </div>
 
                                         {/* Chart Bars with customized glow gradients */}
@@ -408,7 +408,7 @@ export default function DashboardPage() {
                                                         />
                                                     </div>
                                                     {/* Tooltip */}
-                                                    <div className="absolute -top-10 left-1/2 -translate-x-1/2 bg-[#0D1017] border border-[#1E2533] text-white text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-2xl z-20 pointer-events-none">
+                                                    <div className="absolute -top-10 left-1/2 -translate-x-1/2 bg-[#0A0A0A] border border-[#1F1F1F] text-white text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-2xl z-20 pointer-events-none">
                                                         <p className="font-sans text-[9px] text-slate-500 uppercase tracking-wider mb-0.5">{chartData.labels[i]}</p>
                                                         <span className="text-primary-orange">{val}</span> {activeChartTab === 'users' ? 'Users' : 'Transacts'}
                                                     </div>
@@ -416,7 +416,7 @@ export default function DashboardPage() {
                                             );
                                         })}
                                     </div>
-                                    <div className="flex justify-between items-center text-[9px] font-black text-slate-500 uppercase tracking-widest font-mono pt-4 border-t border-[#1E2533] mt-2 px-1">
+                                    <div className="flex justify-between items-center text-[9px] font-black text-slate-500 uppercase tracking-widest font-mono pt-4 border-t border-[#1F1F1F] mt-2 px-1">
                                         {chartData.labels.map((l, i) => <span key={i}>{l}</span>)}
                                     </div>
                                 </div>
@@ -431,7 +431,7 @@ export default function DashboardPage() {
                 <div className="space-y-6">
                     
                     {/* Live Platform Health Status Card */}
-                    <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-6 shadow-2xl">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl">
                         <h3 className="text-xs font-black text-slate-500 uppercase tracking-widest mb-4 flex items-center justify-between">
                             Platform Status
                             <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
@@ -445,7 +445,7 @@ export default function DashboardPage() {
                     </div>
 
                     {/* Performance System Metrics Dashboard (CPU/RAM) */}
-                    <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-6 shadow-2xl space-y-5">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl space-y-5">
                         <h3 className="text-xs font-black text-slate-500 uppercase tracking-widest flex items-center gap-2">
                             <Cpu size={14} className="text-primary-orange" />
                             Core Performance Pulse
@@ -465,7 +465,7 @@ export default function DashboardPage() {
                 
                 {/* Action shortcut center left pane */}
                 <div className="space-y-6">
-                    <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl relative overflow-hidden">
                         <h3 className="text-xs font-black text-slate-500 uppercase tracking-widest mb-6">Action shortcut center</h3>
                         <div className="grid grid-cols-2 gap-4">
                             <ActionLink href="/admin/kyc" label="Review KYC" desc="Validate ID papers" icon={<ShieldCheck className="text-purple-400" size={16} />} />
@@ -479,7 +479,7 @@ export default function DashboardPage() {
                     </div>
 
                     {/* Timeline Live Activity feed */}
-                    <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-6 shadow-2xl">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl">
                         <h3 className="text-xs font-black text-slate-500 uppercase tracking-widest mb-6">Live activity center</h3>
                         <div className="space-y-4 max-h-[380px] overflow-y-auto pr-1.5 custom-scrollbar">
                             {activityTimeline.map((item) => (
@@ -499,10 +499,10 @@ export default function DashboardPage() {
 
                 {/* Filterable Recent Transactions dashboard view */}
                 <div className="xl:col-span-2 space-y-6">
-                    <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl overflow-hidden shadow-2xl flex flex-col min-h-[500px]">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl overflow-hidden shadow-2xl flex flex-col min-h-[500px]">
                         
                         {/* Transaction search controls */}
-                        <div className="p-6 border-b border-[#1E2533] flex flex-col gap-4">
+                        <div className="p-6 border-b border-[#1F1F1F] flex flex-col gap-4">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                 <h3 className="text-base font-bold text-white uppercase tracking-wider">Transaction Ledger</h3>
                                 <button 
@@ -521,13 +521,13 @@ export default function DashboardPage() {
                                         value={txSearch}
                                         onChange={(e) => setTxSearch(e.target.value)}
                                         placeholder="TXID, Email, username..."
-                                        className="w-full pl-9 pr-4 py-2 bg-[#07090E] border border-[#1E2533] rounded-xl text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-primary-orange"
+                                        className="w-full pl-9 pr-4 py-2 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-primary-orange"
                                     />
                                 </div>
                                 <select 
                                     value={txType}
                                     onChange={(e) => setTxType(e.target.value)}
-                                    className="bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wider outline-none focus:border-primary-orange cursor-pointer"
+                                    className="bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wider outline-none focus:border-primary-orange cursor-pointer"
                                 >
                                     <option value="">All Types</option>
                                     <option value="DEPOSIT">Deposit</option>
@@ -538,7 +538,7 @@ export default function DashboardPage() {
                                 <select 
                                     value={txStatus}
                                     onChange={(e) => setTxStatus(e.target.value)}
-                                    className="bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wider outline-none focus:border-primary-orange cursor-pointer"
+                                    className="bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wider outline-none focus:border-primary-orange cursor-pointer"
                                 >
                                     <option value="">All Status</option>
                                     <option value="SUCCESS">Success</option>
@@ -548,7 +548,7 @@ export default function DashboardPage() {
                                 <select 
                                     value={txSort}
                                     onChange={(e) => setTxSort(e.target.value)}
-                                    className="bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wider outline-none focus:border-primary-orange cursor-pointer col-span-2 md:col-span-1"
+                                    className="bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wider outline-none focus:border-primary-orange cursor-pointer col-span-2 md:col-span-1"
                                 >
                                     <option value="date_desc">Newest</option>
                                     <option value="date_asc">Oldest</option>
@@ -562,7 +562,7 @@ export default function DashboardPage() {
                         <div className="overflow-x-auto flex-1 font-sans">
                             <table className="w-full text-left">
                                 <thead>
-                                    <tr className="bg-white/[0.01] text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-[#1E2533]">
+                                    <tr className="bg-white/[0.01] text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-[#1F1F1F]">
                                         <th className="px-6 py-4">Transaction ID</th>
                                         <th className="px-6 py-4">User</th>
                                         <th className="px-6 py-4">Amount</th>
@@ -571,7 +571,7 @@ export default function DashboardPage() {
                                         <th className="px-6 py-4"></th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-[#1E2533]">
+                                <tbody className="divide-y divide-[#1F1F1F]">
                                     {txLoading ? (
                                         <tr>
                                             <td colSpan={6} className="py-24 text-center">
@@ -603,8 +603,8 @@ export default function DashboardPage() {
             {/* Modal for Details */}
             {selectedTx && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-300 font-sans">
-                    <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl animate-in slide-in-from-bottom-4 duration-500 text-[#F3F4F6]">
-                        <div className="p-6 border-b border-[#1E2533] flex items-center justify-between">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl animate-in slide-in-from-bottom-4 duration-500 text-[#F3F4F6]">
+                        <div className="p-6 border-b border-[#1F1F1F] flex items-center justify-between">
                             <div>
                                 <h3 className="text-base font-bold text-white uppercase tracking-wider">Transaction Data</h3>
                                 <p className="text-xs text-slate-500 font-mono mt-1">ID: {selectedTx._id}</p>
@@ -635,7 +635,7 @@ export default function DashboardPage() {
                                 </div>
                             </div>
                             
-                            <div className="bg-[#07090E] p-4 rounded-xl border border-white/5 text-xs font-mono space-y-2">
+                            <div className="bg-[#000000] p-4 rounded-xl border border-white/5 text-xs font-mono space-y-2">
                                 <div className="flex justify-between">
                                     <span className="text-slate-500">Payer/Client:</span>
                                     <span className="text-slate-300 font-sans capitalize font-bold">@{selectedTx.userId?.username || 'System'}</span>
@@ -648,7 +648,7 @@ export default function DashboardPage() {
                                 )}
                             </div>
                         </div>
-                        <div className="p-6 border-t border-[#1E2533] flex justify-end bg-white/[0.01]">
+                        <div className="p-6 border-t border-[#1F1F1F] flex justify-end bg-white/[0.01]">
                             <button onClick={() => setSelectedTx(null)} className="px-5 py-2.5 bg-primary-orange hover:bg-primary-orange-hover text-white text-xs font-black rounded-xl transition-all shadow-md shadow-primary-orange/20 uppercase tracking-widest">Close</button>
                         </div>
                     </div>
@@ -662,13 +662,13 @@ export default function DashboardPage() {
 
 function KpiCard({ label, value, delta, comparison, sparkData, color, icon, isAlert }: any) {
     return (
-        <div className={`bg-[#0D1017]/80 border rounded-3xl p-5 hover:shadow-[0_4px_25px_rgba(255,122,0,0.04)] hover:-translate-y-0.5 transition-all duration-300 group relative overflow-hidden
-            ${isAlert ? 'border-rose-500/20 shadow-[0_0_12px_rgba(244,63,94,0.02)]' : 'border-[#1E2533]'}
+        <div className={`bg-[#0A0A0A]/80 border rounded-3xl p-5 hover:shadow-[0_4px_25px_rgba(255,122,0,0.04)] hover:-translate-y-0.5 transition-all duration-300 group relative overflow-hidden
+            ${isAlert ? 'border-rose-500/20 shadow-[0_0_12px_rgba(244,63,94,0.02)]' : 'border-[#1F1F1F]'}
         `}>
             
             {/* Header */}
             <div className="flex items-center justify-between mb-4">
-                <div className="w-8 h-8 rounded-lg bg-[#07090E] border border-white/5 flex items-center justify-center text-slate-500 group-hover:text-primary-orange group-hover:border-primary-orange-border/30 transition-colors shadow-inner">
+                <div className="w-8 h-8 rounded-lg bg-[#000000] border border-white/5 flex items-center justify-center text-slate-500 group-hover:text-primary-orange group-hover:border-primary-orange-border/30 transition-colors shadow-inner">
                     {icon}
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -766,7 +766,7 @@ function PerformanceGauge({ label, value, text, progress, color }: any) {
                 <span className="text-slate-500">{label}</span>
                 <span className="text-slate-300 font-bold font-mono">{text}</span>
             </div>
-            <div className="h-1.5 bg-[#07090E] border border-white/5 rounded-full overflow-hidden">
+            <div className="h-1.5 bg-[#000000] border border-white/5 rounded-full overflow-hidden">
                 <div 
                     className={`h-full bg-gradient-to-r rounded-full transition-all duration-1000 ${color}`}
                     style={{ width: `${progress}%` }}
@@ -780,9 +780,9 @@ function ActionLink({ href, label, desc, icon }: any) {
     return (
         <Link 
             href={href} 
-            className="p-3 bg-[#07090E]/50 border border-[#1E2533] hover:border-primary-orange/30 rounded-2xl flex flex-col gap-2 group transition-all duration-300 hover:shadow-lg shadow-inner"
+            className="p-3 bg-[#000000]/50 border border-[#1F1F1F] hover:border-primary-orange/30 rounded-2xl flex flex-col gap-2 group transition-all duration-300 hover:shadow-lg shadow-inner"
         >
-            <div className="w-8 h-8 rounded-lg bg-[#0D1017] border border-white/5 flex items-center justify-center group-hover:scale-105 transition-transform duration-300 shadow-sm shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-[#0A0A0A] border border-white/5 flex items-center justify-center group-hover:scale-105 transition-transform duration-300 shadow-sm shrink-0">
                 {icon}
             </div>
             <div>
@@ -795,9 +795,9 @@ function ActionLink({ href, label, desc, icon }: any) {
 
 function ActivityFeedItem({ type, user, desc, time, tag, statusColor }: any) {
     return (
-        <div className="flex items-start justify-between p-3.5 bg-[#07090E]/40 border border-white/5 rounded-2xl hover:border-[#1E2533] transition-all">
+        <div className="flex items-start justify-between p-3.5 bg-[#000000]/40 border border-white/5 rounded-2xl hover:border-[#1F1F1F] transition-all">
             <div className="flex gap-3">
-                <div className="w-8 h-8 rounded-lg bg-[#0D1017] border border-white/5 flex items-center justify-center font-black text-xs text-primary-orange shadow-inner uppercase shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-[#0A0A0A] border border-white/5 flex items-center justify-center font-black text-xs text-primary-orange shadow-inner uppercase shrink-0">
                     {user ? user.substring(0, 2) : 'SY'}
                 </div>
                 <div>

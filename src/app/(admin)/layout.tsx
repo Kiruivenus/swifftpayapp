@@ -51,9 +51,9 @@ export default function AdminLayout({
                 // Apply CSS variables for colors & typography
                 const colors = settings.brandColors || {};
                 const primary = colors.primary || '#FF6B00';
-                const secondary = colors.secondary || '#0D1017';
-                const darkBase = colors.darkBase || '#050816';
-                const cardBg = colors.cardBg || '#0D1017';
+                const secondary = colors.secondary || '#0A0A0A';
+                const darkBase = colors.darkBase || '#000000';
+                const cardBg = colors.cardBg || '#0A0A0A';
                 const typography = settings.typography || 'Outfit';
 
                 const root = document.documentElement;
@@ -90,7 +90,7 @@ export default function AdminLayout({
     }, []);
 
     return (
-        <div className="flex h-screen bg-[#07090E] text-[#F3F4F6] overflow-hidden font-sans">
+        <div className="flex h-screen bg-[#000000] text-[#F3F4F6] overflow-hidden font-sans">
             
             {/* Mobile Drawer Sidebar Overlay */}
             {mobileOpen && (
@@ -102,13 +102,13 @@ export default function AdminLayout({
 
             {/* Sidebar Shell */}
             <aside 
-                className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-[#0D1017] border-r border-[#1E2533] transition-all duration-300 ease-in-out lg:static
+                className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-[#0A0A0A] border-r border-[#1F1F1F] transition-all duration-300 ease-in-out lg:static
                     ${collapsed ? 'w-20' : 'w-64'} 
                     ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
                 `}
             >
                 {/* Brand / Logo Area */}
-                <div className="p-5 border-b border-[#1E2533] flex items-center justify-between h-16">
+                <div className="p-5 border-b border-[#1F1F1F] flex items-center justify-between h-16">
                     <div className="flex items-center gap-3 overflow-hidden">
                         <div className="w-9 h-9 bg-transparent rounded-xl flex items-center justify-center shrink-0 transition-all hover:scale-105 duration-300">
                             <img src={logoUrl} alt={`${platformName} Logo`} className="w-9 h-9 object-contain rounded-xl" />
@@ -219,7 +219,7 @@ export default function AdminLayout({
                 </nav>
 
                 {/* Sidebar Collapse Toggle (Desktop Only) */}
-                <div className="hidden lg:flex p-3 border-t border-[#1E2533] bg-[#0A0D12]/40 items-center justify-between">
+                <div className="hidden lg:flex p-3 border-t border-[#1F1F1F] bg-[#0A0D12]/40 items-center justify-between">
                     <button 
                         onClick={() => setCollapsed(!collapsed)}
                         className="w-full py-2 hover:bg-white/[0.03] text-slate-400 hover:text-white rounded-xl transition-all border border-transparent hover:border-white/5 flex items-center justify-center gap-2"
@@ -230,7 +230,7 @@ export default function AdminLayout({
                 </div>
 
                 {/* Logout Button Container */}
-                <div className="p-3 border-t border-[#1E2533] bg-[#0A0D12]/20">
+                <div className="p-3 border-t border-[#1F1F1F] bg-[#0A0D12]/20">
                     <LogoutButton collapsed={collapsed} />
                 </div>
             </aside>
@@ -239,20 +239,20 @@ export default function AdminLayout({
             <main className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
                 
                 {/* Global Topbar Header */}
-                <header className="h-16 border-b border-[#1E2533] bg-[#0D1017]/85 backdrop-blur-md flex items-center justify-between px-6 z-30 shrink-0">
+                <header className="h-16 border-b border-[#1F1F1F] bg-[#0A0A0A]/85 backdrop-blur-md flex items-center justify-between px-6 z-30 shrink-0">
                     
                     {/* Left: Mobile Toggle & Page Title */}
                     <div className="flex items-center gap-4">
                         <button 
                             onClick={() => setMobileOpen(true)}
-                            className="p-2 text-slate-400 hover:text-white lg:hidden border border-white/5 bg-[#121214]/50 rounded-xl outline-none cursor-pointer"
+                            className="p-2 text-slate-400 hover:text-white lg:hidden border border-white/5 bg-[#0F0F0F]/50 rounded-xl outline-none cursor-pointer"
                         >
                             <Menu size={18} />
                         </button>
                         
                         <div className="flex items-center gap-2.5 text-[11px] font-black uppercase tracking-[0.2em] text-slate-500">
                             <span className="hidden sm:inline">SWIFTPAY ADMIN</span>
-                            <span className="hidden sm:inline text-[#1E2533]">/</span>
+                            <span className="hidden sm:inline text-[#1F1F1F]">/</span>
                             <span className="text-primary-orange">{pathname?.split('/').pop() || 'overview'}</span>
                         </div>
                     </div>
@@ -263,7 +263,7 @@ export default function AdminLayout({
                         <input 
                             type="text" 
                             placeholder="Search operations, logs, accounts..." 
-                            className="w-full pl-10 pr-4 py-1.5 bg-[#07090E] border border-[#1E2533] rounded-xl text-xs text-slate-300 placeholder:text-slate-600 focus:outline-none focus:border-primary-orange focus:ring-1 focus:ring-primary-orange/20 transition-all font-medium"
+                            className="w-full pl-10 pr-4 py-1.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-300 placeholder:text-slate-600 focus:outline-none focus:border-primary-orange focus:ring-1 focus:ring-primary-orange/20 transition-all font-medium"
                         />
                     </div>
 
@@ -272,32 +272,32 @@ export default function AdminLayout({
                         
                         {/* Quick Access Shortcut Center */}
                         <div className="hidden sm:flex items-center gap-2">
-                            <Link href="/admin/kyc" className="p-2 text-slate-400 hover:text-primary-orange border border-white/5 bg-[#121214]/30 hover:border-primary-orange-border/30 rounded-xl transition-all" title="KYC Verification Queue">
+                            <Link href="/admin/kyc" className="p-2 text-slate-400 hover:text-primary-orange border border-white/5 bg-[#0F0F0F]/30 hover:border-primary-orange-border/30 rounded-xl transition-all" title="KYC Verification Queue">
                                 <ShieldCheck size={16} />
                             </Link>
-                            <Link href="/admin/finance" className="p-2 text-slate-400 hover:text-primary-orange border border-white/5 bg-[#121214]/30 hover:border-primary-orange-border/30 rounded-xl transition-all" title="Finances & Withdrawals">
+                            <Link href="/admin/finance" className="p-2 text-slate-400 hover:text-primary-orange border border-white/5 bg-[#0F0F0F]/30 hover:border-primary-orange-border/30 rounded-xl transition-all" title="Finances & Withdrawals">
                                 <Wallet size={16} />
                             </Link>
                         </div>
 
-                        <div className="h-4 w-px bg-[#1E2533] hidden sm:block" />
+                        <div className="h-4 w-px bg-[#141414] hidden sm:block" />
 
                         {/* Notification Panel Trigger */}
                         <div className="relative">
                             <button 
                                 onClick={() => setShowNotifications(!showNotifications)}
-                                className="relative p-2 text-slate-400 hover:text-[#FF7A00] transition-colors duration-300 border border-white/5 bg-[#121214]/30 hover:border-primary-orange-border/30 rounded-xl cursor-pointer"
+                                className="relative p-2 text-slate-400 hover:text-[#FF7A00] transition-colors duration-300 border border-white/5 bg-[#0F0F0F]/30 hover:border-primary-orange-border/30 rounded-xl cursor-pointer"
                             >
                                 <Bell size={17} />
-                                <span className="absolute top-1 right-1 w-2 h-2 bg-primary-orange rounded-full shadow-[0_0_8px_rgba(255,122,0,0.6)] animate-pulse border border-[#0D1017]"></span>
+                                <span className="absolute top-1 right-1 w-2 h-2 bg-primary-orange rounded-full shadow-[0_0_8px_rgba(255,122,0,0.6)] animate-pulse border border-[#0A0A0A]"></span>
                             </button>
 
                             {/* Notifications Dropdown */}
                             {showNotifications && (
                                 <>
                                     <div className="fixed inset-0 z-40" onClick={() => setShowNotifications(false)} />
-                                    <div className="absolute right-0 top-full mt-2.5 w-80 bg-[#0D1017] border border-[#1E2533] rounded-2xl shadow-2xl z-50 p-4 animate-in fade-in zoom-in-95 duration-200 backdrop-blur-md">
-                                        <div className="flex items-center justify-between pb-3 border-b border-[#1E2533]">
+                                    <div className="absolute right-0 top-full mt-2.5 w-80 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl shadow-2xl z-50 p-4 animate-in fade-in zoom-in-95 duration-200 backdrop-blur-md">
+                                        <div className="flex items-center justify-between pb-3 border-b border-[#1F1F1F]">
                                             <h4 className="text-xs font-bold text-white uppercase tracking-wider">Alert Center</h4>
                                             <span className="text-[9px] font-black bg-primary-orange-light text-primary-orange px-1.5 py-0.5 rounded border border-primary-orange-border">1 Action Required</span>
                                         </div>
@@ -317,7 +317,7 @@ export default function AdminLayout({
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="pt-2 border-t border-[#1E2533] text-center">
+                                        <div className="pt-2 border-t border-[#1F1F1F] text-center">
                                             <Link href="/admin/audit" className="text-[10px] font-black text-slate-500 hover:text-primary-orange uppercase tracking-wider transition-colors inline-block py-1">View System Audit Trail</Link>
                                         </div>
                                     </div>
@@ -326,7 +326,7 @@ export default function AdminLayout({
                         </div>
 
                         {/* Admin Identity Widget */}
-                        <div className="flex items-center gap-3 pl-2 border-l border-[#1E2533]">
+                        <div className="flex items-center gap-3 pl-2 border-l border-[#1F1F1F]">
                             <div className="text-right hidden xl:block">
                                 <p className="text-xs font-bold text-white leading-none">Super Admin</p>
                                 <p className="text-[9px] text-slate-500 mt-1 font-mono">admin@swiftpay.ke</p>
@@ -355,7 +355,7 @@ function NavItem({ href, icon, label, active, collapsed }: { href: string; icon:
                 ${collapsed ? 'justify-center border-l-0' : ''}
                 ${active
                     ? 'text-white bg-primary-orange-light border-primary-orange shadow-[inset_4px_0_12px_rgba(255,122,0,0.04)] shadow-lg shadow-primary-orange/5'
-                    : 'text-slate-400 border-transparent hover:text-primary-orange hover:bg-[#121214]/40 hover:border-primary-orange/30'
+                    : 'text-slate-400 border-transparent hover:text-primary-orange hover:bg-[#0F0F0F]/40 hover:border-primary-orange/30'
                 }
             `}
             title={collapsed ? label : undefined}

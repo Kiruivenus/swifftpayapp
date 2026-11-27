@@ -39,7 +39,7 @@ export default function DashboardHeader() {
     };
 
     return (
-        <header className="fixed top-0 left-0 right-0 z-40 bg-slate-950/80 backdrop-blur-xl border-b border-slate-900/50 py-3.5 px-4 md:px-6 safe-top transition-all duration-300">
+        <header className="fixed top-0 left-0 right-0 z-40 bg-black/80 backdrop-blur-xl border-b border-slate-900/50 py-3.5 px-4 md:px-6 safe-top transition-all duration-300">
             <div className="max-w-xl mx-auto flex items-center justify-between">
                 {/* Left Side: Avatar, Bell, QR Scanner */}
                 <div className="flex items-center gap-3">
@@ -49,29 +49,29 @@ export default function DashboardHeader() {
                             <img
                                 src={profile.profilePhotoUrl}
                                 alt={profile.fullName || "User avatar"}
-                                className="w-10 h-10 rounded-full object-cover border-2 border-slate-800 group-hover:border-orange-500 transition-all shadow-md"
+                                className="w-10 h-10 rounded-full object-cover border-2 border-[#1F1F1F] group-hover:border-orange-500 transition-all shadow-md"
                             />
                         ) : (
-                            <div className="w-10 h-10 rounded-full bg-slate-900 border-2 border-slate-800 text-orange-500 font-black text-sm flex items-center justify-center tracking-tight shadow-md group-hover:border-orange-500 transition-all select-none">
+                            <div className="w-10 h-10 rounded-full bg-[#0A0A0A] border-2 border-[#1F1F1F] text-orange-500 font-black text-sm flex items-center justify-center tracking-tight shadow-md group-hover:border-orange-500 transition-all select-none">
                                 {getInitials()}
                             </div>
                         )}
                         {/* Tiny active green dot */}
-                        <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-slate-950" />
+                        <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-black" />
                     </Link>
 
                     {/* Notification Bell */}
-                    <Link href="/dashboard/notifications" title="Notifications" className="w-10 h-10 rounded-full bg-slate-900/80 border border-slate-800/80 hover:border-slate-700 flex items-center justify-center text-slate-300 hover:text-white transition-all shadow-sm relative group">
+                    <Link href="/dashboard/notifications" title="Notifications" className="w-10 h-10 rounded-full bg-[#0A0A0A]/80 border border-[#1F1F1F]/80 hover:border-[#262626] flex items-center justify-center text-slate-300 hover:text-white transition-all shadow-sm relative group">
                         <Bell size={18} className="group-hover:rotate-12 transition-transform" />
                         {unreadCount > 0 && (
-                            <span className="absolute top-1 right-1 w-4 h-4 bg-orange-600 border border-slate-950 text-[9px] font-black text-white rounded-full flex items-center justify-center animate-pulse">
+                            <span className="absolute top-1 right-1 w-4 h-4 bg-orange-600 border border-black text-[9px] font-black text-white rounded-full flex items-center justify-center animate-pulse">
                                 {unreadCount > 9 ? '9+' : unreadCount}
                             </span>
                         )}
                     </Link>
 
                     {/* QR Code Scanner */}
-                    <Link href="/dashboard/receive" title="Receive USDT" className="w-10 h-10 rounded-full bg-slate-900/80 border border-slate-800/80 hover:border-slate-700 flex items-center justify-center text-slate-300 hover:text-white transition-all shadow-sm group">
+                    <Link href="/dashboard/receive" title="Receive USDT" className="w-10 h-10 rounded-full bg-[#0A0A0A]/80 border border-[#1F1F1F]/80 hover:border-[#262626] flex items-center justify-center text-slate-300 hover:text-white transition-all shadow-sm group">
                         <QrCode size={18} className="group-hover:scale-105 transition-transform" />
                     </Link>
                 </div>

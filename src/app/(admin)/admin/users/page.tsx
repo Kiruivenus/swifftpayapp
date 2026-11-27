@@ -209,7 +209,7 @@ export default function UsersPage() {
                 <div className="flex items-center gap-3">
                     <button
                         onClick={() => { fetchUsers(); fetchAnalytics(); }}
-                        className="p-3 bg-[#0D1017] hover:bg-slate-900 border border-[#1E2533] rounded-xl text-slate-400 hover:text-white transition-all"
+                        className="p-3 bg-[#0A0A0A] hover:bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl text-slate-400 hover:text-white transition-all"
                         title="Refresh Data"
                     >
                         <RefreshCcw size={16} />
@@ -228,11 +228,11 @@ export default function UsersPage() {
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
                 {analyticsLoading ? (
                     Array.from({ length: 5 }).map((_, idx) => (
-                        <div key={idx} className="h-28 bg-[#0D1017] border border-[#1E2533] rounded-2xl animate-pulse" />
+                        <div key={idx} className="h-28 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl animate-pulse" />
                     ))
                 ) : (
                     <>
-                        <div className="p-5 bg-[#0D1017] border border-[#1E2533] rounded-2xl shadow-xl flex flex-col justify-between">
+                        <div className="p-5 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl shadow-xl flex flex-col justify-between">
                             <div className="flex items-center justify-between">
                                 <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Total Users</span>
                                 <div className="text-[9px] font-black text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-0.5">
@@ -245,7 +245,7 @@ export default function UsersPage() {
                             </h4>
                         </div>
 
-                        <div className="p-5 bg-[#0D1017] border border-[#1E2533] rounded-2xl shadow-xl flex flex-col justify-between">
+                        <div className="p-5 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl shadow-xl flex flex-col justify-between">
                             <div className="flex items-center justify-between">
                                 <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Active Today</span>
                                 <div className="text-[9px] font-black text-[#FF6B00] bg-[#FF6B00]/10 px-2 py-0.5 rounded-full">
@@ -257,7 +257,7 @@ export default function UsersPage() {
                             </h4>
                         </div>
 
-                        <div className="p-5 bg-[#0D1017] border border-[#1E2533] rounded-2xl shadow-xl flex flex-col justify-between">
+                        <div className="p-5 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl shadow-xl flex flex-col justify-between">
                             <div className="flex items-center justify-between">
                                 <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Verified (KYC)</span>
                                 <div className="text-[9px] font-black text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
@@ -269,7 +269,7 @@ export default function UsersPage() {
                             </h4>
                         </div>
 
-                        <div className="p-5 bg-[#0D1017] border border-[#1E2533] rounded-2xl shadow-xl flex flex-col justify-between">
+                        <div className="p-5 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl shadow-xl flex flex-col justify-between">
                             <div className="flex items-center justify-between">
                                 <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Pending KYC</span>
                                 <div className="text-[9px] font-black text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full uppercase tracking-wider">
@@ -281,7 +281,7 @@ export default function UsersPage() {
                             </h4>
                         </div>
 
-                        <div className="p-5 bg-[#0D1017] border border-[#1E2533] rounded-2xl shadow-xl flex flex-col justify-between">
+                        <div className="p-5 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl shadow-xl flex flex-col justify-between">
                             <div className="flex items-center justify-between">
                                 <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Suspended</span>
                                 <div className="text-[9px] font-black text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full">
@@ -297,7 +297,7 @@ export default function UsersPage() {
             </div>
 
             {/* Advanced Search & Filtering Command Center */}
-            <div className="bg-[#0D1017]/80 border border-[#1E2533] rounded-2xl p-5 space-y-4 backdrop-blur-md">
+            <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-2xl p-5 space-y-4 backdrop-blur-md">
                 
                 {/* Search Bar Input Group */}
                 <div className="flex flex-col md:flex-row gap-3">
@@ -306,7 +306,7 @@ export default function UsersPage() {
                         <select
                             value={searchType}
                             onChange={(e) => setSearchType(e.target.value)}
-                            className="bg-[#07090E] border-r-0 border-[#1E2533] text-slate-400 px-3 py-3 rounded-l-xl text-xs font-bold uppercase tracking-wider outline-none focus:border-slate-700 appearance-none cursor-pointer"
+                            className="bg-[#000000] border-r-0 border-[#1F1F1F] text-slate-400 px-3 py-3 rounded-l-xl text-xs font-bold uppercase tracking-wider outline-none focus:border-[#262626] appearance-none cursor-pointer"
                             style={{ minWidth: '120px' }}
                         >
                             <option value="ALL">All Fields</option>
@@ -330,7 +330,7 @@ export default function UsersPage() {
                                     searchType === 'REFERRAL' ? "Enter referral code..." :
                                     "Enter USDT ERC20/TRC20 Address..."
                                 }
-                                className="w-full pl-12 pr-4 py-3 bg-[#07090E] border border-[#1E2533] rounded-r-xl text-slate-200 placeholder:text-slate-700 focus:outline-none focus:border-[#FF6B00]/60 transition-all font-medium text-sm"
+                                className="w-full pl-12 pr-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-r-xl text-slate-200 placeholder:text-slate-700 focus:outline-none focus:border-[#FF6B00]/60 transition-all font-medium text-sm"
                             />
                         </div>
                     </div>
@@ -339,7 +339,7 @@ export default function UsersPage() {
                         <button
                             onClick={() => setShowFilters(!showFilters)}
                             className={`flex items-center gap-2 px-5 py-3 border rounded-xl text-xs font-black uppercase tracking-widest transition-all ${
-                                showFilters ? 'bg-[#FF6B00]/10 border-[#FF6B00] text-[#FF6B00]' : 'bg-[#07090E] border-[#1E2533] text-slate-400 hover:text-white'
+                                showFilters ? 'bg-[#FF6B00]/10 border-[#FF6B00] text-[#FF6B00]' : 'bg-[#000000] border-[#1F1F1F] text-slate-400 hover:text-white'
                             }`}
                         >
                             <Filter size={16} />
@@ -350,14 +350,14 @@ export default function UsersPage() {
 
                 {/* Expandable Advanced Filters Accordion */}
                 {showFilters && (
-                    <div className="p-5 bg-[#07090E]/60 border border-[#1E2533]/80 rounded-xl grid grid-cols-1 md:grid-cols-4 gap-4 animate-in slide-in-from-top-2 duration-300">
+                    <div className="p-5 bg-[#000000]/60 border border-[#1F1F1F]/80 rounded-xl grid grid-cols-1 md:grid-cols-4 gap-4 animate-in slide-in-from-top-2 duration-300">
                         
                         <div className="space-y-1">
                             <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-1">KYC STATUS</label>
                             <select
                                 value={kycFilter}
                                 onChange={(e) => setKycFilter(e.target.value)}
-                                className="w-full bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
                             >
                                 <option value="">All Statuses</option>
                                 <option value="NOT_STARTED">Not Started</option>
@@ -372,7 +372,7 @@ export default function UsersPage() {
                             <select
                                 value={statusFilter}
                                 onChange={(e) => setStatusFilter(e.target.value)}
-                                className="w-full bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
                             >
                                 <option value="">All Account Status</option>
                                 <option value="ACTIVE">Active</option>
@@ -388,7 +388,7 @@ export default function UsersPage() {
                                 placeholder="e.g. KE, UG, TZ"
                                 value={countryFilter}
                                 onChange={(e) => setCountryFilter(e.target.value)}
-                                className="w-full bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
                             />
                         </div>
 
@@ -400,7 +400,7 @@ export default function UsersPage() {
                                     placeholder="Min"
                                     value={depositMin}
                                     onChange={(e) => setDepositMin(e.target.value)}
-                                    className="w-full bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                    className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
                                 />
                             </div>
                             <div className="space-y-1">
@@ -410,7 +410,7 @@ export default function UsersPage() {
                                     placeholder="Max"
                                     value={depositMax}
                                     onChange={(e) => setDepositMax(e.target.value)}
-                                    className="w-full bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                    className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
                                 />
                             </div>
                         </div>
@@ -423,7 +423,7 @@ export default function UsersPage() {
                                     placeholder="Min"
                                     value={withdrawMin}
                                     onChange={(e) => setWithdrawMin(e.target.value)}
-                                    className="w-full bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                    className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
                                 />
                             </div>
                             <div className="space-y-1">
@@ -433,7 +433,7 @@ export default function UsersPage() {
                                     placeholder="Max"
                                     value={withdrawMax}
                                     onChange={(e) => setWithdrawMax(e.target.value)}
-                                    className="w-full bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                    className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
                                 />
                             </div>
                         </div>
@@ -446,7 +446,7 @@ export default function UsersPage() {
                                     placeholder="0"
                                     value={referralCountMin}
                                     onChange={(e) => setReferralCountMin(e.target.value)}
-                                    className="w-full bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                    className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
                                 />
                             </div>
                             <div className="space-y-1">
@@ -456,7 +456,7 @@ export default function UsersPage() {
                                     placeholder="100+"
                                     value={referralCountMax}
                                     onChange={(e) => setReferralCountMax(e.target.value)}
-                                    className="w-full bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                    className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
                                 />
                             </div>
                         </div>
@@ -467,7 +467,7 @@ export default function UsersPage() {
                                 type="date"
                                 value={regDateStart}
                                 onChange={(e) => setRegDateStart(e.target.value)}
-                                className="w-full bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
                             />
                         </div>
 
@@ -477,11 +477,11 @@ export default function UsersPage() {
                                 type="date"
                                 value={regDateEnd}
                                 onChange={(e) => setRegDateEnd(e.target.value)}
-                                className="w-full bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
                             />
                         </div>
 
-                        <div className="col-span-full flex justify-end gap-3 mt-2 border-t border-[#1E2533]/50 pt-4">
+                        <div className="col-span-full flex justify-end gap-3 mt-2 border-t border-[#1F1F1F]/50 pt-4">
                             <button
                                 onClick={resetFilters}
                                 className="px-4 py-2 bg-transparent text-slate-500 hover:text-slate-300 text-xs font-bold uppercase tracking-wider"
@@ -490,7 +490,7 @@ export default function UsersPage() {
                             </button>
                             <button
                                 onClick={() => setShowFilters(false)}
-                                className="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-black rounded-lg transition-colors uppercase tracking-wider"
+                                className="px-5 py-2.5 bg-[#141414] hover:bg-slate-700 text-slate-300 text-xs font-black rounded-lg transition-colors uppercase tracking-wider"
                             >
                                 Apply & Close
                             </button>
@@ -500,13 +500,13 @@ export default function UsersPage() {
             </div>
 
             {/* Responsive User Operations Listing Panel */}
-            <div className="bg-[#0D1017]/80 border border-[#1E2533] rounded-3xl overflow-hidden backdrop-blur-md min-h-[400px] flex flex-col shadow-2xl">
+            <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl overflow-hidden backdrop-blur-md min-h-[400px] flex flex-col shadow-2xl">
                 
                 {/* Desktop View Table */}
                 <div className="hidden md:block overflow-x-auto flex-1">
                     <table className="w-full text-left">
                         <thead>
-                            <tr className="bg-white/[0.02] text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-[#1E2533]">
+                            <tr className="bg-white/[0.02] text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-[#1F1F1F]">
                                 <th className="px-6 py-4">User Details</th>
                                 <th className="px-6 py-4">Contact</th>
                                 <th className="px-6 py-4">KYC Status</th>
@@ -515,7 +515,7 @@ export default function UsersPage() {
                                 <th className="px-6 py-4 text-right">Quick Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#1E2533]">
+                        <tbody className="divide-y divide-[#1F1F1F]">
                             {loading ? (
                                 <tr>
                                     <td colSpan={6} className="py-24 text-center">
@@ -596,7 +596,7 @@ export default function UsersPage() {
                 )}
 
                 {/* Pagination Controls */}
-                <div className="p-6 border-t border-[#1E2533] flex items-center justify-between bg-white/[0.01]">
+                <div className="p-6 border-t border-[#1F1F1F] flex items-center justify-between bg-white/[0.01]">
                     <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">
                         Showing {total === 0 ? 0 : (page - 1) * 10 + 1} to {Math.min(page * 10, total)} of {total} users
                     </p>
@@ -604,7 +604,7 @@ export default function UsersPage() {
                         <button
                             onClick={() => setPage(p => Math.max(1, p - 1))}
                             disabled={page === 1}
-                            className="p-2.5 text-slate-500 hover:text-white transition-colors disabled:opacity-20 hover:bg-white/[0.04] rounded-lg border border-[#1E2533]/50"
+                            className="p-2.5 text-slate-500 hover:text-white transition-colors disabled:opacity-20 hover:bg-white/[0.04] rounded-lg border border-[#1F1F1F]/50"
                         >
                             <ChevronLeft size={16} />
                         </button>
@@ -614,7 +614,7 @@ export default function UsersPage() {
                                     key={i}
                                     onClick={() => setPage(i + 1)}
                                     className={`w-9 h-9 rounded-lg font-bold text-xs flex items-center justify-center transition-all border ${
-                                        page === i + 1 ? 'bg-[#FF6B00] border-[#FF6B00] text-white shadow-lg shadow-[#FF6B00]/10' : 'text-slate-400 border-[#1E2533] hover:bg-white/[0.04]'
+                                        page === i + 1 ? 'bg-[#FF6B00] border-[#FF6B00] text-white shadow-lg shadow-[#FF6B00]/10' : 'text-slate-400 border-[#1F1F1F] hover:bg-white/[0.04]'
                                     }`}
                                 >
                                     {i + 1}
@@ -624,7 +624,7 @@ export default function UsersPage() {
                         <button
                             onClick={() => setPage(p => Math.min(Math.ceil(total / 10), p + 1))}
                             disabled={page >= Math.ceil(total / 10)}
-                            className="p-2.5 text-slate-500 hover:text-white transition-colors disabled:opacity-20 hover:bg-white/[0.04] rounded-lg border border-[#1E2533]/50"
+                            className="p-2.5 text-slate-500 hover:text-white transition-colors disabled:opacity-20 hover:bg-white/[0.04] rounded-lg border border-[#1F1F1F]/50"
                         >
                             <ChevronRight size={16} />
                         </button>
@@ -671,7 +671,7 @@ function UserTableRow({ user, onView, onFreeze, onStatusChange }: any) {
         <tr className="group hover:bg-white/[0.01] transition-all duration-300">
             <td className="px-6 py-5">
                 <div className="flex items-center gap-4">
-                    <div className="w-11 h-11 rounded-2xl bg-[#07090E] flex items-center justify-center font-black text-sm text-[#FF6B00] border border-[#1E2533] group-hover:border-[#FF6B00]/30 transition-all shadow-inner uppercase">
+                    <div className="w-11 h-11 rounded-2xl bg-[#000000] flex items-center justify-center font-black text-sm text-[#FF6B00] border border-[#1F1F1F] group-hover:border-[#FF6B00]/30 transition-all shadow-inner uppercase">
                         {user.username?.[0] || 'U'}
                     </div>
                     <div>
@@ -737,10 +737,10 @@ function UserTableRow({ user, onView, onFreeze, onStatusChange }: any) {
 // Card grid component for mobile screen sizes
 function UserMobileCard({ user, onView, onFreeze, onStatusChange }: any) {
     return (
-        <div className="bg-[#0D1017] border border-[#1E2533] rounded-2xl p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#1E2533]/50 pb-3">
+        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#1F1F1F]/50 pb-3">
                 <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#07090E] border border-[#1E2533] flex items-center justify-center font-black text-[#FF6B00]">
+                    <div className="w-10 h-10 rounded-xl bg-[#000000] border border-[#1F1F1F] flex items-center justify-center font-black text-[#FF6B00]">
                         {user.username?.[0]?.toUpperCase()}
                     </div>
                     <div>
@@ -768,7 +768,7 @@ function UserMobileCard({ user, onView, onFreeze, onStatusChange }: any) {
                 </div>
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-[#1E2533]/50">
+            <div className="flex items-center justify-between pt-3 border-t border-[#1F1F1F]/50">
                 <div className={`inline-flex px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-wider ${
                     user.kycStatus === 'APPROVED' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
                 }`}>
@@ -779,7 +779,7 @@ function UserMobileCard({ user, onView, onFreeze, onStatusChange }: any) {
                     <button onClick={onView} className="px-3 py-1.5 bg-[#FF6B00]/10 border border-[#FF6B00]/20 hover:border-[#FF6B00] text-[#FF6B00] rounded-lg text-[9px] font-black uppercase tracking-wider transition-all">
                         Manage Profile
                     </button>
-                    <button onClick={onFreeze} className="p-1.5 bg-slate-800 border border-[#1E2533] text-slate-300 hover:text-white rounded-lg">
+                    <button onClick={onFreeze} className="p-1.5 bg-[#141414] border border-[#1F1F1F] text-slate-300 hover:text-white rounded-lg">
                         <Shield size={14} />
                     </button>
                     <button onClick={onStatusChange} className={`p-1.5 border rounded-lg ${user.status === 'BLOCKED' ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-rose-500/10 border-rose-500/20 text-rose-400'}`}>
@@ -830,8 +830,8 @@ function AddAdminModal({ onClose, onSuccess, triggerAlert }: { onClose: () => vo
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-300 select-none">
-            <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300">
-                <div className="p-6 border-b border-[#1E2533] flex items-center justify-between">
+            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300">
+                <div className="p-6 border-b border-[#1F1F1F] flex items-center justify-between">
                     <h3 className="text-lg font-black text-white uppercase tracking-wider">Promote Platform Administrator</h3>
                     <button onClick={onClose} className="text-slate-500 hover:text-white transition-colors text-2xl font-bold">&times;</button>
                 </div>
@@ -844,9 +844,9 @@ function AddAdminModal({ onClose, onSuccess, triggerAlert }: { onClose: () => vo
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Email or Username"
-                                className="flex-1 bg-[#07090E] border border-[#1E2533] rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-[#FF6B00] transition-all"
+                                className="flex-1 bg-[#000000] border border-[#1F1F1F] rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-[#FF6B00] transition-all"
                             />
-                            <button onClick={handleSearch} className="px-5 py-2.5 bg-white text-[#07090E] text-xs font-black rounded-xl hover:bg-slate-200 transition-colors uppercase tracking-widest shadow-sm">
+                            <button onClick={handleSearch} className="px-5 py-2.5 bg-white text-[#000000] text-xs font-black rounded-xl hover:bg-slate-200 transition-colors uppercase tracking-widest shadow-sm">
                                 {searching ? <Loader2 size={16} className="animate-spin" /> : 'Search'}
                             </button>
                         </div>
@@ -859,10 +859,10 @@ function AddAdminModal({ onClose, onSuccess, triggerAlert }: { onClose: () => vo
                                     key={u._id}
                                     onClick={() => setSelectedUser(u)}
                                     className={`w-full text-left p-3 rounded-xl border transition-all flex items-center gap-3 ${
-                                        selectedUser?._id === u._id ? 'border-[#FF6B00] bg-[#FF6B00]/5' : 'border-[#1E2533] bg-[#07090E]/30 hover:border-white/10'
+                                        selectedUser?._id === u._id ? 'border-[#FF6B00] bg-[#FF6B00]/5' : 'border-[#1F1F1F] bg-[#000000]/30 hover:border-white/10'
                                     }`}
                                 >
-                                    <div className="w-8 h-8 rounded-lg bg-[#07090E] border border-[#1E2533] flex items-center justify-center text-xs font-black text-[#FF6B00]">
+                                    <div className="w-8 h-8 rounded-lg bg-[#000000] border border-[#1F1F1F] flex items-center justify-center text-xs font-black text-[#FF6B00]">
                                         {u.username[0].toUpperCase()}
                                     </div>
                                     <div>
@@ -880,7 +880,7 @@ function AddAdminModal({ onClose, onSuccess, triggerAlert }: { onClose: () => vo
                             <select
                                 value={role}
                                 onChange={(e) => setRole(e.target.value)}
-                                className="w-full bg-[#07090E] border border-[#1E2533] rounded-xl px-4 py-3.5 text-xs font-black uppercase tracking-wider text-slate-300 outline-none focus:border-[#FF6B00] appearance-none cursor-pointer"
+                                className="w-full bg-[#000000] border border-[#1F1F1F] rounded-xl px-4 py-3.5 text-xs font-black uppercase tracking-wider text-slate-300 outline-none focus:border-[#FF6B00] appearance-none cursor-pointer"
                             >
                                 <option value="admin">Platform Admin</option>
                                 <option value="finance">Finance Manager</option>
@@ -891,7 +891,7 @@ function AddAdminModal({ onClose, onSuccess, triggerAlert }: { onClose: () => vo
                         </div>
                     )}
                 </div>
-                <div className="p-6 bg-white/[0.01] border-t border-[#1E2533] flex gap-3">
+                <div className="p-6 bg-white/[0.01] border-t border-[#1F1F1F] flex gap-3">
                     <button onClick={onClose} className="flex-1 py-3.5 text-xs font-black text-slate-500 hover:text-white transition-colors uppercase tracking-widest">Cancel</button>
                     <button
                         onClick={handlePromote}
@@ -937,8 +937,8 @@ function FreezeFundsModal({ user, onClose, onSuccess, triggerAlert }: { user: an
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-300 font-sans select-none">
-            <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300">
-                <div className="p-6 border-b border-[#1E2533]">
+            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300">
+                <div className="p-6 border-b border-[#1F1F1F]">
                     <h3 className="text-lg font-bold text-white flex items-center gap-3 uppercase tracking-wider">
                         <Shield className="text-amber-500" size={22} />
                         Freeze Wallet Funds
@@ -946,7 +946,7 @@ function FreezeFundsModal({ user, onClose, onSuccess, triggerAlert }: { user: an
                     <p className="text-[10px] text-slate-500 mt-1.5 uppercase font-bold tracking-widest">Acting on user: @{user.username}</p>
                 </div>
                 <div className="p-6 space-y-5">
-                    <div className="grid grid-cols-2 gap-2 p-1 bg-[#07090E] border border-[#1E2533] rounded-xl">
+                    <div className="grid grid-cols-2 gap-2 p-1 bg-[#000000] border border-[#1F1F1F] rounded-xl">
                         {['KES', 'USDT'].map(c => (
                             <button
                                 key={c}
@@ -964,7 +964,7 @@ function FreezeFundsModal({ user, onClose, onSuccess, triggerAlert }: { user: an
                             value={amount}
                             onChange={(e) => setAmount(e.target.value)}
                             placeholder="0.00"
-                            className="w-full bg-[#07090E] border border-[#1E2533] rounded-xl px-4 py-3 text-white font-mono text-base focus:border-[#FF6B00] outline-none"
+                            className="w-full bg-[#000000] border border-[#1F1F1F] rounded-xl px-4 py-3 text-white font-mono text-base focus:border-[#FF6B00] outline-none"
                         />
                     </div>
                     <div>
@@ -974,11 +974,11 @@ function FreezeFundsModal({ user, onClose, onSuccess, triggerAlert }: { user: an
                             onChange={(e) => setReason(e.target.value)}
                             placeholder="Describe why funds are being restricted..."
                             rows={3}
-                            className="w-full bg-[#07090E] border border-[#1E2533] rounded-xl px-4 py-3 text-xs text-white resize-none focus:border-[#FF6B00] outline-none"
+                            className="w-full bg-[#000000] border border-[#1F1F1F] rounded-xl px-4 py-3 text-xs text-white resize-none focus:border-[#FF6B00] outline-none"
                         />
                     </div>
                 </div>
-                <div className="p-6 border-t border-[#1E2533] flex gap-3 bg-white/[0.01]">
+                <div className="p-6 border-t border-[#1F1F1F] flex gap-3 bg-white/[0.01]">
                     <button onClick={onClose} className="flex-1 py-3 text-xs font-black text-slate-500 hover:text-white transition-colors uppercase tracking-widest">Cancel</button>
                     <button
                         onClick={handleFreeze}
@@ -1233,10 +1233,10 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
     return (
         <div className="fixed inset-0 z-50 overflow-hidden flex justify-end animate-in fade-in duration-300 select-none">
             <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
-            <div className="relative w-full max-w-3xl bg-[#0D1017] border-l border-[#1E2533] shadow-2xl flex flex-col h-full animate-in slide-in-from-right duration-350">
+            <div className="relative w-full max-w-3xl bg-[#0A0A0A] border-l border-[#1F1F1F] shadow-2xl flex flex-col h-full animate-in slide-in-from-right duration-350">
                 
                 {/* Header Section */}
-                <div className="p-6 border-b border-[#1E2533] flex items-center justify-between">
+                <div className="p-6 border-b border-[#1F1F1F] flex items-center justify-between">
                     <div>
                         <h3 className="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
                             <Shield className="text-[#FF6B00]" size={18} />
@@ -1247,12 +1247,12 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                     <div className="flex items-center gap-2">
                         <button
                             onClick={handleExportData}
-                            className="p-2 text-slate-400 hover:text-white bg-slate-900 hover:bg-slate-800 border border-[#1E2533] rounded-lg transition-all"
+                            className="p-2 text-slate-400 hover:text-white bg-[#0A0A0A] hover:bg-[#141414] border border-[#1F1F1F] rounded-lg transition-all"
                             title="Export Profile Metadata JSON"
                         >
                             <Download size={14} />
                         </button>
-                        <button onClick={onClose} className="p-2 text-slate-500 hover:text-white transition-colors bg-slate-900 border border-[#1E2533]/50 rounded-lg">
+                        <button onClick={onClose} className="p-2 text-slate-500 hover:text-white transition-colors bg-[#0A0A0A] border border-[#1F1F1F]/50 rounded-lg">
                             <X size={16} />
                         </button>
                     </div>
@@ -1266,7 +1266,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                 ) : (
                     <>
                         {/* Drawer Tabs Selection Bar */}
-                        <div className="flex border-b border-[#1E2533] px-6 overflow-x-auto bg-[#07090E]/30 shrink-0 select-none scrollbar-none">
+                        <div className="flex border-b border-[#1F1F1F] px-6 overflow-x-auto bg-[#000000]/30 shrink-0 select-none scrollbar-none">
                             {[
                                 { id: 'details', label: 'General info', icon: Users },
                                 { id: 'kyc', label: 'KYC Audit', icon: UserCheck },
@@ -1296,7 +1296,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                             {activeTab === 'details' && (
                                 <div className="space-y-6 animate-in fade-in duration-300">
                                     <form onSubmit={handleUpdateDetails} className="space-y-4 text-left">
-                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1E2533]/50 pb-2">Profile parameters</h4>
+                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1F1F1F]/50 pb-2">Profile parameters</h4>
                                         
                                         <div className="grid grid-cols-2 gap-4">
                                             <div className="space-y-1.5">
@@ -1305,7 +1305,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                     type="text"
                                                     disabled
                                                     value={profile?.user.username}
-                                                    className="w-full bg-[#07090E] border border-[#1E2533] rounded-xl px-4 py-2.5 text-xs text-slate-500 cursor-not-allowed outline-none"
+                                                    className="w-full bg-[#000000] border border-[#1F1F1F] rounded-xl px-4 py-2.5 text-xs text-slate-500 cursor-not-allowed outline-none"
                                                 />
                                             </div>
                                             <div className="space-y-1.5">
@@ -1314,7 +1314,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                     type="text"
                                                     value={editData.fullName}
                                                     onChange={e => setEditData({ ...editData, fullName: e.target.value })}
-                                                    className="w-full bg-[#07090E] border border-[#1E2533] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none"
+                                                    className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none"
                                                 />
                                             </div>
                                         </div>
@@ -1325,7 +1325,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                 type="email"
                                                 value={editData.email}
                                                 onChange={e => setEditData({ ...editData, email: e.target.value })}
-                                                className="w-full bg-[#07090E] border border-[#1E2533] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none"
+                                                className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none"
                                             />
                                         </div>
 
@@ -1335,7 +1335,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                 <select
                                                     value={editData.role}
                                                     onChange={e => setEditData({ ...editData, role: e.target.value })}
-                                                    className="w-full bg-[#07090E] border border-[#1E2533] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-300 outline-none cursor-pointer"
+                                                    className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-300 outline-none cursor-pointer"
                                                 >
                                                     <option value="user">Platform User</option>
                                                     <option value="admin">Administrator</option>
@@ -1350,7 +1350,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                 <select
                                                     value={editData.status}
                                                     onChange={e => setEditData({ ...editData, status: e.target.value })}
-                                                    className="w-full bg-[#07090E] border border-[#1E2533] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-300 outline-none cursor-pointer"
+                                                    className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-300 outline-none cursor-pointer"
                                                 >
                                                     <option value="ACTIVE">ACTIVE</option>
                                                     <option value="BLOCKED">SUSPENDED</option>
@@ -1369,8 +1369,8 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                     </form>
 
                                     {/* Security & Access Controls */}
-                                    <div className="space-y-4 text-left border-t border-[#1E2533]/60 pt-6">
-                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1E2533]/50 pb-2">Access Credentials</h4>
+                                    <div className="space-y-4 text-left border-t border-[#1F1F1F]/60 pt-6">
+                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1F1F1F]/50 pb-2">Access Credentials</h4>
                                         <div className="flex gap-2 items-end">
                                             <div className="space-y-1.5 flex-1">
                                                 <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Reset Password (Min 8 chars)</label>
@@ -1379,14 +1379,14 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                     value={newPassword}
                                                     onChange={e => setNewPassword(e.target.value)}
                                                     placeholder="Input new secure password..."
-                                                    className="w-full bg-[#07090E] border border-[#1E2533] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none font-mono"
+                                                    className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none font-mono"
                                                 />
                                             </div>
                                             <button
                                                 type="button"
                                                 onClick={handleResetPassword}
                                                 disabled={submitting === 'password'}
-                                                className="px-5 py-3 bg-[#0D1017] hover:bg-slate-900 border border-[#1E2533] text-[#FF6B00] text-[10px] font-black rounded-xl uppercase tracking-widest transition-all"
+                                                className="px-5 py-3 bg-[#0A0A0A] hover:bg-[#0A0A0A] border border-[#1F1F1F] text-[#FF6B00] text-[10px] font-black rounded-xl uppercase tracking-widest transition-all"
                                             >
                                                 Reset Password
                                             </button>
@@ -1416,7 +1416,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                             {/* TAB 2: KYC Reviews */}
                             {activeTab === 'kyc' && (
                                 <div className="space-y-6 animate-in fade-in duration-300 text-left">
-                                    <div className="flex items-center justify-between border-b border-[#1E2533]/50 pb-2">
+                                    <div className="flex items-center justify-between border-b border-[#1F1F1F]/50 pb-2">
                                         <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest">Identity verification audit</h4>
                                         <span className={`px-2.5 py-0.5 rounded-full border text-[9px] font-black uppercase tracking-wider ${
                                             profile?.user.kycStatus === 'APPROVED' ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' : 'text-amber-400 bg-amber-500/10 border-amber-500/20'
@@ -1427,8 +1427,8 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
 
                                     {profile?.kycDocs && profile.kycDocs.length > 0 ? (
                                         profile.kycDocs.map((doc: any, index: number) => (
-                                            <div key={doc._id} className="p-5 bg-[#07090E]/30 border border-[#1E2533] rounded-2xl space-y-4">
-                                                <div className="flex justify-between items-center text-xs text-slate-400 border-b border-[#1E2533]/30 pb-2.5 font-mono">
+                                            <div key={doc._id} className="p-5 bg-[#000000]/30 border border-[#1F1F1F] rounded-2xl space-y-4">
+                                                <div className="flex justify-between items-center text-xs text-slate-400 border-b border-[#1F1F1F]/30 pb-2.5 font-mono">
                                                     <span>Req #{index + 1} ({doc.documentType})</span>
                                                     <span>Doc Number: {doc.documentNumber}</span>
                                                 </div>
@@ -1436,7 +1436,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                     {doc.frontImageUrl && (
                                                         <div className="space-y-1">
                                                             <span className="text-[8px] font-black text-slate-500 uppercase tracking-wider">Document Front</span>
-                                                            <a href={doc.frontImageUrl} target="_blank" rel="noreferrer" className="block relative aspect-video rounded-xl bg-slate-900 overflow-hidden border border-[#1E2533] group hover:border-[#FF6B00]/40 transition-colors">
+                                                            <a href={doc.frontImageUrl} target="_blank" rel="noreferrer" className="block relative aspect-video rounded-xl bg-[#0A0A0A] overflow-hidden border border-[#1F1F1F] group hover:border-[#FF6B00]/40 transition-colors">
                                                                 <img src={doc.frontImageUrl} alt="KYC Front" className="object-cover w-full h-full" />
                                                                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
                                                                     <Eye size={20} className="text-white" />
@@ -1447,7 +1447,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                     {doc.backImageUrl && (
                                                         <div className="space-y-1">
                                                             <span className="text-[8px] font-black text-slate-500 uppercase tracking-wider">Document Back</span>
-                                                            <a href={doc.backImageUrl} target="_blank" rel="noreferrer" className="block relative aspect-video rounded-xl bg-slate-900 overflow-hidden border border-[#1E2533] group hover:border-[#FF6B00]/40 transition-colors">
+                                                            <a href={doc.backImageUrl} target="_blank" rel="noreferrer" className="block relative aspect-video rounded-xl bg-[#0A0A0A] overflow-hidden border border-[#1F1F1F] group hover:border-[#FF6B00]/40 transition-colors">
                                                                 <img src={doc.backImageUrl} alt="KYC Back" className="object-cover w-full h-full" />
                                                                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
                                                                     <Eye size={20} className="text-white" />
@@ -1458,7 +1458,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                     {doc.selfieImageUrl && (
                                                         <div className="space-y-1">
                                                             <span className="text-[8px] font-black text-slate-500 uppercase tracking-wider">User Selfie</span>
-                                                            <a href={doc.selfieImageUrl} target="_blank" rel="noreferrer" className="block relative aspect-video rounded-xl bg-slate-900 overflow-hidden border border-[#1E2533] group hover:border-[#FF6B00]/40 transition-colors">
+                                                            <a href={doc.selfieImageUrl} target="_blank" rel="noreferrer" className="block relative aspect-video rounded-xl bg-[#0A0A0A] overflow-hidden border border-[#1F1F1F] group hover:border-[#FF6B00]/40 transition-colors">
                                                                 <img src={doc.selfieImageUrl} alt="KYC Selfie" className="object-cover w-full h-full" />
                                                                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
                                                                     <Eye size={20} className="text-white" />
@@ -1471,14 +1471,14 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                             </div>
                                         ))
                                     ) : (
-                                        <div className="py-12 bg-[#07090E]/20 border border-dashed border-[#1E2533] rounded-2xl text-center">
+                                        <div className="py-12 bg-[#000000]/20 border border-dashed border-[#1F1F1F] rounded-2xl text-center">
                                             <AlertCircle size={32} className="text-slate-600 mx-auto mb-2" />
                                             <p className="text-xs text-slate-500">No KYC Document files uploaded for this user yet.</p>
                                         </div>
                                     )}
 
                                     {/* Action Toggles for reviews */}
-                                    <div className="border-t border-[#1E2533]/60 pt-6 space-y-4">
+                                    <div className="border-t border-[#1F1F1F]/60 pt-6 space-y-4">
                                         <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest">Compliance actions</h4>
                                         <div className="space-y-3">
                                             <input
@@ -1486,7 +1486,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                 placeholder="Provide rejection reason (only required when rejecting)..."
                                                 value={rejectionReason}
                                                 onChange={e => setRejectionReason(e.target.value)}
-                                                className="w-full bg-[#07090E] border border-[#1E2533] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none"
+                                                className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none"
                                             />
                                             <div className="flex gap-3">
                                                 <button
@@ -1513,14 +1513,14 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                             {activeTab === 'wallet' && (
                                 <div className="space-y-6 animate-in fade-in duration-300 text-left">
                                     <div className="grid grid-cols-2 gap-4">
-                                        <div className="p-5 bg-[#07090E]/30 border border-[#1E2533] rounded-2xl">
+                                        <div className="p-5 bg-[#000000]/30 border border-[#1F1F1F] rounded-2xl">
                                             <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">KES Balance</span>
                                             <p className="text-xl font-black text-white font-mono mt-1">{(profile?.user?.kesBalance || 0).toLocaleString()}</p>
                                             {profile?.wallet?.lockedKES > 0 && (
                                                 <span className="text-[9px] font-bold text-rose-400 mt-2 block font-mono">-{profile.wallet.lockedKES.toLocaleString()} Locked (Frozen)</span>
                                             )}
                                         </div>
-                                        <div className="p-5 bg-[#07090E]/30 border border-[#1E2533] rounded-2xl">
+                                        <div className="p-5 bg-[#000000]/30 border border-[#1F1F1F] rounded-2xl">
                                             <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">USDT Balance</span>
                                             <p className="text-xl font-black text-[#FF6B00] font-mono mt-1">{(profile?.user?.usdtBalance || 0).toLocaleString()}</p>
                                             {profile?.wallet?.lockedUSDT > 0 && (
@@ -1530,15 +1530,15 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                     </div>
 
                                     {/* Manual balance adjustment form */}
-                                    <form onSubmit={handleAdjustBalance} className="p-5 bg-[#07090E]/20 border border-[#1E2533] rounded-2xl space-y-4">
-                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1E2533]/50 pb-2">Modify Wallet Balances (Ledger Adjustment)</h4>
+                                    <form onSubmit={handleAdjustBalance} className="p-5 bg-[#000000]/20 border border-[#1F1F1F] rounded-2xl space-y-4">
+                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1F1F1F]/50 pb-2">Modify Wallet Balances (Ledger Adjustment)</h4>
                                         <div className="grid grid-cols-3 gap-3">
                                             <div className="space-y-1">
                                                 <label className="text-[8px] font-black text-slate-500 uppercase tracking-widest pl-0.5">Currency</label>
                                                 <select
                                                     value={adjustData.currency}
                                                     onChange={e => setAdjustData({ ...adjustData, currency: e.target.value })}
-                                                    className="w-full bg-[#07090E] border border-[#1E2533] rounded-lg px-2 py-2 text-xs text-slate-300 outline-none"
+                                                    className="w-full bg-[#000000] border border-[#1F1F1F] rounded-lg px-2 py-2 text-xs text-slate-300 outline-none"
                                                 >
                                                     <option value="KES">KES Ledger</option>
                                                     <option value="USDT">USDT Ledger</option>
@@ -1549,7 +1549,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                 <select
                                                     value={adjustData.type}
                                                     onChange={e => setAdjustData({ ...adjustData, type: e.target.value })}
-                                                    className="w-full bg-[#07090E] border border-[#1E2533] rounded-lg px-2 py-2 text-xs text-slate-300 outline-none"
+                                                    className="w-full bg-[#000000] border border-[#1F1F1F] rounded-lg px-2 py-2 text-xs text-slate-300 outline-none"
                                                 >
                                                     <option value="CREDIT">CREDIT (+) </option>
                                                     <option value="DEBIT">DEBIT (-) </option>
@@ -1562,7 +1562,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                     value={adjustData.amount}
                                                     onChange={e => setAdjustData({ ...adjustData, amount: e.target.value })}
                                                     placeholder="0.00"
-                                                    className="w-full bg-[#07090E] border border-[#1E2533] focus:border-[#FF6B00] rounded-lg px-3 py-2 text-xs text-white outline-none font-mono"
+                                                    className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-lg px-3 py-2 text-xs text-white outline-none font-mono"
                                                     required
                                                 />
                                             </div>
@@ -1575,7 +1575,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                 value={adjustData.reason}
                                                 onChange={e => setAdjustData({ ...adjustData, reason: e.target.value })}
                                                 placeholder="Provide reason for balance change..."
-                                                className="w-full bg-[#07090E] border border-[#1E2533] focus:border-[#FF6B00] rounded-lg px-3 py-2.5 text-xs text-white outline-none"
+                                                className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-lg px-3 py-2.5 text-xs text-white outline-none"
                                                 required
                                             />
                                         </div>
@@ -1591,7 +1591,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
 
                                     {/* Active restrictions holds */}
                                     <div className="space-y-3">
-                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1E2533]/50 pb-2 flex items-center gap-2">
+                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1F1F1F]/50 pb-2 flex items-center gap-2">
                                             <Shield size={14} className="text-amber-500" />
                                             Active Funds Restrictions
                                         </h4>
@@ -1599,7 +1599,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                             <div className="space-y-2">
                                                 {/* Iterate on holds if loaded */}
                                                 {profile?.kycDocs?.[0] /* Dummy check or list holds */}
-                                                <div className="p-4 bg-[#07090E]/30 border border-[#1E2533] rounded-xl flex items-center justify-between font-mono">
+                                                <div className="p-4 bg-[#000000]/30 border border-[#1F1F1F] rounded-xl flex items-center justify-between font-mono">
                                                     <div>
                                                         <p className="text-xs font-black text-amber-500">Restricted Ledger Balance</p>
                                                         <p className="text-[9px] text-slate-500 mt-1 font-sans">Triggered by system freeze operations</p>
@@ -1634,11 +1634,11 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
 
                                     {/* Failed logins & security details */}
                                     <div className="grid grid-cols-2 gap-4 font-mono">
-                                        <div className="p-4 bg-[#07090E]/30 border border-[#1E2533] rounded-xl">
+                                        <div className="p-4 bg-[#000000]/30 border border-[#1F1F1F] rounded-xl">
                                             <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest font-sans">Failed attempts (30d)</span>
                                             <p className="text-lg font-black text-white mt-1">{profile?.securitySummary?.failedLoginCount || 0}</p>
                                         </div>
-                                        <div className="p-4 bg-[#07090E]/30 border border-[#1E2533] rounded-xl">
+                                        <div className="p-4 bg-[#000000]/30 border border-[#1F1F1F] rounded-xl">
                                             <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest font-sans">Suspicious login flags</span>
                                             <p className="text-lg font-black text-white mt-1">{profile?.securitySummary?.suspiciousLoginCount || 0}</p>
                                         </div>
@@ -1646,7 +1646,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
 
                                     {/* Active Devices / Sessions */}
                                     <div className="space-y-3">
-                                        <div className="flex items-center justify-between border-b border-[#1E2533]/50 pb-2">
+                                        <div className="flex items-center justify-between border-b border-[#1F1F1F]/50 pb-2">
                                             <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest">Active Device Sessions</h4>
                                             <button
                                                 onClick={handleForceLogout}
@@ -1660,7 +1660,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                         <div className="space-y-2.5 font-mono">
                                             {profile?.sessions && profile.sessions.length > 0 ? (
                                                 profile.sessions.map((sess: any) => (
-                                                    <div key={sess._id} className="p-4 bg-[#07090E]/30 border border-[#1E2533] rounded-xl flex items-center justify-between group">
+                                                    <div key={sess._id} className="p-4 bg-[#000000]/30 border border-[#1F1F1F] rounded-xl flex items-center justify-between group">
                                                         <div className="space-y-1">
                                                             <div className="flex items-center gap-2 text-xs text-white">
                                                                 <Smartphone size={14} className="text-slate-500" />
@@ -1691,17 +1691,17 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
 
                                     {/* Security Event Log Timeline */}
                                     <div className="space-y-3">
-                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1E2533]/50 pb-2">Access event log</h4>
+                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1F1F1F]/50 pb-2">Access event log</h4>
                                         <div className="space-y-2.5 font-mono text-[10px] text-slate-400">
                                             {profile?.securityEvents && profile.securityEvents.length > 0 ? (
                                                 profile.securityEvents.map((evt: any) => (
-                                                    <div key={evt._id} className="p-3 bg-[#07090E]/20 border border-[#1E2533]/50 rounded-lg flex justify-between items-start gap-4">
+                                                    <div key={evt._id} className="p-3 bg-[#000000]/20 border border-[#1F1F1F]/50 rounded-lg flex justify-between items-start gap-4">
                                                         <div className="space-y-1">
                                                             <div className="flex items-center gap-1.5">
                                                                 <span className={`text-[8px] font-black uppercase px-1 rounded ${
                                                                     evt.severity === 'high' ? 'bg-rose-500/10 text-rose-400' :
                                                                     evt.severity === 'medium' ? 'bg-amber-500/10 text-amber-400' :
-                                                                    'bg-slate-800 text-slate-400'
+                                                                    'bg-[#141414] text-slate-400'
                                                                 }`}>{evt.type}</span>
                                                                 <span className="text-slate-500">•</span>
                                                                 <span className="font-medium text-slate-300 font-sans">{evt.message}</span>
@@ -1724,11 +1724,11 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                     
                                     {/* Recent Transactions List */}
                                     <div className="space-y-3">
-                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1E2533]/50 pb-2">Financial transactions (Last 50)</h4>
+                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1F1F1F]/50 pb-2">Financial transactions (Last 50)</h4>
                                         <div className="space-y-2 font-mono">
                                             {profile?.transactions && profile.transactions.length > 0 ? (
                                                 profile.transactions.map((tx: any) => (
-                                                    <div key={tx._id} className="p-3 bg-[#07090E]/20 border border-[#1E2533] rounded-xl flex items-center justify-between">
+                                                    <div key={tx._id} className="p-3 bg-[#000000]/20 border border-[#1F1F1F] rounded-xl flex items-center justify-between">
                                                         <div className="flex items-center gap-3">
                                                             <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                                                                 tx.type === 'DEPOSIT' ? 'text-emerald-400 bg-emerald-500/10' : 'text-[#FF6B00] bg-[#FF6B00]/10'
@@ -1753,11 +1753,11 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
 
                                     {/* Sent System Notifications Drawer */}
                                     <div className="space-y-3">
-                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1E2533]/50 pb-2">Dispatched notifications</h4>
+                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1F1F1F]/50 pb-2">Dispatched notifications</h4>
                                         <div className="space-y-2 font-mono text-[10px] text-slate-400">
                                             {profile?.notifications && profile.notifications.length > 0 ? (
                                                 profile.notifications.map((notif: any) => (
-                                                    <div key={notif._id} className="p-3 bg-[#07090E]/20 border border-[#1E2533] rounded-xl space-y-1">
+                                                    <div key={notif._id} className="p-3 bg-[#000000]/20 border border-[#1F1F1F] rounded-xl space-y-1">
                                                         <div className="flex justify-between items-center text-[9px] text-slate-500 font-sans uppercase">
                                                             <span className="font-bold text-[#FF6B00]">{notif.type} Alert</span>
                                                             <span>{new Date(notif.createdAt).toLocaleDateString()}</span>
@@ -1773,8 +1773,8 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                     </div>
 
                                     {/* Direct dispatch notification form */}
-                                    <form onSubmit={handleSendNotification} className="p-5 bg-[#07090E]/20 border border-[#1E2533] rounded-2xl space-y-4">
-                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1E2533]/50 pb-2 flex items-center gap-2">
+                                    <form onSubmit={handleSendNotification} className="p-5 bg-[#000000]/20 border border-[#1F1F1F] rounded-2xl space-y-4">
+                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1F1F1F]/50 pb-2 flex items-center gap-2">
                                             <Send size={14} className="text-[#FF6B00]" />
                                             Dispatch custom user alert
                                         </h4>
@@ -1784,7 +1784,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                             <select
                                                 value={notifyData.type}
                                                 onChange={e => setNotifyData({ ...notifyData, type: e.target.value })}
-                                                className="w-full bg-[#07090E] border border-[#1E2533] rounded-lg px-2 py-2 text-xs text-slate-300 outline-none"
+                                                className="w-full bg-[#000000] border border-[#1F1F1F] rounded-lg px-2 py-2 text-xs text-slate-300 outline-none"
                                             >
                                                 <option value="SYSTEM">System Updates (General)</option>
                                                 <option value="SECURITY">Access & Security Warnings</option>
@@ -1799,7 +1799,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                 value={notifyData.title}
                                                 onChange={e => setNotifyData({ ...notifyData, title: e.target.value })}
                                                 placeholder="Verification updates, login alerts, etc."
-                                                className="w-full bg-[#07090E] border border-[#1E2533] focus:border-[#FF6B00] rounded-lg px-3 py-2 text-xs text-white outline-none"
+                                                className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-lg px-3 py-2 text-xs text-white outline-none"
                                                 required
                                             />
                                         </div>
@@ -1811,7 +1811,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                 onChange={e => setNotifyData({ ...notifyData, message: e.target.value })}
                                                 placeholder="Provide detailed notification instructions..."
                                                 rows={2}
-                                                className="w-full bg-[#07090E] border border-[#1E2533] focus:border-[#FF6B00] rounded-lg px-3 py-2 text-xs text-white resize-none outline-none"
+                                                className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-lg px-3 py-2 text-xs text-white resize-none outline-none"
                                                 required
                                             />
                                         </div>
@@ -1827,23 +1827,23 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
 
                                     {/* Support tickets history */}
                                     <div className="space-y-3">
-                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1E2533]/50 pb-2 flex items-center gap-2">
+                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1F1F1F]/50 pb-2 flex items-center gap-2">
                                             <Ticket size={14} className="text-[#FF6B00]" />
                                             Platform support history
                                         </h4>
                                         <div className="space-y-2.5 font-mono text-[10px] text-slate-400">
                                             {profile?.tickets && profile.tickets.length > 0 ? (
                                                 profile.tickets.map((tkt: any) => (
-                                                    <div key={tkt._id} className="p-3.5 bg-[#07090E]/30 border border-[#1E2533] rounded-xl flex items-center justify-between font-sans">
+                                                    <div key={tkt._id} className="p-3.5 bg-[#000000]/30 border border-[#1F1F1F] rounded-xl flex items-center justify-between font-sans">
                                                         <div className="space-y-1">
                                                             <div className="flex items-center gap-2">
                                                                 <span className="text-xs font-bold text-white">{tkt.subject}</span>
-                                                                <span className="text-[8px] font-black text-slate-500 uppercase tracking-wider bg-slate-900 border border-[#1E2533] px-1 rounded">{tkt.category}</span>
+                                                                <span className="text-[8px] font-black text-slate-500 uppercase tracking-wider bg-[#0A0A0A] border border-[#1F1F1F] px-1 rounded">{tkt.category}</span>
                                                             </div>
                                                             <p className="text-[9px] text-slate-500 font-mono">Opened {new Date(tkt.createdAt).toLocaleDateString()} • {tkt.replies} replies</p>
                                                         </div>
                                                         <span className={`px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-wider ${
-                                                            tkt.status === 'CLOSED' ? 'bg-slate-900 text-slate-500 border border-[#1E2533]' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                                                            tkt.status === 'CLOSED' ? 'bg-[#0A0A0A] text-slate-500 border border-[#1F1F1F]' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
                                                         }`}>{tkt.status}</span>
                                                     </div>
                                                 ))

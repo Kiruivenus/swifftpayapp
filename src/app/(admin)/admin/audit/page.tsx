@@ -98,7 +98,7 @@ export default function AuditLogsPage() {
                     <button
                         onClick={() => fetchLogs()}
                         disabled={loading}
-                        className="p-2.5 bg-[#0D1017] hover:bg-[#0D1017]/80 text-slate-400 border border-[#1E2533] rounded-xl transition-all outline-none"
+                        className="p-2.5 bg-[#0A0A0A] hover:bg-[#0A0A0A]/80 text-slate-400 border border-[#1F1F1F] rounded-xl transition-all outline-none"
                     >
                         <RefreshCw size={18} className={loading ? 'animate-spin' : ''} />
                     </button>
@@ -121,7 +121,7 @@ export default function AuditLogsPage() {
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Search logs by actor, action, target, or IP..."
-                        className="w-full pl-12 pr-4 py-3 bg-[#0D1017] border border-[#1E2533] rounded-2xl text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-primary-orange/50 focus:ring-1 focus:ring-primary-orange/20 transition-all font-semibold text-sm"
+                        className="w-full pl-12 pr-4 py-3 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-primary-orange/50 focus:ring-1 focus:ring-primary-orange/20 transition-all font-semibold text-sm"
                     />
                 </div>
                 <div className="flex gap-4">
@@ -129,7 +129,7 @@ export default function AuditLogsPage() {
                         <select
                             value={severity}
                             onChange={(e) => setSeverity(e.target.value)}
-                            className="appearance-none flex items-center gap-2 px-6 pr-10 py-3 bg-[#0D1017] border border-[#1E2533] rounded-2xl text-slate-400 font-bold text-xs uppercase tracking-widest hover:border-[#2C374E] transition-all focus:outline-none min-w-[150px] cursor-pointer"
+                            className="appearance-none flex items-center gap-2 px-6 pr-10 py-3 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl text-slate-400 font-bold text-xs uppercase tracking-widest hover:border-[#2C374E] transition-all focus:outline-none min-w-[150px] cursor-pointer"
                         >
                             <option value="">All Severities</option>
                             <option value="INFO">Info</option>
@@ -142,11 +142,11 @@ export default function AuditLogsPage() {
             </div>
 
             {/* Audit Table */}
-            <div className="bg-[#0D1017] border border-[#1E2533] rounded-2xl overflow-hidden shadow-2xl">
+            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl overflow-hidden shadow-2xl">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left">
                         <thead>
-                            <tr className="bg-[#07090E]/50 text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-[#1E2533]">
+                            <tr className="bg-[#000000]/50 text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-[#1F1F1F]">
                                 <th className="px-6 py-4">Timestamp</th>
                                 <th className="px-6 py-4">Administrator / Actor</th>
                                 <th className="px-6 py-4">Action</th>
@@ -155,7 +155,7 @@ export default function AuditLogsPage() {
                                 <th className="px-6 py-4 text-right">Details</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#1E2533]">
+                        <tbody className="divide-y divide-[#1F1F1F]">
                             {loading ? (
                                 Array(5).fill(0).map((_, i) => (
                                     <tr key={i} className="animate-pulse">
@@ -185,7 +185,7 @@ export default function AuditLogsPage() {
                 </div>
 
                 {/* Footer info */}
-                <div className="p-6 border-t border-[#1E2533] flex items-center justify-between font-sans">
+                <div className="p-6 border-t border-[#1F1F1F] flex items-center justify-between font-sans">
                     <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">Audit logs are immutable and server-verified for system integrity.</p>
                     {page < totalPages && (
                         <button
@@ -202,7 +202,7 @@ export default function AuditLogsPage() {
 
             {/* Activity Summary Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-sans">
-                <div className="p-6 bg-[#0D1017] border border-[#1E2533] rounded-2xl flex items-center gap-4 transition-transform hover:scale-[1.02] shadow-2xl">
+                <div className="p-6 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl flex items-center gap-4 transition-transform hover:scale-[1.02] shadow-2xl">
                     <div className="w-10 h-10 rounded-xl bg-primary-orange/10 border border-primary-orange/20 text-primary-orange flex items-center justify-center">
                         <Activity size={20} />
                     </div>
@@ -211,7 +211,7 @@ export default function AuditLogsPage() {
                         <p className="text-lg font-black text-white font-mono">{stats.last24h.toLocaleString()} Events</p>
                     </div>
                 </div>
-                <div className="p-6 bg-[#0D1017] border border-[#1E2533] rounded-2xl flex items-center gap-4 transition-transform hover:scale-[1.02] shadow-2xl">
+                <div className="p-6 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl flex items-center gap-4 transition-transform hover:scale-[1.02] shadow-2xl">
                     <div className="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center">
                         <Shield size={20} />
                     </div>
@@ -220,7 +220,7 @@ export default function AuditLogsPage() {
                         <p className="text-lg font-black text-white font-mono">{stats.criticalLast24h.toLocaleString()} Events</p>
                     </div>
                 </div>
-                <div className="p-6 bg-[#0D1017] border border-[#1E2533] rounded-2xl flex items-center gap-4 transition-transform hover:scale-[1.02] shadow-2xl">
+                <div className="p-6 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl flex items-center gap-4 transition-transform hover:scale-[1.02] shadow-2xl">
                     <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
                         <Terminal size={20} />
                     </div>
@@ -234,8 +234,8 @@ export default function AuditLogsPage() {
             {/* Detail Modal/Drawer */}
             {showDetail && selectedLog && (
                 <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/60 backdrop-blur-md p-4 animate-in fade-in duration-300">
-                    <div className="w-full max-w-lg h-full bg-[#0D1017] border-l border-[#1E2533] shadow-2xl overflow-y-auto animate-in slide-in-from-right duration-500">
-                        <div className="sticky top-0 p-6 border-b border-[#1E2533] bg-[#0D1017]/85 backdrop-blur-md flex items-center justify-between z-10">
+                    <div className="w-full max-w-lg h-full bg-[#0A0A0A] border-l border-[#1F1F1F] shadow-2xl overflow-y-auto animate-in slide-in-from-right duration-500">
+                        <div className="sticky top-0 p-6 border-b border-[#1F1F1F] bg-[#0A0A0A]/85 backdrop-blur-md flex items-center justify-between z-10">
                             <div>
                                 <h3 className="text-base font-bold text-white uppercase tracking-wider">Log Details</h3>
                                 <p className="text-xs text-slate-500 font-mono mt-1">ID: {selectedLog._id}</p>
@@ -261,7 +261,7 @@ export default function AuditLogsPage() {
                                 </div>
                             </div>
 
-                            <div className="p-5 bg-[#07090E] rounded-2xl border border-[#1E2533] shadow-inner">
+                            <div className="p-5 bg-[#000000] rounded-2xl border border-[#1F1F1F] shadow-inner">
                                 <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4">Actor Context</p>
                                 <div className="space-y-4 text-xs font-mono">
                                     <div className="flex justify-between items-center">
@@ -281,7 +281,7 @@ export default function AuditLogsPage() {
 
                             <div>
                                 <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3 pl-0.5">Action Details</p>
-                                <div className="p-5 bg-[#07090E] rounded-2xl border border-[#1E2533] space-y-4 text-xs font-mono">
+                                <div className="p-5 bg-[#000000] rounded-2xl border border-[#1F1F1F] space-y-4 text-xs font-mono">
                                     <div className="flex justify-between">
                                         <span className="text-slate-500 font-sans font-medium">Type</span>
                                         <span className="font-bold text-emerald-400 uppercase tracking-wider">{selectedLog.actionType}</span>
@@ -295,7 +295,7 @@ export default function AuditLogsPage() {
 
                             <div>
                                 <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3 pl-0.5">Changes Metadata</p>
-                                <pre className="p-6 bg-[#07090E] rounded-2xl border border-[#1E2533] text-[11px] text-primary-orange font-mono overflow-x-auto whitespace-pre-wrap leading-relaxed shadow-inner">
+                                <pre className="p-6 bg-[#000000] rounded-2xl border border-[#1F1F1F] text-[11px] text-primary-orange font-mono overflow-x-auto whitespace-pre-wrap leading-relaxed shadow-inner">
                                     {JSON.stringify(selectedLog.details, null, 2)}
                                 </pre>
                             </div>
@@ -321,7 +321,7 @@ function AuditLogRow({ log, onViewDetails }: any) {
                 'text-primary-orange bg-primary-orange/10 border-primary-orange/20';
 
     return (
-        <tr className="group hover:bg-[#07090E]/50 transition-all duration-300">
+        <tr className="group hover:bg-[#000000]/50 transition-all duration-300">
             <td className="px-6 py-5">
                 <div className="flex items-center gap-3">
                     <Clock size={14} className="text-slate-600" />
@@ -332,7 +332,7 @@ function AuditLogRow({ log, onViewDetails }: any) {
             </td>
             <td className="px-6 py-5">
                 <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#07090E] border border-[#1E2533] flex items-center justify-center text-[9px] font-black text-slate-400 shadow-inner">
+                    <div className="w-8 h-8 rounded-lg bg-[#000000] border border-[#1F1F1F] flex items-center justify-center text-[9px] font-black text-slate-400 shadow-inner">
                         {(log.actorName || 'S').split(' ').map((n: string) => n[0]).join('')}
                     </div>
                     <div>

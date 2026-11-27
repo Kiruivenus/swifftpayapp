@@ -12,10 +12,10 @@
 }
 
 :root {
-  --background: #07090E;
+  --background: #000000;
   --foreground: #f8fafc;
-  --card: #0D1017;
-  --border: #1E2533;
+  --card: #0A0A0A;
+  --border: #1F1F1F;
   --primary: #FF7A00;
 }
 
@@ -37,12 +37,12 @@ body {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #1F1F1F;
   border-radius: 10px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #333333;
 }
 
 /* Animations */

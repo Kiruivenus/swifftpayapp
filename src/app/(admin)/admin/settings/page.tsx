@@ -86,9 +86,9 @@ export default function SettingsPage() {
     // Brand Colors & Typography
     const [brandColors, setBrandColors] = useState({
         primary: '#FF6B00',
-        secondary: '#0D1017',
-        darkBase: '#050816',
-        cardBg: '#0D1017'
+        secondary: '#0A0A0A',
+        darkBase: '#000000',
+        cardBg: '#0A0A0A'
     });
     const [typography, setTypography] = useState('Outfit');
 
@@ -194,9 +194,9 @@ export default function SettingsPage() {
                 if (s.brandColors) {
                     setBrandColors({
                         primary: s.brandColors.primary || '#FF6B00',
-                        secondary: s.brandColors.secondary || '#0D1017',
-                        darkBase: s.brandColors.darkBase || '#050816',
-                        cardBg: s.brandColors.cardBg || '#0D1017'
+                        secondary: s.brandColors.secondary || '#0A0A0A',
+                        darkBase: s.brandColors.darkBase || '#000000',
+                        cardBg: s.brandColors.cardBg || '#0A0A0A'
                     });
                 }
                 setTypography(s.typography || 'Outfit');
@@ -589,7 +589,7 @@ export default function SettingsPage() {
 
     if (loading) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4 font-sans bg-[#050816]">
+            <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4 font-sans bg-[#000000]">
                 <Loader2 className="animate-spin text-primary-orange" size={40} />
                 <p className="text-slate-500 font-bold uppercase tracking-widest text-xs animate-pulse">Initializing Administrative Command Desk...</p>
             </div>
@@ -597,7 +597,7 @@ export default function SettingsPage() {
     }
 
     return (
-        <div className="space-y-8 animate-in fade-in duration-500 pb-20 font-sans min-h-screen text-slate-100 bg-[#050816]">
+        <div className="space-y-8 animate-in fade-in duration-500 pb-20 font-sans min-h-screen text-slate-100 bg-[#000000]">
             
             {/* Global Warning Status Alert Popup */}
             {statusAlert && (
@@ -618,7 +618,7 @@ export default function SettingsPage() {
                 <div className="flex flex-wrap items-center gap-3">
                     <button
                         onClick={() => fetchData()}
-                        className="p-3 bg-[#0D1017] hover:bg-white/[0.03] text-slate-400 hover:text-white rounded-xl border border-[#1E2533] transition-all outline-none"
+                        className="p-3 bg-[#0A0A0A] hover:bg-white/[0.03] text-slate-400 hover:text-white rounded-xl border border-[#1F1F1F] transition-all outline-none"
                         title="Force telemetric refresh"
                     >
                         <RefreshCw size={16} />
@@ -678,7 +678,7 @@ export default function SettingsPage() {
                         className={`flex items-center gap-2 px-4 py-3 rounded-xl border font-bold text-xs uppercase tracking-wider transition-all whitespace-nowrap outline-none ${
                             activeTab === t.id 
                                 ? 'bg-primary-orange-light text-primary-orange border-primary-orange/30 shadow-md' 
-                                : 'bg-[#0D1017] border-[#1E2533] text-slate-400 hover:text-slate-200'
+                                : 'bg-[#0A0A0A] border-[#1F1F1F] text-slate-400 hover:text-slate-200'
                         }`}
                     >
                         {t.icon}
@@ -702,7 +702,7 @@ export default function SettingsPage() {
                                 { label: 'Pending KYC Review', value: overview?.pendingKycReviews || 0, desc: 'Compliance backlog' },
                                 { label: 'Pending Withdrawals', value: overview?.pendingWithdrawals || 0, desc: 'Treasury payouts' }
                             ].map((card, i) => (
-                                <div key={i} className="bg-[#0D1017] border border-[#1E2533] rounded-2xl p-5 shadow-2xl hover:border-white/10 transition-all duration-300">
+                                <div key={i} className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-5 shadow-2xl hover:border-white/10 transition-all duration-300">
                                     <p className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">{card.label}</p>
                                     <h3 className="text-xl font-black text-white mt-1.5 font-mono">{card.value}</h3>
                                     <p className="text-[9px] text-slate-600 mt-1 uppercase font-semibold">{card.desc}</p>
@@ -718,7 +718,7 @@ export default function SettingsPage() {
                                 { label: 'Queue Backlog', value: health?.metrics?.queueLength !== undefined ? health.metrics.queueLength : '0', desc: 'Queued Emails' },
                                 { label: 'Last Config Backup', value: overview?.lastBackupTime !== 'N/A' && overview?.lastBackupTime ? new Date(overview.lastBackupTime).toLocaleTimeString() : 'N/A', desc: 'JSON snapshot' }
                             ].map((card, i) => (
-                                <div key={i} className="bg-[#0D1017] border border-[#1E2533] rounded-2xl p-5 shadow-2xl hover:border-white/10 transition-all duration-300">
+                                <div key={i} className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-5 shadow-2xl hover:border-white/10 transition-all duration-300">
                                     <p className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">{card.label}</p>
                                     <div className="flex items-center gap-2 mt-1.5">
                                         <h3 className={`text-base font-black font-mono ${
@@ -736,7 +736,7 @@ export default function SettingsPage() {
                         {/* Health Monitoring Metrics */}
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                             {/* Live System Performance Gauges */}
-                            <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-6 shadow-2xl space-y-6 lg:col-span-2">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl space-y-6 lg:col-span-2">
                                 <div className="flex items-center justify-between pb-4 border-b border-white/5">
                                     <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                         <Activity className="text-primary-orange" size={16} />
@@ -747,12 +747,12 @@ export default function SettingsPage() {
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     {/* CPU Usage Meter */}
-                                    <div className="space-y-2 bg-[#050816] border border-white/5 rounded-2xl p-4">
+                                    <div className="space-y-2 bg-[#000000] border border-white/5 rounded-2xl p-4">
                                         <div className="flex items-center justify-between text-[10px] font-bold uppercase text-slate-400">
                                             <span>CPU LOAD</span>
                                             <span className="font-mono text-white text-xs">{health?.metrics?.cpuUsage || 0}%</span>
                                         </div>
-                                        <div className="w-full bg-[#0D1017] h-2.5 rounded-full overflow-hidden border border-white/5 flex">
+                                        <div className="w-full bg-[#0A0A0A] h-2.5 rounded-full overflow-hidden border border-white/5 flex">
                                             <div 
                                                 style={{ width: `${health?.metrics?.cpuUsage || 5}%` }} 
                                                 className={`h-full rounded-full transition-all duration-1000 ${
@@ -764,12 +764,12 @@ export default function SettingsPage() {
                                     </div>
 
                                     {/* RAM Usage Meter */}
-                                    <div className="space-y-2 bg-[#050816] border border-white/5 rounded-2xl p-4">
+                                    <div className="space-y-2 bg-[#000000] border border-white/5 rounded-2xl p-4">
                                         <div className="flex items-center justify-between text-[10px] font-bold uppercase text-slate-400">
                                             <span>RAM UTILIZATION</span>
                                             <span className="font-mono text-white text-xs">{health?.metrics?.ramUsage || 0}%</span>
                                         </div>
-                                        <div className="w-full bg-[#0D1017] h-2.5 rounded-full overflow-hidden border border-white/5 flex">
+                                        <div className="w-full bg-[#0A0A0A] h-2.5 rounded-full overflow-hidden border border-white/5 flex">
                                             <div 
                                                 style={{ width: `${health?.metrics?.ramUsage || 10}%` }} 
                                                 className={`h-full rounded-full transition-all duration-1000 bg-emerald-500`}
@@ -781,7 +781,7 @@ export default function SettingsPage() {
                                     </div>
 
                                     {/* DB latency stats */}
-                                    <div className="space-y-2 bg-[#050816] border border-white/5 rounded-2xl p-4">
+                                    <div className="space-y-2 bg-[#000000] border border-white/5 rounded-2xl p-4">
                                         <p className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">DATABASE QUERY LATENCY</p>
                                         <div className="flex items-baseline gap-2">
                                             <span className="text-2xl font-black text-white font-mono">{health?.metrics?.dbLatencyMs || 0}</span>
@@ -793,7 +793,7 @@ export default function SettingsPage() {
                                     </div>
 
                                     {/* API response times */}
-                                    <div className="space-y-2 bg-[#050816] border border-white/5 rounded-2xl p-4">
+                                    <div className="space-y-2 bg-[#000000] border border-white/5 rounded-2xl p-4">
                                         <p className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">API RESPONSE TIMES</p>
                                         <div className="flex items-baseline gap-2">
                                             <span className="text-2xl font-black text-white font-mono">{health?.metrics?.apiResponseTimeMs || 0}</span>
@@ -805,7 +805,7 @@ export default function SettingsPage() {
                             </div>
 
                             {/* Threat Intelligence Feed */}
-                            <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-6 shadow-2xl space-y-4">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl space-y-4">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-3 border-b border-white/5">
                                     <Shield className="text-rose-500" size={16} />
                                     Threat Alerts
@@ -840,7 +840,7 @@ export default function SettingsPage() {
                         {/* Config Column */}
                         <div className="lg:col-span-2 space-y-8">
                             {/* General status switches */}
-                            <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-8 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                     <Sliders className="text-primary-orange" size={16} />
                                     Platform Toggles
@@ -899,7 +899,7 @@ export default function SettingsPage() {
                                             onChange={(e) => setMaintenanceMessage(e.target.value)}
                                             rows={2}
                                             placeholder="System undergoing maintenance..."
-                                            className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 focus:outline-none resize-none font-semibold focus:border-rose-500/35"
+                                            className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 focus:outline-none resize-none font-semibold focus:border-rose-500/35"
                                         />
                                     </div>
                                 )}
@@ -911,7 +911,7 @@ export default function SettingsPage() {
                                             type="text"
                                             value={platformName}
                                             onChange={(e) => setPlatformName(e.target.value)}
-                                            className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange uppercase font-bold"
+                                            className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange uppercase font-bold"
                                         />
                                     </div>
                                     <div className="space-y-2">
@@ -920,14 +920,14 @@ export default function SettingsPage() {
                                             type="email"
                                             value={supportEmail}
                                             onChange={(e) => setSupportEmail(e.target.value)}
-                                            className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-mono"
+                                            className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-mono"
                                         />
                                     </div>
                                 </div>
                             </div>
 
                             {/* Referral Rewards configuration */}
-                            <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-8 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
                                 <div className="flex items-center justify-between pb-4 border-b border-white/5">
                                     <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                         <Gift className="text-primary-orange" size={16} />
@@ -936,7 +936,7 @@ export default function SettingsPage() {
                                     <button 
                                         onClick={() => setReferralEnabled(!referralEnabled)}
                                         className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border transition-all ${
-                                            referralEnabled ? 'bg-primary-orange-light text-primary-orange border-primary-orange/20' : 'bg-[#050816] border-white/5 text-slate-600'
+                                            referralEnabled ? 'bg-primary-orange-light text-primary-orange border-primary-orange/20' : 'bg-[#000000] border-white/5 text-slate-600'
                                         }`}
                                     >
                                         {referralEnabled ? 'ACTIVE' : 'DEACTIVE'}
@@ -952,7 +952,7 @@ export default function SettingsPage() {
                                                     type="number"
                                                     value={referralMinRewardUsd}
                                                     onChange={(e) => setReferralMinRewardUsd(Number(e.target.value))}
-                                                    className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
+                                                    className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
                                                 />
                                             </div>
                                             <div className="space-y-2">
@@ -961,7 +961,7 @@ export default function SettingsPage() {
                                                     type="number"
                                                     value={referralMaxRewardUsd}
                                                     onChange={(e) => setReferralMaxRewardUsd(Number(e.target.value))}
-                                                    className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
+                                                    className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
                                                 />
                                             </div>
                                         </div>
@@ -973,7 +973,7 @@ export default function SettingsPage() {
                                                     type="number"
                                                     value={referralCardSpendRequirementUsd}
                                                     onChange={(e) => setReferralCardSpendRequirementUsd(Number(e.target.value))}
-                                                    className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
+                                                    className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
                                                 />
                                             </div>
                                             <div className="space-y-2">
@@ -982,7 +982,7 @@ export default function SettingsPage() {
                                                     type="number"
                                                     value={referralCardSpendDaysLimit}
                                                     onChange={(e) => setReferralCardSpendDaysLimit(Number(e.target.value))}
-                                                    className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
+                                                    className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
                                                 />
                                             </div>
                                             <div className="space-y-2">
@@ -991,7 +991,7 @@ export default function SettingsPage() {
                                                     type="number"
                                                     value={referralDepositRequirementUsd}
                                                     onChange={(e) => setReferralDepositRequirementUsd(Number(e.target.value))}
-                                                    className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
+                                                    className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
                                                 />
                                             </div>
                                         </div>
@@ -1002,7 +1002,7 @@ export default function SettingsPage() {
 
                         {/* Branding and Visual Preview Card */}
                         <div className="space-y-8">
-                            <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-6 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl space-y-6">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                     <ImageIcon className="text-primary-orange" size={16} />
                                     Brand Management
@@ -1014,7 +1014,7 @@ export default function SettingsPage() {
                                         <select
                                             value={typography}
                                             onChange={(e) => setTypography(e.target.value)}
-                                            className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-sans"
+                                            className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-sans"
                                         >
                                             {['Outfit', 'Plus Jakarta Sans', 'Inter', 'Roboto', 'Montserrat'].map(font => (
                                                 <option key={font} value={font}>{font}</option>
@@ -1031,7 +1031,7 @@ export default function SettingsPage() {
                                     </div>
 
                                     {/* Visual Style Preview Card */}
-                                    <div className="p-5 rounded-2xl border border-white/5 bg-[#050816] space-y-4 shadow-inner">
+                                    <div className="p-5 rounded-2xl border border-white/5 bg-[#000000] space-y-4 shadow-inner">
                                         <div className="flex items-center justify-between">
                                             <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest font-mono">Global Style Preview</p>
                                             <span className="text-[8px] font-black text-[#FF6B00] uppercase tracking-widest animate-pulse">PREVIEWING DELTA</span>
@@ -1077,7 +1077,7 @@ export default function SettingsPage() {
                 {/* 3. PAYMENT GATEWAY TAB */}
                 {activeTab === 'gateways' && (
                     <div className="space-y-6 animate-in fade-in duration-300">
-                        <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-8 shadow-2xl space-y-6">
+                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
                             <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                 <Globe2 className="text-[#FF6B00]" size={16} />
                                 Payment Gateway Integrations
@@ -1154,7 +1154,7 @@ export default function SettingsPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-in fade-in duration-300">
                         {/* Rules columns */}
                         <div className="lg:col-span-2 space-y-8">
-                            <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-8 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                     <Shield className="text-rose-500" size={16} />
                                     Access & 2FA Enforcement Rules
@@ -1194,7 +1194,7 @@ export default function SettingsPage() {
                                             type="number"
                                             value={sessionMaxAgeHours}
                                             onChange={(e) => setSessionMaxAgeHours(Number(e.target.value))}
-                                            className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
+                                            className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
                                         />
                                     </div>
                                     <div className="space-y-2">
@@ -1203,7 +1203,7 @@ export default function SettingsPage() {
                                             type="number"
                                             value={maxFailedLogins}
                                             onChange={(e) => setMaxFailedLogins(Number(e.target.value))}
-                                            className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
+                                            className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
                                         />
                                     </div>
                                     <div className="space-y-2">
@@ -1212,7 +1212,7 @@ export default function SettingsPage() {
                                             type="number"
                                             value={lockoutMinutes}
                                             onChange={(e) => setLockoutMinutes(Number(e.target.value))}
-                                            className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
+                                            className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
                                         />
                                     </div>
                                 </div>
@@ -1221,7 +1221,7 @@ export default function SettingsPage() {
 
                         {/* Whitelist and Blacklist IP controls */}
                         <div className="space-y-8">
-                            <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-6 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl space-y-6">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                     <LockKeyhole className="text-emerald-500" size={16} />
                                     Security Firewalls IP Whitelists
@@ -1234,11 +1234,11 @@ export default function SettingsPage() {
                                             value={newWhitelistIp}
                                             onChange={(e) => setNewWhitelistIp(e.target.value)}
                                             placeholder="e.g. 192.168.1.1"
-                                            className="flex-1 px-3 py-2 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 font-mono focus:outline-none focus:border-primary-orange"
+                                            className="flex-1 px-3 py-2 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 font-mono focus:outline-none focus:border-primary-orange"
                                         />
                                         <button
                                             onClick={() => handleAddIp('whitelist')}
-                                            className="px-3 bg-white/[0.03] hover:bg-white/[0.05] border border-[#1E2533] text-white text-xs font-black rounded-xl uppercase tracking-wider transition-all"
+                                            className="px-3 bg-white/[0.03] hover:bg-white/[0.05] border border-[#1F1F1F] text-white text-xs font-black rounded-xl uppercase tracking-wider transition-all"
                                         >
                                             Add
                                         </button>
@@ -1249,7 +1249,7 @@ export default function SettingsPage() {
                                             <p className="text-[9px] text-slate-600 font-black uppercase text-center py-4 font-mono">No Whitelisted IPs</p>
                                         ) : (
                                             ipWhitelist.map((ip, i) => (
-                                                <div key={i} className="flex items-center justify-between p-2 bg-[#050816] border border-white/5 rounded-lg">
+                                                <div key={i} className="flex items-center justify-between p-2 bg-[#000000] border border-white/5 rounded-lg">
                                                     <span className="text-[10px] font-mono text-slate-300">{ip}</span>
                                                     <button onClick={() => handleRemoveIp('whitelist', ip)} className="text-rose-500 hover:text-rose-400 p-0.5">
                                                         <Trash2 size={12} />
@@ -1261,7 +1261,7 @@ export default function SettingsPage() {
                                 </div>
                             </div>
 
-                            <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-6 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl space-y-6">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                     <AlertOctagon className="text-rose-500" size={16} />
                                     IP Blacklist Firewall
@@ -1274,11 +1274,11 @@ export default function SettingsPage() {
                                             value={newBlacklistIp}
                                             onChange={(e) => setNewBlacklistIp(e.target.value)}
                                             placeholder="e.g. 8.8.8.8"
-                                            className="flex-1 px-3 py-2 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 font-mono focus:outline-none focus:border-rose-500/35"
+                                            className="flex-1 px-3 py-2 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 font-mono focus:outline-none focus:border-rose-500/35"
                                         />
                                         <button
                                             onClick={() => handleAddIp('blacklist')}
-                                            className="px-3 bg-white/[0.03] hover:bg-white/[0.05] border border-[#1E2533] text-white text-xs font-black rounded-xl uppercase tracking-wider transition-all"
+                                            className="px-3 bg-white/[0.03] hover:bg-white/[0.05] border border-[#1F1F1F] text-white text-xs font-black rounded-xl uppercase tracking-wider transition-all"
                                         >
                                             Block
                                         </button>
@@ -1289,7 +1289,7 @@ export default function SettingsPage() {
                                             <p className="text-[9px] text-slate-600 font-black uppercase text-center py-4 font-mono">No Blacklisted IPs</p>
                                         ) : (
                                             ipBlacklist.map((ip, i) => (
-                                                <div key={i} className="flex items-center justify-between p-2 bg-[#050816] border border-white/5 rounded-lg">
+                                                <div key={i} className="flex items-center justify-between p-2 bg-[#000000] border border-white/5 rounded-lg">
                                                     <span className="text-[10px] font-mono text-slate-300">{ip}</span>
                                                     <button onClick={() => handleRemoveIp('blacklist', ip)} className="text-rose-500 hover:text-rose-400 p-0.5">
                                                         <Trash2 size={12} />
@@ -1309,7 +1309,7 @@ export default function SettingsPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-in fade-in duration-300">
                         {/* Config and Testing forms */}
                         <div className="lg:col-span-2 space-y-8">
-                            <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-8 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                     <Mail className="text-primary-orange" size={16} />
                                     Transactional Email Provider Routing
@@ -1321,7 +1321,7 @@ export default function SettingsPage() {
                                         <select
                                             value={preferredEmailProvider}
                                             onChange={(e) => setPreferredEmailProvider(e.target.value as any)}
-                                            className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold uppercase"
+                                            className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold uppercase"
                                         >
                                             <option value="smtp">Standard SMTP Server (TLS/SSL)</option>
                                             <option value="resend">Resend API (Preferred)</option>
@@ -1336,23 +1336,23 @@ export default function SettingsPage() {
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-white/5 animate-in slide-in-from-top-3">
                                             <div className="space-y-2">
                                                 <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">SMTP Host Server</label>
-                                                <input type="text" value={smtpHost} onChange={(e) => setSmtpHost(e.target.value)} className="w-full px-4 py-2.5 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono text-white focus:outline-none" />
+                                                <input type="text" value={smtpHost} onChange={(e) => setSmtpHost(e.target.value)} className="w-full px-4 py-2.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono text-white focus:outline-none" />
                                             </div>
                                             <div className="space-y-2">
                                                 <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">SMTP Port</label>
-                                                <input type="number" value={smtpPort} onChange={(e) => setSmtpPort(Number(e.target.value))} className="w-full px-4 py-2.5 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono text-white focus:outline-none" />
+                                                <input type="number" value={smtpPort} onChange={(e) => setSmtpPort(Number(e.target.value))} className="w-full px-4 py-2.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono text-white focus:outline-none" />
                                             </div>
                                             <div className="space-y-2">
                                                 <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">SMTP Username</label>
-                                                <input type="text" value={smtpUser} onChange={(e) => setSmtpUser(e.target.value)} className="w-full px-4 py-2.5 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono text-white focus:outline-none" />
+                                                <input type="text" value={smtpUser} onChange={(e) => setSmtpUser(e.target.value)} className="w-full px-4 py-2.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono text-white focus:outline-none" />
                                             </div>
                                             <div className="space-y-2">
                                                 <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">SMTP Password</label>
-                                                <input type="password" value={smtpPass} onChange={(e) => setSmtpPass(e.target.value)} placeholder="••••••••••••" className="w-full px-4 py-2.5 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono text-white focus:outline-none" />
+                                                <input type="password" value={smtpPass} onChange={(e) => setSmtpPass(e.target.value)} placeholder="••••••••••••" className="w-full px-4 py-2.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono text-white focus:outline-none" />
                                             </div>
                                             <div className="space-y-2 md:col-span-2">
                                                 <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">Sender Mail Envelope (From)</label>
-                                                <input type="text" value={smtpFrom} onChange={(e) => setSmtpFrom(e.target.value)} className="w-full px-4 py-2.5 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono text-white focus:outline-none" />
+                                                <input type="text" value={smtpFrom} onChange={(e) => setSmtpFrom(e.target.value)} className="w-full px-4 py-2.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono text-white focus:outline-none" />
                                             </div>
                                         </div>
                                     )}
@@ -1361,7 +1361,7 @@ export default function SettingsPage() {
                                     {preferredEmailProvider === 'resend' && (
                                         <div className="space-y-3 pt-2 border-t border-white/5 animate-in slide-in-from-top-3">
                                             <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">Resend API Key</label>
-                                            <input type="password" value={resendApiKey} onChange={(e) => setResendApiKey(e.target.value)} placeholder="re_••••••••••••" className="w-full px-4 py-2.5 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono text-white focus:outline-none" />
+                                            <input type="password" value={resendApiKey} onChange={(e) => setResendApiKey(e.target.value)} placeholder="re_••••••••••••" className="w-full px-4 py-2.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono text-white focus:outline-none" />
                                         </div>
                                     )}
 
@@ -1369,7 +1369,7 @@ export default function SettingsPage() {
                                     {preferredEmailProvider === 'sendgrid' && (
                                         <div className="space-y-3 pt-2 border-t border-white/5 animate-in slide-in-from-top-3">
                                             <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">SendGrid API Key</label>
-                                            <input type="password" value={sendgridApiKey} onChange={(e) => setSendgridApiKey(e.target.value)} placeholder="SG.••••••••••••" className="w-full px-4 py-2.5 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono text-white focus:outline-none" />
+                                            <input type="password" value={sendgridApiKey} onChange={(e) => setSendgridApiKey(e.target.value)} placeholder="SG.••••••••••••" className="w-full px-4 py-2.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono text-white focus:outline-none" />
                                         </div>
                                     )}
 
@@ -1378,11 +1378,11 @@ export default function SettingsPage() {
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-white/5 animate-in slide-in-from-top-3">
                                             <div className="space-y-2">
                                                 <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">Mailgun Domain</label>
-                                                <input type="text" value={mailgunDomain} onChange={(e) => setMailgunDomain(e.target.value)} className="w-full px-4 py-2.5 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono text-white focus:outline-none" />
+                                                <input type="text" value={mailgunDomain} onChange={(e) => setMailgunDomain(e.target.value)} className="w-full px-4 py-2.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono text-white focus:outline-none" />
                                             </div>
                                             <div className="space-y-2">
                                                 <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">Mailgun API Key</label>
-                                                <input type="password" value={mailgunApiKey} onChange={(e) => setMailgunApiKey(e.target.value)} placeholder="key-••••••••••••" className="w-full px-4 py-2.5 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono text-white focus:outline-none" />
+                                                <input type="password" value={mailgunApiKey} onChange={(e) => setMailgunApiKey(e.target.value)} placeholder="key-••••••••••••" className="w-full px-4 py-2.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono text-white focus:outline-none" />
                                             </div>
                                         </div>
                                     )}
@@ -1392,15 +1392,15 @@ export default function SettingsPage() {
                                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-white/5 animate-in slide-in-from-top-3">
                                             <div className="space-y-2">
                                                 <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">SES Access Key ID</label>
-                                                <input type="text" value={sesAccessKeyId} onChange={(e) => setSesAccessKeyId(e.target.value)} className="w-full px-4 py-2.5 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono text-white focus:outline-none" />
+                                                <input type="text" value={sesAccessKeyId} onChange={(e) => setSesAccessKeyId(e.target.value)} className="w-full px-4 py-2.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono text-white focus:outline-none" />
                                             </div>
                                             <div className="space-y-2">
                                                 <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">SES Secret Access Key</label>
-                                                <input type="password" value={sesSecretAccessKey} onChange={(e) => setSesSecretAccessKey(e.target.value)} placeholder="••••••••••••" className="w-full px-4 py-2.5 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono text-white focus:outline-none" />
+                                                <input type="password" value={sesSecretAccessKey} onChange={(e) => setSesSecretAccessKey(e.target.value)} placeholder="••••••••••••" className="w-full px-4 py-2.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono text-white focus:outline-none" />
                                             </div>
                                             <div className="space-y-2">
                                                 <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">SES Region</label>
-                                                <input type="text" value={sesRegion} onChange={(e) => setSesRegion(e.target.value)} className="w-full px-4 py-2.5 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono text-white focus:outline-none" />
+                                                <input type="text" value={sesRegion} onChange={(e) => setSesRegion(e.target.value)} className="w-full px-4 py-2.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono text-white focus:outline-none" />
                                             </div>
                                         </div>
                                     )}
@@ -1414,18 +1414,18 @@ export default function SettingsPage() {
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             <div className="space-y-2">
                                                 <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">Palpluss API Key</label>
-                                                <input type="password" value={palplussApiKey} onChange={(e) => setPalplussApiKey(e.target.value)} placeholder="pk_••••••••••••" className="w-full px-4 py-2.5 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono text-white focus:outline-none" />
+                                                <input type="password" value={palplussApiKey} onChange={(e) => setPalplussApiKey(e.target.value)} placeholder="pk_••••••••••••" className="w-full px-4 py-2.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono text-white focus:outline-none" />
                                             </div>
                                             <div className="space-y-2">
                                                 <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">Webhook Signing Secret</label>
-                                                <input type="password" value={palplussWebhookSecret} onChange={(e) => setPalplussWebhookSecret(e.target.value)} placeholder="whsec_••••••••••••" className="w-full px-4 py-2.5 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono text-white focus:outline-none" />
+                                                <input type="password" value={palplussWebhookSecret} onChange={(e) => setPalplussWebhookSecret(e.target.value)} placeholder="whsec_••••••••••••" className="w-full px-4 py-2.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono text-white focus:outline-none" />
                                             </div>
                                             <div className="space-y-2 md:col-span-2">
                                                 <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">Palpluss Environment</label>
                                                 <select
                                                     value={palplussEnvironment}
                                                     onChange={(e) => setPalplussEnvironment(e.target.value as any)}
-                                                    className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold uppercase"
+                                                    className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold uppercase"
                                                 >
                                                     <option value="sandbox">Sandbox Environment</option>
                                                     <option value="production">Production Gateway</option>
@@ -1440,7 +1440,7 @@ export default function SettingsPage() {
                         {/* Integration verification and Logs */}
                         <div className="space-y-8">
                             {/* Validation panel */}
-                            <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-6 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl space-y-6">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                     <Send className="text-emerald-500" size={16} />
                                     Integration Connection Validator
@@ -1454,7 +1454,7 @@ export default function SettingsPage() {
                                             value={testEmailRecipient}
                                             onChange={(e) => setTestEmailRecipient(e.target.value)}
                                             placeholder="test@example.com"
-                                            className="w-full px-3 py-2 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-white focus:outline-none focus:border-primary-orange"
+                                            className="w-full px-3 py-2 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-white focus:outline-none focus:border-primary-orange"
                                         />
                                     </div>
 
@@ -1479,7 +1479,7 @@ export default function SettingsPage() {
                             </div>
 
                             {/* Recent Delivery logs */}
-                            <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-6 shadow-2xl space-y-4">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl space-y-4">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-3 border-b border-white/5">
                                     <FileText className="text-slate-400" size={16} />
                                     Recent Delivery Logs
@@ -1492,7 +1492,7 @@ export default function SettingsPage() {
                                         </div>
                                     ) : (
                                         emailLogs.map((log, i) => (
-                                            <div key={i} className="p-3 bg-[#050816] border border-white/5 rounded-xl space-y-1">
+                                            <div key={i} className="p-3 bg-[#000000] border border-white/5 rounded-xl space-y-1">
                                                 <div className="flex items-center justify-between text-[9px] font-bold">
                                                     <span className="text-slate-400 truncate max-w-[120px]">{log.to}</span>
                                                     <span className={`px-1.5 py-0.5 rounded border uppercase text-[8px] font-black ${
@@ -1517,7 +1517,7 @@ export default function SettingsPage() {
                 {activeTab === 'apikeys' && (
                     <div className="space-y-8 animate-in fade-in duration-300">
                         {/* New Key forms */}
-                        <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-8 shadow-2xl space-y-6">
+                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
                             <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                 <Key className="text-amber-500" size={16} />
                                 Developer API Credentials Keys
@@ -1532,7 +1532,7 @@ export default function SettingsPage() {
                                             <p className="text-xs text-emerald-300/80 mt-0.5">Please copy this secret key now. It will not be shown again.</p>
                                         </div>
                                     </div>
-                                    <div className="flex items-center justify-between p-3.5 bg-[#050816] rounded-xl border border-white/5 mt-3">
+                                    <div className="flex items-center justify-between p-3.5 bg-[#000000] rounded-xl border border-white/5 mt-3">
                                         <span className="font-mono text-xs text-slate-200 select-all font-bold break-all">{createdKeyData.key}</span>
                                         <button 
                                             onClick={() => {
@@ -1553,7 +1553,7 @@ export default function SettingsPage() {
                                 </div>
                             )}
 
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end bg-[#050816] border border-white/5 p-6 rounded-2xl">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end bg-[#000000] border border-white/5 p-6 rounded-2xl">
                                 <div className="space-y-2">
                                     <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">Credential Key Name</label>
                                     <input
@@ -1561,7 +1561,7 @@ export default function SettingsPage() {
                                         value={newKeyName}
                                         onChange={(e) => setNewKeyName(e.target.value)}
                                         placeholder="e.g. Production Webhook Gateway"
-                                        className="w-full px-3 py-2 bg-[#0D1017] border border-[#1E2533] rounded-xl text-xs text-white focus:outline-none focus:border-primary-orange"
+                                        className="w-full px-3 py-2 bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl text-xs text-white focus:outline-none focus:border-primary-orange"
                                     />
                                 </div>
                                 <div className="space-y-2">
@@ -1570,7 +1570,7 @@ export default function SettingsPage() {
                                         type="number"
                                         value={newKeyRateLimit}
                                         onChange={(e) => setNewKeyRateLimit(Number(e.target.value))}
-                                        className="w-full px-3 py-2 bg-[#0D1017] border border-[#1E2533] rounded-xl text-xs font-mono text-white focus:outline-none focus:border-primary-orange"
+                                        className="w-full px-3 py-2 bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl text-xs font-mono text-white focus:outline-none focus:border-primary-orange"
                                     />
                                 </div>
                                 <button
@@ -1584,10 +1584,10 @@ export default function SettingsPage() {
                             </div>
 
                             {/* Active Keys Table */}
-                            <div className="border border-[#1E2533] rounded-2xl overflow-hidden mt-6">
+                            <div className="border border-[#1F1F1F] rounded-2xl overflow-hidden mt-6">
                                 <table className="w-full border-collapse text-left">
                                     <thead>
-                                        <tr className="bg-[#050816] border-b border-[#1E2533] text-[9px] font-black uppercase text-slate-500 tracking-wider">
+                                        <tr className="bg-[#000000] border-b border-[#1F1F1F] text-[9px] font-black uppercase text-slate-500 tracking-wider">
                                             <th className="p-4">Name</th>
                                             <th className="p-4">Key ID (Masked)</th>
                                             <th className="p-4">Rate Limit</th>
@@ -1597,7 +1597,7 @@ export default function SettingsPage() {
                                             <th className="p-4 text-right">Actions</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-[#1E2533] text-xs">
+                                    <tbody className="divide-y divide-[#1F1F1F] text-xs">
                                         {apiKeys.length === 0 ? (
                                             <tr>
                                                 <td colSpan={7} className="p-8 text-center text-slate-600 font-bold uppercase text-[9px]">No developer credentials found</td>
@@ -1629,7 +1629,7 @@ export default function SettingsPage() {
                                                             )}
                                                             <button 
                                                                 onClick={() => handleRegenerateApiKey(keyRecord._id)}
-                                                                className="px-2 py-1 bg-[#050816] hover:bg-white/[0.02] text-slate-300 border border-[#1E2533] text-[8px] font-black uppercase tracking-wider rounded"
+                                                                className="px-2 py-1 bg-[#000000] hover:bg-white/[0.02] text-slate-300 border border-[#1F1F1F] text-[8px] font-black uppercase tracking-wider rounded"
                                                             >
                                                                 Regen
                                                             </button>
@@ -1654,7 +1654,7 @@ export default function SettingsPage() {
                 {/* 7. BACKUP & RESTORE TAB */}
                 {activeTab === 'backups' && (
                     <div className="space-y-8 animate-in fade-in duration-300">
-                        <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-8 shadow-2xl space-y-6">
+                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
                             <div className="flex items-center justify-between pb-4 border-b border-white/5">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                     <Database className="text-emerald-400" size={16} />
@@ -1671,10 +1671,10 @@ export default function SettingsPage() {
                             </div>
 
                             {/* Backups table */}
-                            <div className="border border-[#1E2533] rounded-2xl overflow-hidden mt-6">
+                            <div className="border border-[#1F1F1F] rounded-2xl overflow-hidden mt-6">
                                 <table className="w-full border-collapse text-left">
                                     <thead>
-                                        <tr className="bg-[#050816] border-b border-[#1E2533] text-[9px] font-black uppercase text-slate-500 tracking-wider">
+                                        <tr className="bg-[#000000] border-b border-[#1F1F1F] text-[9px] font-black uppercase text-slate-500 tracking-wider">
                                             <th className="p-4">Restore File ID</th>
                                             <th className="p-4">Filesize</th>
                                             <th className="p-4">Created At</th>
@@ -1682,7 +1682,7 @@ export default function SettingsPage() {
                                             <th className="p-4 text-right">Actions</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-[#1E2533] text-xs">
+                                    <tbody className="divide-y divide-[#1F1F1F] text-xs">
                                         {backups.length === 0 ? (
                                             <tr>
                                                 <td colSpan={5} className="p-8 text-center text-slate-600 font-bold uppercase text-[9px]">No config restore points compiled</td>
@@ -1699,7 +1699,7 @@ export default function SettingsPage() {
                                                     <td className="p-4 text-right">
                                                         <button 
                                                             onClick={() => handleRestoreBackup(bk.file)}
-                                                            className="px-3 py-1.5 bg-[#050816] hover:bg-white/[0.02] border border-[#1E2533] hover:border-emerald-500/30 text-[9px] font-black uppercase text-emerald-400 tracking-widest rounded"
+                                                            className="px-3 py-1.5 bg-[#000000] hover:bg-white/[0.02] border border-[#1F1F1F] hover:border-emerald-500/30 text-[9px] font-black uppercase text-emerald-400 tracking-widest rounded"
                                                         >
                                                             Restore Point
                                                         </button>
@@ -1738,16 +1738,16 @@ export default function SettingsPage() {
                 {/* 8. SETTINGS AUDIT LOGS TAB */}
                 {activeTab === 'audit' && (
                     <div className="space-y-6 animate-in fade-in duration-300">
-                        <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-8 shadow-2xl space-y-4">
+                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-4">
                             <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                 <History className="text-[#FF6B00]" size={16} />
                                 Platform Administrative Audit Logs
                             </h3>
 
-                            <div className="border border-[#1E2533] rounded-2xl overflow-hidden">
+                            <div className="border border-[#1F1F1F] rounded-2xl overflow-hidden">
                                 <table className="w-full border-collapse text-left">
                                     <thead>
-                                        <tr className="bg-[#050816] border-b border-[#1E2533] text-[9px] font-black uppercase text-slate-500 tracking-wider">
+                                        <tr className="bg-[#000000] border-b border-[#1F1F1F] text-[9px] font-black uppercase text-slate-500 tracking-wider">
                                             <th className="p-4">Authorizer Admin</th>
                                             <th className="p-4">Action</th>
                                             <th className="p-4">Severity</th>
@@ -1756,7 +1756,7 @@ export default function SettingsPage() {
                                             <th className="p-4 text-right">Timestamp</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-[#1E2533] text-xs">
+                                    <tbody className="divide-y divide-[#1F1F1F] text-xs">
                                         {auditLogs.length === 0 ? (
                                             <tr>
                                                 <td colSpan={6} className="p-8 text-center text-slate-600 font-bold uppercase text-[9px]">No admin logs found</td>
@@ -1771,7 +1771,7 @@ export default function SettingsPage() {
                                                     <td className="p-4 font-mono font-bold text-[11px] text-slate-300">{log.actionType}</td>
                                                     <td className="p-4">
                                                         <span className={`px-2 py-0.5 rounded-full border text-[8px] font-black uppercase tracking-wider ${
-                                                            log.severity === 'CRITICAL' ? 'bg-rose-500/10 text-rose-400 border-rose-500/20' : 'bg-slate-800 text-slate-400 border-slate-700'
+                                                            log.severity === 'CRITICAL' ? 'bg-rose-500/10 text-rose-400 border-rose-500/20' : 'bg-[#141414] text-slate-400 border-[#262626]'
                                                         }`}>{log.severity}</span>
                                                     </td>
                                                     <td className="p-4 font-mono text-slate-400">{log.ipAddress}</td>
@@ -1790,7 +1790,7 @@ export default function SettingsPage() {
                 {/* USDT ADDRESS POOL TAB */}
                 {activeTab === 'crypto' && (
                     <div className="space-y-8 animate-in fade-in duration-300">
-                        <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-8 shadow-2xl space-y-6">
+                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
                             <div className="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-white/5 gap-4">
                                 <div>
                                     <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
@@ -1804,7 +1804,7 @@ export default function SettingsPage() {
                             </div>
 
                             {/* Add Address Form */}
-                            <div className="bg-[#050816] border border-white/5 p-6 rounded-2xl space-y-4">
+                            <div className="bg-[#000000] border border-white/5 p-6 rounded-2xl space-y-4">
                                 <h4 className="text-xs font-bold text-white uppercase tracking-wider">
                                     Add New Deposit Address
                                 </h4>
@@ -1818,7 +1818,7 @@ export default function SettingsPage() {
                                             value={newUsdtAddress}
                                             onChange={(e) => setNewUsdtAddress(e.target.value)}
                                             placeholder="T..."
-                                            className="w-full px-4 py-3 bg-[#0D1017] border border-[#1E2533] rounded-xl text-xs text-white focus:outline-none focus:border-primary-orange font-mono"
+                                            className="w-full px-4 py-3 bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl text-xs text-white focus:outline-none focus:border-primary-orange font-mono"
                                         />
                                     </div>
                                     <button
@@ -1836,10 +1836,10 @@ export default function SettingsPage() {
                             </div>
 
                             {/* Pool List Table */}
-                            <div className="border border-[#1E2533] rounded-2xl overflow-hidden mt-6">
+                            <div className="border border-[#1F1F1F] rounded-2xl overflow-hidden mt-6">
                                 <table className="w-full border-collapse text-left">
                                     <thead>
-                                        <tr className="bg-[#050816] border-b border-[#1E2533] text-[9px] font-black uppercase text-slate-500 tracking-wider">
+                                        <tr className="bg-[#000000] border-b border-[#1F1F1F] text-[9px] font-black uppercase text-slate-500 tracking-wider">
                                             <th className="p-4">USDT Wallet Address</th>
                                             <th className="p-4">Assigned Users Count</th>
                                             <th className="p-4">Created At</th>
@@ -1847,7 +1847,7 @@ export default function SettingsPage() {
                                             <th className="p-4 text-right">Actions</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-[#1E2533] text-xs">
+                                    <tbody className="divide-y divide-[#1F1F1F] text-xs">
                                         {usdtAddresses.length === 0 ? (
                                             <tr>
                                                 <td colSpan={5} className="p-8 text-center text-slate-600 font-bold uppercase text-[9px]">
@@ -1861,7 +1861,7 @@ export default function SettingsPage() {
                                                         {item.address}
                                                     </td>
                                                     <td className="p-4">
-                                                        <span className="px-2 py-0.5 bg-[#050816] border border-[#1E2533] text-slate-300 rounded-full font-mono font-bold text-[10px]">
+                                                        <span className="px-2 py-0.5 bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-full font-mono font-bold text-[10px]">
                                                             {item.assignedUsersCount ?? 0} Users
                                                         </span>
                                                     </td>
@@ -1909,7 +1909,7 @@ interface ToggleSwitchProps {
 function ToggleSwitch({ title, desc, checked, onChange }: ToggleSwitchProps) {
     return (
         <div className={`flex items-center justify-between p-4 border rounded-2xl transition-all duration-300 ${
-            checked ? 'bg-primary-orange-light/5 border-primary-orange/20' : 'bg-[#050816] border-[#1E2533] shadow-inner'
+            checked ? 'bg-primary-orange-light/5 border-primary-orange/20' : 'bg-[#000000] border-[#1F1F1F] shadow-inner'
         }`}>
             <div className="mr-3">
                 <h4 className="text-xs font-black uppercase tracking-wider text-slate-200">{title}</h4>
@@ -1917,7 +1917,7 @@ function ToggleSwitch({ title, desc, checked, onChange }: ToggleSwitchProps) {
             </div>
             <button
                 onClick={() => onChange(!checked)}
-                className={`w-11 h-6 rounded-full relative transition-all duration-300 shrink-0 shadow-inner cursor-pointer outline-none ${checked ? 'bg-primary-orange' : 'bg-slate-800'}`}
+                className={`w-11 h-6 rounded-full relative transition-all duration-300 shrink-0 shadow-inner cursor-pointer outline-none ${checked ? 'bg-primary-orange' : 'bg-[#141414]'}`}
             >
                 <div className={`absolute top-0.5 w-5 h-5 rounded-full bg-white transition-all duration-300 shadow ${checked ? 'left-5.5' : 'left-0.5'}`} />
             </button>
@@ -1933,7 +1933,7 @@ interface ColorPickerItemProps {
 
 function ColorPickerItem({ label, value, onChange }: ColorPickerItemProps) {
     return (
-        <div className="space-y-1.5 p-3.5 bg-[#050816] border border-white/5 rounded-2xl">
+        <div className="space-y-1.5 p-3.5 bg-[#000000] border border-white/5 rounded-2xl">
             <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5 font-mono">{label}</label>
             <div className="flex items-center gap-2">
                 <input
@@ -1946,7 +1946,7 @@ function ColorPickerItem({ label, value, onChange }: ColorPickerItemProps) {
                     type="text"
                     value={value}
                     onChange={(e) => onChange(e.target.value)}
-                    className="flex-1 w-20 px-2 py-1 bg-[#0D1017] border border-[#1E2533] rounded text-[10px] font-mono font-bold text-slate-300 focus:outline-none"
+                    className="flex-1 w-20 px-2 py-1 bg-[#0A0A0A] border border-[#1F1F1F] rounded text-[10px] font-mono font-bold text-slate-300 focus:outline-none"
                 />
             </div>
         </div>
@@ -1963,11 +1963,11 @@ interface LogoUploadProps {
 
 function LogoUploadItem({ label, type, currentUrl, onUpload, disabled }: LogoUploadProps) {
     return (
-        <div className="space-y-2 p-3 bg-[#050816] border border-white/5 rounded-2xl flex flex-col justify-between">
+        <div className="space-y-2 p-3 bg-[#000000] border border-white/5 rounded-2xl flex flex-col justify-between">
             <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5 font-mono">{label}</p>
             
             <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-[#0D1017] border border-white/5 rounded-lg flex items-center justify-center overflow-hidden shrink-0">
+                <div className="w-10 h-10 bg-[#0A0A0A] border border-white/5 rounded-lg flex items-center justify-center overflow-hidden shrink-0">
                     {currentUrl ? (
                         <img src={currentUrl} alt="Asset" className="max-h-full max-w-full object-contain" />
                     ) : (
@@ -1975,7 +1975,7 @@ function LogoUploadItem({ label, type, currentUrl, onUpload, disabled }: LogoUpl
                     )}
                 </div>
                 
-                <label className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-[#0D1017] border border-[#1E2533] hover:border-primary-orange/30 rounded-xl transition-all text-[9px] font-black uppercase text-slate-400 hover:text-slate-200 ${disabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'}`}>
+                <label className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-[#0A0A0A] border border-[#1F1F1F] hover:border-primary-orange/30 rounded-xl transition-all text-[9px] font-black uppercase text-slate-400 hover:text-slate-200 ${disabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'}`}>
                     {!disabled && <input type="file" className="hidden" accept="image/*" onChange={(e) => onUpload(type, e)} />}
                     <Upload size={10} />
                     Upload
@@ -2004,7 +2004,7 @@ function GatewayCard({ name, code, checked, onChange, telemetry, saving, onToggl
         <div className={`p-6 border rounded-3xl space-y-4 transition-all duration-300 ${
             checked 
                 ? 'bg-primary-orange-light/5 border-primary-orange/20 shadow-lg' 
-                : 'bg-[#050816] border-[#1E2533] shadow-inner opacity-75'
+                : 'bg-[#000000] border-[#1F1F1F] shadow-inner opacity-75'
         }`}>
             <div className="flex items-start justify-between">
                 <div>
@@ -2018,7 +2018,7 @@ function GatewayCard({ name, code, checked, onChange, telemetry, saving, onToggl
                         setTimeout(() => onToggle(), 100);
                     }}
                     disabled={saving}
-                    className={`w-10 h-5.5 rounded-full relative transition-all duration-300 shrink-0 cursor-pointer outline-none ${checked ? 'bg-primary-orange' : 'bg-slate-800'}`}
+                    className={`w-10 h-5.5 rounded-full relative transition-all duration-300 shrink-0 cursor-pointer outline-none ${checked ? 'bg-primary-orange' : 'bg-[#141414]'}`}
                 >
                     <div className={`absolute top-0.5 w-4.5 h-4.5 rounded-full bg-white transition-all duration-300 shadow ${checked ? 'left-5' : 'left-0.5'}`} />
                 </button>

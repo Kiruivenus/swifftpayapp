@@ -22,10 +22,10 @@ import {
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#050816] text-[#F3F4F6] overflow-hidden font-sans selection:bg-[#FF6B00]/30">
+    <div className="min-h-screen bg-[#000000] text-[#F3F4F6] overflow-hidden font-sans selection:bg-[#FF6B00]/30">
       
       {/* Sticky Blurred Navbar */}
-      <nav className="fixed top-0 w-full z-50 bg-[#050816]/90 md:bg-[#050816]/75 backdrop-blur-md border-b border-[#1E2533]/40">
+      <nav className="fixed top-0 w-full z-50 bg-[#000000]/90 md:bg-[#000000]/75 backdrop-blur-md border-b border-[#1F1F1F]/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3 group cursor-pointer">
             <img src="/logo.png" alt="SwiftPay Logo" className="w-9 h-9 object-contain rounded-xl shadow-lg shadow-[#FF6B00]/10 group-hover:scale-105 transition-transform" />
@@ -42,7 +42,7 @@ export default function LandingPage() {
           <div className="flex items-center gap-3 sm:gap-4">
             <Link
               href="/login"
-              className="px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all bg-[#0D1017] border border-[#1E2533] rounded-xl"
+              className="px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl"
             >
               Sign In
             </Link>
@@ -98,17 +98,17 @@ export default function LandingPage() {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,107,0,0.05)_0%,transparent_70%)] -z-10 rounded-full" />
             
             {/* Dashboard Container (Opaque bg for flat compositing) */}
-            <div className="w-full max-w-[540px] bg-[#0D1017] border border-[#1E2533] rounded-2xl p-5 shadow-2xl relative overflow-hidden backdrop-blur-sm">
+            <div className="w-full max-w-[540px] bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-5 shadow-2xl relative overflow-hidden backdrop-blur-sm">
               
               {/* Header mockup */}
-              <div className="flex items-center justify-between border-b border-[#1E2533]/50 pb-4 mb-4">
+              <div className="flex items-center justify-between border-b border-[#1F1F1F]/50 pb-4 mb-4">
                 <div className="flex items-center gap-2">
                   <div className="w-2.5 h-2.5 rounded-full bg-red-500" />
                   <div className="w-2.5 h-2.5 rounded-full bg-yellow-500" />
                   <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
                   <span className="text-[10px] text-slate-600 font-bold ml-2 tracking-widest uppercase">SwiftPay Platform</span>
                 </div>
-                <div className="flex items-center gap-2 bg-[#050816] px-2.5 py-1 rounded-lg border border-[#1E2533]/40">
+                <div className="flex items-center gap-2 bg-[#000000] px-2.5 py-1 rounded-lg border border-[#1F1F1F]/40">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                   <span className="text-[10px] text-emerald-400 font-black">LIVE FX MODE</span>
                 </div>
@@ -119,14 +119,14 @@ export default function LandingPage() {
                 {/* Balance & Cards Column */}
                 <div className="sm:col-span-7 space-y-4">
                   {/* Balance Widget (Opaque bg to prevent alpha blends) */}
-                  <div className="bg-[#050816] border border-[#1E2533]/80 rounded-xl p-4 space-y-2">
+                  <div className="bg-[#000000] border border-[#1F1F1F]/80 rounded-xl p-4 space-y-2">
                     <p className="text-[10px] text-slate-500 uppercase font-black tracking-wider">Default Balance</p>
                     <div className="flex items-baseline gap-1">
                       <span className="text-xs font-medium text-slate-400">$</span>
                       <span className="text-2xl font-black text-white tracking-tight">12,480.00</span>
                       <span className="text-[10px] text-slate-500 ml-1">USD</span>
                     </div>
-                    <div className="pt-2 border-t border-[#1E2533]/40 grid grid-cols-2 gap-2 text-left">
+                    <div className="pt-2 border-t border-[#1F1F1F]/40 grid grid-cols-2 gap-2 text-left">
                       <div>
                         <p className="text-[9px] text-slate-500 uppercase">KES Balance</p>
                         <p className="text-xs font-extrabold text-white">1,603,680.00</p>
@@ -165,20 +165,20 @@ export default function LandingPage() {
                 <div className="sm:col-span-5 space-y-4">
                   
                   {/* Conversion Tool (Opaque bg) */}
-                  <div className="bg-[#050816] border border-[#1E2533]/80 rounded-xl p-4 flex flex-col justify-between h-full space-y-3">
+                  <div className="bg-[#000000] border border-[#1F1F1F]/80 rounded-xl p-4 flex flex-col justify-between h-full space-y-3">
                     <p className="text-[10px] text-slate-500 uppercase font-black tracking-wider">Quick Convert</p>
                     
                     <div className="space-y-1.5">
-                      <div className="bg-[#0D1017] p-2 rounded border border-[#1E2533]/40 flex justify-between items-center">
+                      <div className="bg-[#0A0A0A] p-2 rounded border border-[#1F1F1F]/40 flex justify-between items-center">
                         <span className="text-xs text-slate-400 font-bold">150,000</span>
-                        <span className="text-[9px] px-1.5 py-0.5 bg-[#1E2533] text-white rounded font-bold">KES</span>
+                        <span className="text-[9px] px-1.5 py-0.5 bg-[#141414] text-white rounded font-bold">KES</span>
                       </div>
                       
                       <div className="flex justify-center my-1">
                         <RefreshCw size={12} className="text-[#FF6B00]" />
                       </div>
 
-                      <div className="bg-[#0D1017] p-2 rounded border border-[#1E2533]/40 flex justify-between items-center">
+                      <div className="bg-[#0A0A0A] p-2 rounded border border-[#1F1F1F]/40 flex justify-between items-center">
                         <span className="text-xs text-white font-bold">1,153.84</span>
                         <span className="text-[9px] px-1.5 py-0.5 bg-[#FF6B00]/20 text-[#FF6B00] rounded font-bold">USDT</span>
                       </div>
@@ -195,7 +195,7 @@ export default function LandingPage() {
               </div>
 
               {/* Transactions List (Opaque bg) */}
-              <div className="mt-4 bg-[#050816] border border-[#1E2533]/80 rounded-xl p-4">
+              <div className="mt-4 bg-[#000000] border border-[#1F1F1F]/80 rounded-xl p-4">
                 <div className="flex justify-between items-center mb-3">
                   <p className="text-[10px] text-slate-500 uppercase font-black tracking-wider">Recent Transactions</p>
                   <span className="text-[9px] text-[#FF6B00] cursor-pointer hover:underline">View All</span>
@@ -233,7 +233,7 @@ export default function LandingPage() {
       </section>
 
       {/* Live Stats Section (Solid bg, overflow clipped to restrict glows) */}
-      <section className="border-y border-[#1E2533]/40 bg-[#07090E] py-12 px-4 sm:px-6 overflow-hidden relative">
+      <section className="border-y border-[#1F1F1F]/40 bg-[#000000] py-12 px-4 sm:px-6 overflow-hidden relative">
         <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           <StatCard value="$25M+" label="Processed Volume" />
           <StatCard value="100K+" label="Users across Africa" />
@@ -289,7 +289,7 @@ export default function LandingPage() {
       </section>
 
       {/* How It Works Section (Solid background, overflow clipped) */}
-      <section id="how-it-works" className="py-24 sm:py-32 px-4 sm:px-6 bg-[#07090E] overflow-hidden relative border-t border-[#1E2533]/40">
+      <section id="how-it-works" className="py-24 sm:py-32 px-4 sm:px-6 bg-[#000000] overflow-hidden relative border-t border-[#1F1F1F]/40">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="text-center space-y-4">
             <h2 className="text-xs uppercase tracking-widest font-black text-[#FF6B00]">Simple Setup Flow</h2>
@@ -298,7 +298,7 @@ export default function LandingPage() {
 
           <div className="relative">
             {/* Timeline line connection (Desktop) */}
-            <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-[#1E2533] -translate-y-1/2 hidden md:block z-0" />
+            <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-[#141414] -translate-y-1/2 hidden md:block z-0" />
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10">
               <TimelineStep
@@ -331,9 +331,9 @@ export default function LandingPage() {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,107,0,0.05)_0%,transparent_70%)] rounded-full -z-10" />
 
             {/* Apple Device Layout */}
-            <div className="w-[305px] h-[610px] bg-[#050816] rounded-[52px] border-[10px] border-[#1E2533] overflow-hidden shadow-2xl relative">
+            <div className="w-[305px] h-[610px] bg-[#000000] rounded-[52px] border-[10px] border-[#1F1F1F] overflow-hidden shadow-2xl relative">
               {/* Dynamic Island */}
-              <div className="absolute top-3.5 left-1/2 -translate-x-1/2 w-28 h-7 bg-[#1E2533] rounded-full flex items-center justify-center z-20">
+              <div className="absolute top-3.5 left-1/2 -translate-x-1/2 w-28 h-7 bg-[#141414] rounded-full flex items-center justify-center z-20">
                 <span className="w-2.5 h-2.5 rounded-full bg-black/60 border border-white/5" />
               </div>
               
@@ -347,22 +347,22 @@ export default function LandingPage() {
                   <Clock size={16} className="text-slate-500" />
                 </div>
 
-                <div className="space-y-1.5 bg-[#0D1017] p-3 border border-[#1E2533] rounded-2xl text-left">
+                <div className="space-y-1.5 bg-[#0A0A0A] p-3 border border-[#1F1F1F] rounded-2xl text-left">
                   <span className="text-[8px] text-slate-500 uppercase tracking-widest font-black">Default Wallet</span>
                   <div className="text-lg font-black text-white">$2,450.00</div>
                   <div className="text-[9px] text-[#FF6B00] font-semibold">1 USDT = 1.00 USD</div>
                 </div>
 
                 {/* Simulated Quick Send Screen */}
-                <div className="space-y-3 bg-[#0D1017] p-3 border border-[#1E2533] rounded-2xl text-left flex-1 flex flex-col justify-between">
+                <div className="space-y-3 bg-[#0A0A0A] p-3 border border-[#1F1F1F] rounded-2xl text-left flex-1 flex flex-col justify-between">
                   <div>
                     <span className="text-[8px] text-slate-500 uppercase tracking-widest font-black">Quick Send</span>
                     <div className="space-y-1.5 mt-2">
-                      <div className="p-2 bg-[#050816] border border-[#1E2533]/50 rounded flex justify-between items-center text-[10px]">
+                      <div className="p-2 bg-[#000000] border border-[#1F1F1F]/50 rounded flex justify-between items-center text-[10px]">
                         <span className="text-slate-400">Send To:</span>
                         <span className="text-white font-bold">K. Mwangi</span>
                       </div>
-                      <div className="p-2 bg-[#050816] border border-[#1E2533]/50 rounded flex justify-between items-center text-[10px]">
+                      <div className="p-2 bg-[#000000] border border-[#1F1F1F]/50 rounded flex justify-between items-center text-[10px]">
                         <span className="text-slate-400">Amount:</span>
                         <span className="text-[#FF6B00] font-bold">KES 25,000</span>
                       </div>
@@ -375,7 +375,7 @@ export default function LandingPage() {
                 </div>
 
                 {/* Home Indicator */}
-                <div className="w-32 h-1 bg-slate-800 rounded-full mx-auto self-end mt-2" />
+                <div className="w-32 h-1 bg-[#141414] rounded-full mx-auto self-end mt-2" />
               </div>
               
               {/* Device sheen layer */}
@@ -409,7 +409,7 @@ export default function LandingPage() {
       </section>
 
       {/* Business Use Cases Section (Solid background, overflow clipped, prevents GPU rendering line corruption) */}
-      <section className="py-24 sm:py-32 px-4 sm:px-6 bg-[#07090E] overflow-hidden relative border-t border-[#1E2533]/40">
+      <section className="py-24 sm:py-32 px-4 sm:px-6 bg-[#000000] overflow-hidden relative border-t border-[#1F1F1F]/40">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="text-center space-y-4">
             <h2 className="text-xs uppercase tracking-widest font-black text-[#FF6B00]">Custom Built Solutions</h2>
@@ -441,7 +441,7 @@ export default function LandingPage() {
       <section id="security" className="py-24 sm:py-32 px-4 sm:px-6 overflow-hidden relative">
         <div className="max-w-6xl mx-auto">
           {/* Opaque container card to prevent GPU alpha blending artifacts */}
-          <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden flex flex-col lg:flex-row items-center gap-12">
+          <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden flex flex-col lg:flex-row items-center gap-12">
             
             {/* Ambient Radial Glow */}
             <div className="absolute top-0 right-0 w-80 h-80 bg-[radial-gradient(circle_at_center,rgba(255,107,0,0.05)_0%,transparent_70%)] pointer-events-none rounded-full" />
@@ -466,7 +466,7 @@ export default function LandingPage() {
             </div>
 
             {/* Shield Graphic */}
-            <div className="w-48 h-48 bg-[#050816] rounded-2xl border border-[#1E2533] flex items-center justify-center shadow-inner shrink-0 relative group">
+            <div className="w-48 h-48 bg-[#000000] rounded-2xl border border-[#1F1F1F] flex items-center justify-center shadow-inner shrink-0 relative group">
               <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-[#FF6B00]/5 to-transparent rounded-2xl pointer-events-none" />
               <ShieldCheck size={72} className="text-[#FF6B00] group-hover:scale-105 transition-transform" />
             </div>
@@ -476,7 +476,7 @@ export default function LandingPage() {
       </section>
 
       {/* Testimonials Section (Solid background, overflow clipped) */}
-      <section className="py-24 sm:py-32 px-4 sm:px-6 bg-[#07090E] overflow-hidden relative border-y border-[#1E2533]/40">
+      <section className="py-24 sm:py-32 px-4 sm:px-6 bg-[#000000] overflow-hidden relative border-y border-[#1F1F1F]/40">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="text-center space-y-4">
             <h2 className="text-xs uppercase tracking-widest font-black text-[#FF6B00]">Verified User Reviews</h2>
@@ -511,7 +511,7 @@ export default function LandingPage() {
 
       {/* Download App Section (Overflow clipped) */}
       <section id="download" className="py-24 sm:py-32 px-4 sm:px-6 overflow-hidden relative">
-        <div className="max-w-5xl mx-auto bg-[#0D1017] border border-[#1E2533] rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-12">
+        <div className="max-w-5xl mx-auto bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-12">
           
           <div className="space-y-6 flex-1 text-center md:text-left">
             <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
@@ -522,14 +522,14 @@ export default function LandingPage() {
             </p>
             
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
-              <button className="flex items-center gap-3 px-6 py-3 bg-[#050816] border border-[#1E2533] rounded-xl hover:border-slate-700 transition-all select-none">
+              <button className="flex items-center gap-3 px-6 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl hover:border-[#262626] transition-all select-none">
                 <Play size={20} className="text-[#FF6B00]" fill="currentColor" />
                 <div className="text-left">
                   <p className="text-[8px] uppercase font-black text-slate-500 leading-none mb-1">Get it on</p>
                   <p className="text-xs font-bold text-white leading-none">Google Play</p>
                 </div>
               </button>
-              <button className="flex items-center gap-3 px-6 py-3 bg-[#050816] border border-[#1E2533] rounded-xl hover:border-slate-700 transition-all select-none">
+              <button className="flex items-center gap-3 px-6 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl hover:border-[#262626] transition-all select-none">
                 <Apple size={20} className="text-white" fill="currentColor" />
                 <div className="text-left">
                   <p className="text-[8px] uppercase font-black text-slate-500 leading-none mb-1">Download on the</p>
@@ -540,15 +540,15 @@ export default function LandingPage() {
           </div>
 
           {/* Inline Phone Preview */}
-          <div className="w-[200px] h-[340px] bg-[#050816] rounded-[32px] border-[6px] border-[#1E2533] overflow-hidden relative shrink-0 shadow-lg hidden sm:block">
-            <div className="absolute top-2 left-1/2 -translate-x-1/2 w-16 h-3.5 bg-[#1E2533] rounded-full z-20" />
+          <div className="w-[200px] h-[340px] bg-[#000000] rounded-[32px] border-[6px] border-[#1F1F1F] overflow-hidden relative shrink-0 shadow-lg hidden sm:block">
+            <div className="absolute top-2 left-1/2 -translate-x-1/2 w-16 h-3.5 bg-[#141414] rounded-full z-20" />
             <div className="p-4 pt-10 space-y-4">
               <div className="w-8 h-8 rounded bg-[#FF6B00]/10 flex items-center justify-center">
                 <img src="/logo.png" alt="Logo" className="w-5 h-5 object-contain" />
               </div>
               <div className="space-y-1.5">
-                <div className="h-2 w-12 bg-slate-800 rounded" />
-                <div className="h-3.5 w-24 bg-slate-800 rounded" />
+                <div className="h-2 w-12 bg-[#141414] rounded" />
+                <div className="h-3.5 w-24 bg-[#141414] rounded" />
               </div>
               <div className="h-24 w-full bg-gradient-to-br from-[#FF6B00] to-rose-600 rounded-xl" />
             </div>
@@ -558,7 +558,7 @@ export default function LandingPage() {
       </section>
 
       {/* Footer (Overflow clipped) */}
-      <footer className="py-20 px-4 sm:px-6 border-t border-[#1E2533]/50 bg-[#050816] overflow-hidden relative text-left">
+      <footer className="py-20 px-4 sm:px-6 border-t border-[#1F1F1F]/50 bg-[#000000] overflow-hidden relative text-left">
         <div className="max-w-7xl mx-auto space-y-12">
           
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
@@ -613,7 +613,7 @@ export default function LandingPage() {
 
           </div>
 
-          <div className="border-t border-[#1E2533]/40 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-600">
+          <div className="border-t border-[#1F1F1F]/40 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-600">
             <p>© 2026 SwiftPay Financial. All rights reserved.</p>
             <p className="text-center sm:text-right">SwiftPay is a registered clearing aggregator and financial technology service provider. Settle transactions are regulated under standard mobile money framework policies.</p>
           </div>
@@ -627,7 +627,7 @@ export default function LandingPage() {
 
 function StatCard({ value, label }: { value: string; label: string }) {
   return (
-    <div className="p-6 bg-[#0D1017] border border-[#1E2533]/20 rounded-2xl hover:border-[#FF6B00]/20 hover:bg-[#0D1017]/95 transition-all group">
+    <div className="p-6 bg-[#0A0A0A] border border-[#1F1F1F]/20 rounded-2xl hover:border-[#FF6B00]/20 hover:bg-[#0A0A0A]/95 transition-all group">
       <p className="text-2xl sm:text-3xl font-black text-white group-hover:scale-102 transition-transform">{value}</p>
       <p className="text-[10px] sm:text-xs text-slate-500 font-bold uppercase tracking-wider mt-1">{label}</p>
     </div>
@@ -636,7 +636,7 @@ function StatCard({ value, label }: { value: string; label: string }) {
 
 function FeatureCard({ icon, title, desc }: { icon: React.ReactNode; title: string; desc: string }) {
   return (
-    <div className="p-8 bg-[#0D1017] border border-[#1E2533] rounded-2xl hover:border-[#FF6B00]/30 transition-all hover:-translate-y-1 duration-300 group text-left">
+    <div className="p-8 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl hover:border-[#FF6B00]/30 transition-all hover:-translate-y-1 duration-300 group text-left">
       <div className="mb-6 group-hover:scale-105 transition-transform flex items-center justify-center w-12 h-12 rounded-xl bg-[#FF6B00]/10 border border-[#FF6B00]/20">
         {icon}
       </div>
@@ -648,7 +648,7 @@ function FeatureCard({ icon, title, desc }: { icon: React.ReactNode; title: stri
 
 function TimelineStep({ step, title, desc }: { step: string; title: string; desc: string }) {
   return (
-    <div className="space-y-4 p-6 bg-[#0D1017] border border-[#1E2533]/70 rounded-2xl hover:border-[#FF6B00]/20 transition-all text-left relative z-10">
+    <div className="space-y-4 p-6 bg-[#0A0A0A] border border-[#1F1F1F]/70 rounded-2xl hover:border-[#FF6B00]/20 transition-all text-left relative z-10">
       <span className="text-[10px] uppercase font-black text-[#FF6B00] bg-[#FF6B00]/10 px-2.5 py-1 rounded-full border border-[#FF6B00]/20">{step}</span>
       <h4 className="text-lg font-bold text-white pt-2">{title}</h4>
       <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">{desc}</p>
@@ -669,7 +669,7 @@ function AppShowcaseFeature({ label }: { label: string }) {
 
 function UseCaseCard({ title, desc }: { title: string; desc: string }) {
   return (
-    <div className="p-6 bg-[#0D1017] border border-[#1E2533]/80 rounded-2xl hover:border-[#FF6B00]/20 transition-all text-left flex flex-col justify-between space-y-4">
+    <div className="p-6 bg-[#0A0A0A] border border-[#1F1F1F]/80 rounded-2xl hover:border-[#FF6B00]/20 transition-all text-left flex flex-col justify-between space-y-4">
       <div>
         <h4 className="text-base font-bold text-white">{title}</h4>
         <p className="text-slate-400 text-xs mt-2 leading-relaxed">{desc}</p>
@@ -681,7 +681,7 @@ function UseCaseCard({ title, desc }: { title: string; desc: string }) {
 
 function TestimonialCard({ initials, avatarColor, name, title, quote }: { initials: string; avatarColor: string; name: string; title: string; quote: string }) {
   return (
-    <div className="p-8 bg-[#0D1017] border border-[#1E2533] rounded-2xl flex flex-col justify-between text-left space-y-6 hover:border-[#FF6B00]/20 transition-all">
+    <div className="p-8 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl flex flex-col justify-between text-left space-y-6 hover:border-[#FF6B00]/20 transition-all">
       <div className="flex items-center gap-1.5 text-[#FF6B00]">
         {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
       </div>
@@ -703,7 +703,7 @@ function TransactionRow({ icon, title, subtitle, amount, amountClass }: { icon: 
   return (
     <div className="flex items-center justify-between text-xs py-1">
       <div className="flex items-center gap-2.5">
-        <div className="w-7 h-7 rounded-lg bg-[#0D1017] border border-[#1E2533]/50 flex items-center justify-center">
+        <div className="w-7 h-7 rounded-lg bg-[#0A0A0A] border border-[#1F1F1F]/50 flex items-center justify-center">
           {icon}
         </div>
         <div>

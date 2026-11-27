@@ -257,9 +257,9 @@ export default function RedesignedFinancePage() {
                     </defs>
                     
                     {/* Gridlines */}
-                    <line x1={padding} y1={padding} x2={width - padding} y2={padding} stroke="#1E2533" strokeDasharray="3,3"/>
-                    <line x1={padding} y1={height / 2} x2={width - padding} y2={height / 2} stroke="#1E2533" strokeDasharray="3,3"/>
-                    <line x1={padding} y1={height - padding} x2={width - padding} y2={height - padding} stroke="#1E2533" strokeDasharray="3,3"/>
+                    <line x1={padding} y1={padding} x2={width - padding} y2={padding} stroke="#1F1F1F" strokeDasharray="3,3"/>
+                    <line x1={padding} y1={height / 2} x2={width - padding} y2={height / 2} stroke="#1F1F1F" strokeDasharray="3,3"/>
+                    <line x1={padding} y1={height - padding} x2={width - padding} y2={height - padding} stroke="#1F1F1F" strokeDasharray="3,3"/>
 
                     {/* Area path */}
                     {areaPath && <path d={areaPath} fill={fillGradient} />}
@@ -270,12 +270,12 @@ export default function RedesignedFinancePage() {
                     {/* Interactive dots */}
                     {points.map((p, i) => (
                         <g key={i} className="group/dot cursor-pointer">
-                            <circle cx={p.x} cy={p.y} r="5" fill="#0D1017" stroke={strokeColor} strokeWidth="2"/>
+                            <circle cx={p.x} cy={p.y} r="5" fill="#0A0A0A" stroke={strokeColor} strokeWidth="2"/>
                             <circle cx={p.x} cy={p.y} r="8" fill={strokeColor} opacity="0" className="hover:opacity-30 transition-opacity" />
                             
                             {/* Hover label */}
                             <foreignObject x={p.x - 50} y={p.y - 45} width="100" height="38" className="pointer-events-none opacity-0 group-hover/dot:opacity-100 transition-opacity duration-200">
-                                <div className="bg-[#07090E] border border-[#1E2533] rounded px-2 py-1 text-center shadow-lg">
+                                <div className="bg-[#000000] border border-[#1F1F1F] rounded px-2 py-1 text-center shadow-lg">
                                     <p className="text-[8px] font-sans text-slate-500 uppercase tracking-widest leading-none mb-0.5">{p.label}</p>
                                     <p className="text-[10px] font-mono font-bold text-white leading-none">{p.value.toLocaleString()}</p>
                                 </div>
@@ -285,7 +285,7 @@ export default function RedesignedFinancePage() {
                 </svg>
                 
                 {/* SVG Chart X-axis Labels */}
-                <div className="flex justify-between items-center text-[9px] font-bold text-slate-500 uppercase tracking-widest font-mono pt-2 border-t border-[#1E2533] px-2.5">
+                <div className="flex justify-between items-center text-[9px] font-bold text-slate-500 uppercase tracking-widest font-mono pt-2 border-t border-[#1F1F1F] px-2.5">
                     {points.map((p, idx) => (
                         <span key={idx} style={{ position: 'relative', left: `${(idx / (points.length - 1)) * 2}%` }}>
                             {p.label}
@@ -302,7 +302,7 @@ export default function RedesignedFinancePage() {
     return (
         <div className="space-y-8 animate-in fade-in duration-500 text-slate-100 font-sans max-w-[1600px] mx-auto pb-20">
             {/* Header Desk */}
-            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 border-b border-[#1E2533] pb-6">
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 border-b border-[#1F1F1F] pb-6">
                 <div>
                     <h2 className="text-3xl font-black text-white tracking-tight uppercase">Financial Command Center</h2>
                     <p className="text-slate-400 mt-1 text-xs font-semibold uppercase tracking-widest">Enterprise liquidity logs, treasury calculations, and payouts supervision.</p>
@@ -310,14 +310,14 @@ export default function RedesignedFinancePage() {
                 <div className="flex flex-wrap items-center gap-3">
                     <button 
                         onClick={() => setShowExportModal(true)}
-                        className="flex items-center gap-2 px-4 py-2.5 bg-[#0D1017] hover:bg-white/[0.02] text-white font-bold text-xs uppercase tracking-wider rounded-xl border border-[#1E2533] transition-all shadow-sm"
+                        className="flex items-center gap-2 px-4 py-2.5 bg-[#0A0A0A] hover:bg-white/[0.02] text-white font-bold text-xs uppercase tracking-wider rounded-xl border border-[#1F1F1F] transition-all shadow-sm"
                     >
                         <Download size={14} />
                         Export Console
                     </button>
                     <button 
                         onClick={() => setShowRateModal(true)}
-                        className="flex items-center gap-2 px-4 py-2.5 bg-[#0D1017] hover:bg-white/[0.02] text-white font-bold text-xs uppercase tracking-wider rounded-xl border border-[#1E2533] transition-all shadow-sm"
+                        className="flex items-center gap-2 px-4 py-2.5 bg-[#0A0A0A] hover:bg-white/[0.02] text-white font-bold text-xs uppercase tracking-wider rounded-xl border border-[#1F1F1F] transition-all shadow-sm"
                     >
                         <Layers size={14} />
                         Rates Overrides
@@ -386,10 +386,10 @@ export default function RedesignedFinancePage() {
             {/* Treasury & Charts Panel Split */}
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
                 {/* Left: Interactive Graph Widget */}
-                <div className="xl:col-span-2 bg-[#0D1017]/80 border border-[#1E2533] rounded-3xl p-6 md:p-8 backdrop-blur-md shadow-2xl flex flex-col justify-between">
+                <div className="xl:col-span-2 bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-6 md:p-8 backdrop-blur-md shadow-2xl flex flex-col justify-between">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                         {/* Selector Tabs */}
-                        <div className="flex flex-wrap items-center gap-2 border-b border-[#1E2533]/40 pb-2 sm:pb-0">
+                        <div className="flex flex-wrap items-center gap-2 border-b border-[#1F1F1F]/40 pb-2 sm:pb-0">
                             {[
                                 { key: 'deposits', label: 'Deposits' },
                                 { key: 'withdrawals', label: 'Withdrawals' },
@@ -408,7 +408,7 @@ export default function RedesignedFinancePage() {
                         </div>
 
                         {/* Chart Timeframe controls */}
-                        <div className="flex bg-[#07090E] border border-[#1E2533] rounded-xl p-0.5 shadow-inner shrink-0">
+                        <div className="flex bg-[#000000] border border-[#1F1F1F] rounded-xl p-0.5 shadow-inner shrink-0">
                             {['daily', 'weekly', 'monthly', 'yearly'].map(t => (
                                 <button
                                     key={t}
@@ -431,7 +431,7 @@ export default function RedesignedFinancePage() {
                 </div>
 
                 {/* Right: Treasury Details & Forecast card */}
-                <div className="bg-[#0D1017]/80 border border-[#1E2533] rounded-3xl p-6 backdrop-blur-md shadow-2xl flex flex-col justify-between">
+                <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-6 backdrop-blur-md shadow-2xl flex flex-col justify-between">
                     <div>
                         <h3 className="text-xs font-black text-slate-500 uppercase tracking-widest mb-6 flex items-center gap-2">
                             <Briefcase size={14} className="text-[#FF6B00]" />
@@ -447,7 +447,7 @@ export default function RedesignedFinancePage() {
                         </div>
                     </div>
 
-                    <div className="border-t border-[#1E2533] pt-6 bg-gradient-to-t from-white/[0.01] to-transparent rounded-b-3xl">
+                    <div className="border-t border-[#1F1F1F] pt-6 bg-gradient-to-t from-white/[0.01] to-transparent rounded-b-3xl">
                         <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4">7-Day Cash Flow Forecast</h4>
                         <div className="space-y-2.5 font-mono text-[11px]">
                             <div className="flex justify-between py-1">
@@ -458,7 +458,7 @@ export default function RedesignedFinancePage() {
                                 <span className="text-slate-500 font-sans">Projected Cash Outflow</span>
                                 <span className="text-[#FF6B00] font-bold">KES {Math.round(metrics?.treasury?.cashFlowForecast?.projectedOutflow || 0).toLocaleString()}</span>
                             </div>
-                            <div className="flex justify-between py-1 border-t border-[#1E2533]/60 pt-2 font-bold text-xs">
+                            <div className="flex justify-between py-1 border-t border-[#1F1F1F]/60 pt-2 font-bold text-xs">
                                 <span className="text-slate-300 font-sans">Net Cash Projection</span>
                                 <span className={metrics?.treasury?.cashFlowForecast?.netProjection >= 0 ? 'text-emerald-400' : 'text-rose-400'}>
                                     KES {Math.round(metrics?.treasury?.cashFlowForecast?.netProjection || 0).toLocaleString()}
@@ -472,7 +472,7 @@ export default function RedesignedFinancePage() {
             {/* Payout Desk & Rate Configurations split */}
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
                 {/* Left: Withdrawal Approval Queue */}
-                <div className="bg-[#0D1017]/80 border border-[#1E2533] rounded-3xl p-6 backdrop-blur-md shadow-2xl flex flex-col min-h-[480px]">
+                <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-6 backdrop-blur-md shadow-2xl flex flex-col min-h-[480px]">
                     <h3 className="text-xs font-black text-slate-500 uppercase tracking-widest mb-6 flex items-center justify-between">
                         Payout Approvals Queue
                         <span className="text-[9px] bg-[#FF6B00] text-white px-2.5 py-0.5 rounded-full font-black tracking-widest">{withdrawals.length} Active</span>
@@ -485,7 +485,7 @@ export default function RedesignedFinancePage() {
                                 <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Queue is clear</p>
                             </div>
                         ) : withdrawals.map(w => (
-                            <div key={w._id} className="p-4 bg-[#07090E]/40 border border-[#1E2533] rounded-2xl space-y-3 hover:border-[#FF6B00]/20 transition-all duration-300">
+                            <div key={w._id} className="p-4 bg-[#000000]/40 border border-[#1F1F1F] rounded-2xl space-y-3 hover:border-[#FF6B00]/20 transition-all duration-300">
                                 <div className="flex justify-between items-start">
                                     <div className="text-left">
                                         <h4 className="text-xs font-bold text-white capitalize leading-none">{w.userId?.username || 'Unknown'}</h4>
@@ -493,7 +493,7 @@ export default function RedesignedFinancePage() {
                                     </div>
                                     <span className="text-xs font-black text-[#FF6B00] font-mono">{w.currency} {w.amount.toLocaleString()}</span>
                                 </div>
-                                <div className="space-y-1.5 font-mono text-[10px] text-slate-400 bg-[#07090E]/50 p-2.5 rounded-xl border border-white/[0.02]">
+                                <div className="space-y-1.5 font-mono text-[10px] text-slate-400 bg-[#000000]/50 p-2.5 rounded-xl border border-white/[0.02]">
                                     <div className="flex justify-between">
                                         <span className="text-slate-600 font-sans">Payout Type</span>
                                         <span className="font-bold">{w.phoneNumber ? 'MPESA' : 'CRYPTO'}</span>
@@ -543,7 +543,7 @@ export default function RedesignedFinancePage() {
                 </div>
 
                 {/* Right: Exchange Rate Overrides */}
-                <div className="xl:col-span-2 bg-[#0D1017]/80 border border-[#1E2533] rounded-3xl p-6 backdrop-blur-md shadow-2xl flex flex-col justify-between">
+                <div className="xl:col-span-2 bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-6 backdrop-blur-md shadow-2xl flex flex-col justify-between">
                     <div>
                         <div className="flex justify-between items-center mb-6">
                             <h3 className="text-xs font-black text-slate-500 uppercase tracking-widest flex items-center gap-2">
@@ -552,7 +552,7 @@ export default function RedesignedFinancePage() {
                             </h3>
                             <button 
                                 onClick={() => setShowRateModal(true)}
-                                className="px-3 py-1.5 bg-white text-[#07090E] hover:bg-slate-200 text-[9px] font-black rounded-lg transition-all uppercase tracking-widest shadow-sm"
+                                className="px-3 py-1.5 bg-white text-[#000000] hover:bg-slate-200 text-[9px] font-black rounded-lg transition-all uppercase tracking-widest shadow-sm"
                             >
                                 Overrides override
                             </button>
@@ -560,7 +560,7 @@ export default function RedesignedFinancePage() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                             {rates.map(rate => (
-                                <div key={rate._id} className="flex items-center justify-between p-4 bg-[#07090E]/50 rounded-2xl border border-[#1E2533] font-mono">
+                                <div key={rate._id} className="flex items-center justify-between p-4 bg-[#000000]/50 rounded-2xl border border-[#1F1F1F] font-mono">
                                     <div className="flex items-center gap-3">
                                         <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center font-bold text-xs uppercase">
                                             {rate.quoteCurrency}
@@ -580,7 +580,7 @@ export default function RedesignedFinancePage() {
                         </div>
                     </div>
 
-                    <div className="border-t border-[#1E2533] pt-6">
+                    <div className="border-t border-[#1F1F1F] pt-6">
                         <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4">Rates Audit History</h4>
                         <div className="space-y-2.5 max-h-[160px] overflow-y-auto pr-1.5 custom-scrollbar font-mono text-[10px]">
                             {rateHistory.length === 0 ? (
@@ -603,9 +603,9 @@ export default function RedesignedFinancePage() {
             </div>
 
             {/* Advanced Transactions Ledger Grid */}
-            <div className="bg-[#0D1017]/80 border border-[#1E2533] rounded-3xl overflow-hidden shadow-2xl flex flex-col min-h-[500px]">
+            <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl overflow-hidden shadow-2xl flex flex-col min-h-[500px]">
                 {/* Search Header Panel */}
-                <div className="p-6 border-b border-[#1E2533] flex flex-col gap-4 bg-gradient-to-r from-white/[0.005] to-transparent">
+                <div className="p-6 border-b border-[#1F1F1F] flex flex-col gap-4 bg-gradient-to-r from-white/[0.005] to-transparent">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <h3 className="text-base font-bold text-white uppercase tracking-wider">Transaction Ledger Book</h3>
                         <div className="flex items-center gap-2">
@@ -624,14 +624,14 @@ export default function RedesignedFinancePage() {
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Search by TxID, Username, Email, Address..."
-                                className="w-full pl-9 pr-4 py-2.5 bg-[#07090E] border border-[#1E2533] rounded-xl text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-[#FF6B00]"
+                                className="w-full pl-9 pr-4 py-2.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-[#FF6B00]"
                             />
                         </div>
                         
                         <select 
                             value={filters.type}
                             onChange={(e) => setFilters(prev => ({ ...prev, type: e.target.value, page: 1 }))}
-                            className="bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider outline-none focus:border-[#FF6B00] cursor-pointer"
+                            className="bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider outline-none focus:border-[#FF6B00] cursor-pointer"
                         >
                             <option value="">All Types</option>
                             <option value="DEPOSIT">Deposit</option>
@@ -643,7 +643,7 @@ export default function RedesignedFinancePage() {
                         <select 
                             value={filters.status}
                             onChange={(e) => setFilters(prev => ({ ...prev, status: e.target.value, page: 1 }))}
-                            className="bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider outline-none focus:border-[#FF6B00] cursor-pointer"
+                            className="bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider outline-none focus:border-[#FF6B00] cursor-pointer"
                         >
                             <option value="">All Statuses</option>
                             <option value="SUCCESS">Success</option>
@@ -657,7 +657,7 @@ export default function RedesignedFinancePage() {
                         <select 
                             value={filters.currency}
                             onChange={(e) => setFilters(prev => ({ ...prev, currency: e.target.value, page: 1 }))}
-                            className="bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider outline-none focus:border-[#FF6B00] cursor-pointer"
+                            className="bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider outline-none focus:border-[#FF6B00] cursor-pointer"
                         >
                             <option value="">All Currencies</option>
                             <option value="KES">KES</option>
@@ -669,7 +669,7 @@ export default function RedesignedFinancePage() {
                                 type="date"
                                 value={filters.from}
                                 onChange={(e) => setFilters(prev => ({ ...prev, from: e.target.value, page: 1 }))}
-                                className="bg-[#07090E] border border-[#1E2533] text-slate-500 focus:text-white rounded-xl px-3 py-2.5 text-xs outline-none focus:border-[#FF6B00] w-full"
+                                className="bg-[#000000] border border-[#1F1F1F] text-slate-500 focus:text-white rounded-xl px-3 py-2.5 text-xs outline-none focus:border-[#FF6B00] w-full"
                             />
                         </div>
                     </div>
@@ -679,7 +679,7 @@ export default function RedesignedFinancePage() {
                 <div className="overflow-x-auto flex-1 font-sans">
                     <table className="w-full text-left">
                         <thead>
-                            <tr className="bg-white/[0.01] text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-[#1E2533]">
+                            <tr className="bg-white/[0.01] text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-[#1F1F1F]">
                                 <th className="px-6 py-4">Transaction details</th>
                                 <th className="px-6 py-4">Account Owner</th>
                                 <th className="px-6 py-4">Currency amount</th>
@@ -688,7 +688,7 @@ export default function RedesignedFinancePage() {
                                 <th className="px-6 py-4"></th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#1E2533]">
+                        <tbody className="divide-y divide-[#1F1F1F]">
                             {txLoading ? (
                                 <tr>
                                     <td colSpan={6} className="py-28 text-center">
@@ -705,7 +705,7 @@ export default function RedesignedFinancePage() {
                                 <tr key={tx._id} className={`group hover:bg-white/[0.01] transition-all duration-300 font-sans ${tx.isFlagged ? 'bg-rose-500/[0.02]' : ''}`}>
                                     <td className="px-6 py-4.5">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-9 h-9 rounded-xl bg-[#07090E] border border-[#1E2533] flex items-center justify-center shadow-inner shrink-0">
+                                            <div className="w-9 h-9 rounded-xl bg-[#000000] border border-[#1F1F1F] flex items-center justify-center shadow-inner shrink-0">
                                                 {tx.type === 'DEPOSIT' ? <ArrowDownRight className="text-emerald-400" size={14} /> :
                                                  tx.type === 'WITHDRAW' ? <ArrowUpRight className="text-[#FF6B00]" size={14} /> :
                                                  <RefreshCcw className="text-slate-400" size={14} />}
@@ -749,7 +749,7 @@ export default function RedesignedFinancePage() {
                                     <td className="px-6 py-4.5 text-right">
                                         <button 
                                             onClick={() => setSelectedTx(tx)}
-                                            className="px-3 py-1.5 bg-[#0D1017] hover:bg-white/[0.04] text-slate-400 hover:text-white border border-[#1E2533] text-[9px] font-black uppercase tracking-widest rounded-lg transition-all"
+                                            className="px-3 py-1.5 bg-[#0A0A0A] hover:bg-white/[0.04] text-slate-400 hover:text-white border border-[#1F1F1F] text-[9px] font-black uppercase tracking-widest rounded-lg transition-all"
                                         >
                                             View Audit
                                         </button>
@@ -765,8 +765,8 @@ export default function RedesignedFinancePage() {
             {selectedTx && (
                 <div className="fixed inset-0 z-50 flex justify-end animate-in fade-in duration-300 font-sans">
                     <div className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={() => setSelectedTx(null)} />
-                    <div className="relative w-full max-w-xl bg-[#0D1017] shadow-2xl border-l border-[#1E2533] flex flex-col h-full animate-in slide-in-from-right duration-500 text-slate-100">
-                        <div className="p-6 border-b border-[#1E2533] flex items-center justify-between">
+                    <div className="relative w-full max-w-xl bg-[#0A0A0A] shadow-2xl border-l border-[#1F1F1F] flex flex-col h-full animate-in slide-in-from-right duration-500 text-slate-100">
+                        <div className="p-6 border-b border-[#1F1F1F] flex items-center justify-between">
                             <div>
                                 <h3 className="text-base font-bold text-white uppercase tracking-wider">Audit Investigation Desk</h3>
                                 <p className="text-[10px] text-slate-500 font-mono mt-1">TxID: {selectedTx._id}</p>
@@ -786,7 +786,7 @@ export default function RedesignedFinancePage() {
                             )}
 
                             {/* Aggregated details grid */}
-                            <div className="grid grid-cols-2 gap-4 bg-[#07090E]/60 p-4.5 rounded-2xl border border-white/[0.02] font-mono">
+                            <div className="grid grid-cols-2 gap-4 bg-[#000000]/60 p-4.5 rounded-2xl border border-white/[0.02] font-mono">
                                 <div>
                                     <span className="text-[8px] font-sans text-slate-500 uppercase tracking-widest block mb-1">Status Code</span>
                                     <span className="text-white font-bold">{selectedTx.status}</span>
@@ -808,7 +808,7 @@ export default function RedesignedFinancePage() {
                             {/* Tech logs info */}
                             <div className="space-y-3 font-mono">
                                 <h4 className="text-[9px] font-sans font-black text-slate-500 uppercase tracking-widest">Metadata Processing Logs</h4>
-                                <div className="bg-[#07090E] p-4 rounded-xl border border-white/5 space-y-2">
+                                <div className="bg-[#000000] p-4 rounded-xl border border-white/5 space-y-2">
                                     <div className="flex justify-between">
                                         <span className="text-slate-500">Client Holder:</span>
                                         <span className="text-slate-300 capitalize font-sans font-bold">@{selectedTx.userId?.username || 'System'}</span>
@@ -847,16 +847,16 @@ export default function RedesignedFinancePage() {
                             {/* Timeline audit trail logs */}
                             <div className="space-y-4">
                                 <h4 className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Audit Event Timeline</h4>
-                                <div className="relative border-l border-[#1E2533] ml-3 pl-4 space-y-4">
+                                <div className="relative border-l border-[#1F1F1F] ml-3 pl-4 space-y-4">
                                     <div className="relative">
-                                        <span className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-[#0D1017]" />
+                                        <span className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-[#0A0A0A]" />
                                         <p className="font-bold text-slate-300 font-mono text-[10px]">{new Date(selectedTx.createdAt).toLocaleString()}</p>
                                         <p className="text-slate-500 font-medium mt-0.5">Transaction parsing completed. Balance allocation queued.</p>
                                     </div>
                                     
                                     {selectedTx.processedAt && (
                                         <div className="relative">
-                                            <span className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-blue-500 ring-4 ring-[#0D1017]" />
+                                            <span className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-blue-500 ring-4 ring-[#0A0A0A]" />
                                             <p className="font-bold text-slate-300 font-mono text-[10px]">{new Date(selectedTx.processedAt).toLocaleString()}</p>
                                             <p className="text-slate-500 font-medium mt-0.5">Administrative decision processed as status: <span className="font-bold text-white">{selectedTx.status}</span></p>
                                         </div>
@@ -866,7 +866,7 @@ export default function RedesignedFinancePage() {
                         </div>
 
                         {/* Audit operations desk (Rollback option for successful withdrawals) */}
-                        <div className="p-6 border-t border-[#1E2533] bg-[#07090E] flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div className="p-6 border-t border-[#1F1F1F] bg-[#000000] flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 {selectedTx.type === 'WITHDRAW' && selectedTx.status === 'SUCCESS' ? (
                                     <button 
@@ -911,7 +911,7 @@ export default function RedesignedFinancePage() {
                             </div>
                             <button 
                                 onClick={() => setSelectedTx(null)}
-                                className="px-5 py-2.5 bg-white text-[#07090E] hover:bg-slate-200 text-[10px] font-black rounded-xl transition-all uppercase tracking-widest"
+                                className="px-5 py-2.5 bg-white text-[#000000] hover:bg-slate-200 text-[10px] font-black rounded-xl transition-all uppercase tracking-widest"
                             >
                                 Close drawer
                             </button>
@@ -923,8 +923,8 @@ export default function RedesignedFinancePage() {
             {/* MODAL: Confirmation overlay for withdrawal operations */}
             {confirmModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-                    <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200 text-slate-100">
-                        <div className="p-6 border-b border-[#1E2533] flex items-center justify-between">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200 text-slate-100">
+                        <div className="p-6 border-b border-[#1F1F1F] flex items-center justify-between">
                             <h3 className="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
                                 <AlertTriangle className="text-amber-500" size={16} />
                                 Security Supervisor Authorization
@@ -937,7 +937,7 @@ export default function RedesignedFinancePage() {
                                 You are requesting to trigger action <span className="font-black text-[#FF6B00]">{confirmModal.action.replace(/_/g, ' ')}</span> for user <span className="font-bold text-white">@{confirmModal.userName}</span> {confirmModal.type?.includes('TRANSFER') ? 'P2P transfer:' : 'withdrawal payout:'}
                             </p>
 
-                            <div className="p-4 bg-[#07090E] rounded-2xl border border-white/[0.02] font-mono text-center space-y-1">
+                            <div className="p-4 bg-[#000000] rounded-2xl border border-white/[0.02] font-mono text-center space-y-1">
                                 <span className="text-[9px] text-slate-500 font-sans uppercase tracking-widest block">Authorized Amount</span>
                                 <span className="text-xl font-black text-white">{confirmModal.currency} {confirmModal.amount}</span>
                             </div>
@@ -950,16 +950,16 @@ export default function RedesignedFinancePage() {
                                         value={actionReason}
                                         onChange={(e) => setActionReason(e.target.value)}
                                         placeholder="Write reasons details..."
-                                        className="w-full h-20 p-3 bg-[#07090E] border border-[#1E2533] rounded-xl text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-[#FF6B00] resize-none"
+                                        className="w-full h-20 p-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-[#FF6B00] resize-none"
                                     />
                                 </div>
                             )}
                         </div>
 
-                        <div className="p-6 border-t border-[#1E2533] bg-[#07090E]/60 flex gap-2 justify-end">
+                        <div className="p-6 border-t border-[#1F1F1F] bg-[#000000]/60 flex gap-2 justify-end">
                             <button 
                                 onClick={() => setConfirmModal(null)}
-                                className="px-4 py-2 bg-[#0D1017] hover:bg-white/[0.02] text-slate-400 border border-[#1E2533] text-[9px] font-black uppercase tracking-widest rounded-lg transition-all"
+                                className="px-4 py-2 bg-[#0A0A0A] hover:bg-white/[0.02] text-slate-400 border border-[#1F1F1F] text-[9px] font-black uppercase tracking-widest rounded-lg transition-all"
                             >
                                 Cancel
                             </button>
@@ -979,8 +979,8 @@ export default function RedesignedFinancePage() {
             {/* MODAL: Manual Exchange Rates Editor */}
             {showRateModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-                    <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200 text-slate-100">
-                        <div className="p-6 border-b border-[#1E2533] flex items-center justify-between">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200 text-slate-100">
+                        <div className="p-6 border-b border-[#1F1F1F] flex items-center justify-between">
                             <h3 className="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
                                 <Layers size={14} className="text-[#FF6B00]" />
                                 Override Exchange Pairs
@@ -996,7 +996,7 @@ export default function RedesignedFinancePage() {
                                         <select 
                                             value={ratePairForm.baseCurrency}
                                             onChange={(e) => setRatePairForm(prev => ({ ...prev, baseCurrency: e.target.value }))}
-                                            className="w-full bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider outline-none focus:border-[#FF6B00] cursor-pointer"
+                                            className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider outline-none focus:border-[#FF6B00] cursor-pointer"
                                         >
                                             <option value="KES">KES</option>
                                             <option value="USDT">USDT</option>
@@ -1007,7 +1007,7 @@ export default function RedesignedFinancePage() {
                                         <select 
                                             value={ratePairForm.quoteCurrency}
                                             onChange={(e) => setRatePairForm(prev => ({ ...prev, quoteCurrency: e.target.value }))}
-                                            className="w-full bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider outline-none focus:border-[#FF6B00] cursor-pointer"
+                                            className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider outline-none focus:border-[#FF6B00] cursor-pointer"
                                         >
                                             <option value="KES">KES</option>
                                             <option value="USDT">USDT</option>
@@ -1022,17 +1022,17 @@ export default function RedesignedFinancePage() {
                                         step="0.0001"
                                         value={ratePairForm.rate}
                                         onChange={(e) => setRatePairForm(prev => ({ ...prev, rate: parseFloat(e.target.value) || 0 }))}
-                                        className="w-full p-3 bg-[#07090E] border border-[#1E2533] rounded-xl text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#FF6B00]"
+                                        className="w-full p-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#FF6B00]"
                                         placeholder="e.g. 128.5"
                                     />
                                 </div>
                             </div>
 
-                            <div className="p-6 border-t border-[#1E2533] bg-[#07090E]/60 flex gap-2 justify-end">
+                            <div className="p-6 border-t border-[#1F1F1F] bg-[#000000]/60 flex gap-2 justify-end">
                                 <button 
                                     type="button"
                                     onClick={() => setShowRateModal(false)}
-                                    className="px-4 py-2 bg-[#0D1017] hover:bg-white/[0.02] text-slate-400 border border-[#1E2533] text-[9px] font-black uppercase tracking-widest rounded-lg transition-all"
+                                    className="px-4 py-2 bg-[#0A0A0A] hover:bg-white/[0.02] text-slate-400 border border-[#1F1F1F] text-[9px] font-black uppercase tracking-widest rounded-lg transition-all"
                                 >
                                     Cancel
                                 </button>
@@ -1051,8 +1051,8 @@ export default function RedesignedFinancePage() {
             {/* MODAL: Report Export Wizard */}
             {showExportModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-                    <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200 text-slate-100">
-                        <div className="p-6 border-b border-[#1E2533] flex items-center justify-between">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200 text-slate-100">
+                        <div className="p-6 border-b border-[#1F1F1F] flex items-center justify-between">
                             <h3 className="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
                                 <Download size={14} className="text-[#FF6B00]" />
                                 Report Export Wizard
@@ -1066,7 +1066,7 @@ export default function RedesignedFinancePage() {
                                 <select 
                                     value={exportForm.reportType}
                                     onChange={(e) => setExportForm(prev => ({ ...prev, reportType: e.target.value }))}
-                                    className="w-full bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider outline-none focus:border-[#FF6B00] cursor-pointer"
+                                    className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider outline-none focus:border-[#FF6B00] cursor-pointer"
                                 >
                                     <option value="financial">Financial Performance Summary</option>
                                     <option value="revenue">Accumulated Revenue Ledger</option>
@@ -1080,7 +1080,7 @@ export default function RedesignedFinancePage() {
                                 <select 
                                     value={exportForm.format}
                                     onChange={(e) => setExportForm(prev => ({ ...prev, format: e.target.value }))}
-                                    className="w-full bg-[#07090E] border border-[#1E2533] text-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider outline-none focus:border-[#FF6B00] cursor-pointer"
+                                    className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider outline-none focus:border-[#FF6B00] cursor-pointer"
                                 >
                                     <option value="pdf">Document Portable File (.PDF)</option>
                                     <option value="csv">Standard CSV File (.CSV)</option>
@@ -1095,7 +1095,7 @@ export default function RedesignedFinancePage() {
                                         type="date"
                                         value={exportForm.from}
                                         onChange={(e) => setExportForm(prev => ({ ...prev, from: e.target.value }))}
-                                        className="bg-[#07090E] border border-[#1E2533] text-slate-500 focus:text-white rounded-xl px-3 py-2.5 text-xs outline-none focus:border-[#FF6B00] w-full cursor-pointer"
+                                        className="bg-[#000000] border border-[#1F1F1F] text-slate-500 focus:text-white rounded-xl px-3 py-2.5 text-xs outline-none focus:border-[#FF6B00] w-full cursor-pointer"
                                     />
                                 </div>
                                 <div className="space-y-1.5">
@@ -1104,16 +1104,16 @@ export default function RedesignedFinancePage() {
                                         type="date"
                                         value={exportForm.to}
                                         onChange={(e) => setExportForm(prev => ({ ...prev, to: e.target.value }))}
-                                        className="bg-[#07090E] border border-[#1E2533] text-slate-500 focus:text-white rounded-xl px-3 py-2.5 text-xs outline-none focus:border-[#FF6B00] w-full cursor-pointer"
+                                        className="bg-[#000000] border border-[#1F1F1F] text-slate-500 focus:text-white rounded-xl px-3 py-2.5 text-xs outline-none focus:border-[#FF6B00] w-full cursor-pointer"
                                     />
                                 </div>
                             </div>
                         </div>
 
-                        <div className="p-6 border-t border-[#1E2533] bg-[#07090E]/60 flex gap-2 justify-end">
+                        <div className="p-6 border-t border-[#1F1F1F] bg-[#000000]/60 flex gap-2 justify-end">
                             <button 
                                 onClick={() => setShowExportModal(false)}
-                                className="px-4 py-2 bg-[#0D1017] hover:bg-white/[0.02] text-slate-400 border border-[#1E2533] text-[9px] font-black uppercase tracking-widest rounded-lg transition-all"
+                                className="px-4 py-2 bg-[#0A0A0A] hover:bg-white/[0.02] text-slate-400 border border-[#1F1F1F] text-[9px] font-black uppercase tracking-widest rounded-lg transition-all"
                             >
                                 Cancel
                             </button>
@@ -1135,9 +1135,9 @@ export default function RedesignedFinancePage() {
 
 function KpiTile({ label, value, subtext, icon }: { label: string; value: string; subtext: string; icon: React.ReactNode }) {
     return (
-        <div className="p-6 bg-[#0D1017]/85 border border-[#1E2533] rounded-3xl backdrop-blur-md hover:border-[#FF6B00]/30 hover:shadow-[0_4px_25px_rgba(255,107,0,0.04)] transition-all duration-300 group">
+        <div className="p-6 bg-[#0A0A0A]/85 border border-[#1F1F1F] rounded-3xl backdrop-blur-md hover:border-[#FF6B00]/30 hover:shadow-[0_4px_25px_rgba(255,107,0,0.04)] transition-all duration-300 group">
             <div className="flex justify-between items-start mb-6">
-                <div className="w-11 h-11 bg-[#07090E] border border-white/5 rounded-xl flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform">
+                <div className="w-11 h-11 bg-[#000000] border border-white/5 rounded-xl flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform">
                     {icon}
                 </div>
             </div>
@@ -1152,7 +1152,7 @@ function KpiTile({ label, value, subtext, icon }: { label: string; value: string
 
 function TreasuryRow({ label, value, highlight, sub }: { label: string; value: string; highlight?: boolean; sub?: boolean }) {
     return (
-        <div className={`flex justify-between items-center py-2.5 border-b border-[#1E2533]/40 ${sub ? 'pl-4 border-l border-[#1E2533]/60' : ''}`}>
+        <div className={`flex justify-between items-center py-2.5 border-b border-[#1F1F1F]/40 ${sub ? 'pl-4 border-l border-[#1F1F1F]/60' : ''}`}>
             <span className={`font-sans font-medium ${highlight ? 'text-slate-300 font-bold' : 'text-slate-500'}`}>{label}</span>
             <span className={`font-bold ${highlight ? 'text-white text-sm font-black' : 'text-slate-300'}`}>{value}</span>
         </div>

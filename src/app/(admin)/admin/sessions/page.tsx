@@ -349,7 +349,7 @@ export default function SecuritySessionsPage() {
 
     if (loading && !overview) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4 font-sans bg-[#050816]">
+            <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4 font-sans bg-[#000000]">
                 <Loader2 className="animate-spin text-primary-orange" size={40} />
                 <p className="text-slate-500 font-bold uppercase tracking-widest text-xs animate-pulse">Initializing administrative security node...</p>
             </div>
@@ -357,7 +357,7 @@ export default function SecuritySessionsPage() {
     }
 
     return (
-        <div className="space-y-8 animate-in fade-in duration-500 pb-20 font-sans min-h-screen text-slate-100 bg-[#050816]">
+        <div className="space-y-8 animate-in fade-in duration-500 pb-20 font-sans min-h-screen text-slate-100 bg-[#000000]">
             
             {/* Global Warning Status Alert Popup */}
             {statusAlert && (
@@ -372,18 +372,18 @@ export default function SecuritySessionsPage() {
             {/* Rename Device Modal */}
             {renameDeviceState && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-md p-4 animate-in fade-in duration-300">
-                    <div className="bg-[#0D1017] border border-[#1E2533] w-full max-w-md rounded-3xl p-8 shadow-2xl">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] w-full max-w-md rounded-3xl p-8 shadow-2xl">
                         <h4 className="text-lg font-bold text-white uppercase tracking-wider mb-2">Rename Device Registry</h4>
                         <p className="text-xs text-slate-500 mb-6">Assign a human-readable identifier for fingerprint: <span className="font-mono text-primary-orange">{renameDeviceState.deviceId}</span></p>
                         <input
                             type="text"
                             value={renameDeviceState.deviceName}
                             onChange={(e) => setRenameDeviceState({ ...renameDeviceState, deviceName: e.target.value })}
-                            className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-white focus:outline-none mb-6"
+                            className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-white focus:outline-none mb-6"
                             placeholder="e.g. iPhone 15 Pro Max"
                         />
                         <div className="flex gap-3">
-                            <button onClick={() => setRenameDeviceState(null)} className="flex-1 py-3 bg-white/[0.02] border border-[#1E2533] text-white font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-white/[0.04]">Cancel</button>
+                            <button onClick={() => setRenameDeviceState(null)} className="flex-1 py-3 bg-white/[0.02] border border-[#1F1F1F] text-white font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-white/[0.04]">Cancel</button>
                             <button 
                                 onClick={() => handleDeviceAction(renameDeviceState.deviceId, renameDeviceState.userId, 'RENAME', renameDeviceState.deviceName)}
                                 className="flex-1 py-3 bg-primary-orange text-white font-black text-xs uppercase tracking-widest rounded-xl"
@@ -398,7 +398,7 @@ export default function SecuritySessionsPage() {
             {/* Resolve Incident Dialog Modal */}
             {activeIncidentId && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-md p-4 animate-in fade-in duration-300">
-                    <div className="bg-[#0D1017] border border-[#1E2533] w-full max-w-md rounded-3xl p-8 shadow-2xl">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] w-full max-w-md rounded-3xl p-8 shadow-2xl">
                         <h4 className="text-lg font-bold text-white uppercase tracking-wider mb-2">Resolve Security Incident</h4>
                         <p className="text-xs text-slate-500 mb-4">Provide forensics notes explaining resolution before closing the incident alert.</p>
                         <textarea
@@ -406,10 +406,10 @@ export default function SecuritySessionsPage() {
                             onChange={(e) => setResolutionNotes(e.target.value)}
                             rows={3}
                             placeholder="Describe how the threat was resolved..."
-                            className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-white focus:outline-none resize-none mb-6 font-semibold"
+                            className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-white focus:outline-none resize-none mb-6 font-semibold"
                         />
                         <div className="flex gap-3">
-                            <button onClick={() => { setActiveIncidentId(null); setResolutionNotes(''); }} className="flex-1 py-3 bg-white/[0.02] border border-[#1E2533] text-white font-bold text-xs uppercase tracking-widest rounded-xl">Cancel</button>
+                            <button onClick={() => { setActiveIncidentId(null); setResolutionNotes(''); }} className="flex-1 py-3 bg-white/[0.02] border border-[#1F1F1F] text-white font-bold text-xs uppercase tracking-widest rounded-xl">Cancel</button>
                             <button onClick={handleResolveAlert} className="flex-1 py-3 bg-emerald-600 text-white font-black text-xs uppercase tracking-widest rounded-xl shadow-lg shadow-emerald-500/25">Close Incident</button>
                         </div>
                     </div>
@@ -419,7 +419,7 @@ export default function SecuritySessionsPage() {
             {/* Emergency Action breaker Confirmation Modal */}
             {emergencyActionModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-md p-4 animate-in fade-in duration-300">
-                    <div className="bg-[#0D1017] border border-[#1E2533] w-full max-w-md rounded-3xl p-8 shadow-2xl space-y-6">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] w-full max-w-md rounded-3xl p-8 shadow-2xl space-y-6">
                         <div className="flex items-start gap-3">
                             <AlertOctagon size={24} className="text-rose-500 shrink-0 mt-0.5" />
                             <div>
@@ -438,7 +438,7 @@ export default function SecuritySessionsPage() {
                                         value={regionInput}
                                         onChange={(e) => setRegionInput(e.target.value.toUpperCase())}
                                         placeholder="e.g. RU"
-                                        className="w-full px-3 py-2 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono uppercase text-white focus:outline-none"
+                                        className="w-full px-3 py-2 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono uppercase text-white focus:outline-none"
                                     />
                                 </div>
                             )}
@@ -451,7 +451,7 @@ export default function SecuritySessionsPage() {
                                         value={targetUserResetInput}
                                         onChange={(e) => setTargetUserResetInput(e.target.value)}
                                         placeholder="User MongoDB ObjectId"
-                                        className="w-full px-3 py-2 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono text-white focus:outline-none"
+                                        className="w-full px-3 py-2 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono text-white focus:outline-none"
                                     />
                                 </div>
                             )}
@@ -463,12 +463,12 @@ export default function SecuritySessionsPage() {
                                     value={adminAuthCode}
                                     onChange={(e) => setAdminAuthCode(e.target.value)}
                                     placeholder="Enter your override verification code"
-                                    className="w-full px-3 py-2 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-white focus:outline-none"
+                                    className="w-full px-3 py-2 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-white focus:outline-none"
                                 />
                             </div>
 
                             <div className="flex gap-3">
-                                <button onClick={() => { setEmergencyActionModal(null); setAdminAuthCode(''); }} className="flex-1 py-3 bg-white/[0.02] border border-[#1E2533] text-white font-bold text-xs uppercase tracking-widest rounded-xl">Cancel</button>
+                                <button onClick={() => { setEmergencyActionModal(null); setAdminAuthCode(''); }} className="flex-1 py-3 bg-white/[0.02] border border-[#1F1F1F] text-white font-bold text-xs uppercase tracking-widest rounded-xl">Cancel</button>
                                 <button onClick={handleTriggerEmergencyAction} className="flex-1 py-3 bg-rose-600 text-white font-black text-xs uppercase tracking-widest rounded-xl shadow-lg shadow-rose-600/30">Commit Override</button>
                             </div>
                         </div>
@@ -488,7 +488,7 @@ export default function SecuritySessionsPage() {
                 <div className="flex items-center gap-3">
                     <button
                         onClick={() => fetchData()}
-                        className="p-3 bg-[#0D1017] hover:bg-white/[0.03] text-slate-400 hover:text-white rounded-xl border border-[#1E2533] transition-all outline-none"
+                        className="p-3 bg-[#0A0A0A] hover:bg-white/[0.03] text-slate-400 hover:text-white rounded-xl border border-[#1F1F1F] transition-all outline-none"
                     >
                         <RefreshCw size={16} />
                     </button>
@@ -517,7 +517,7 @@ export default function SecuritySessionsPage() {
                         className={`flex items-center gap-2 px-4 py-3 rounded-xl border font-bold text-xs uppercase tracking-wider transition-all whitespace-nowrap outline-none ${
                             activeTab === t.id 
                                 ? 'bg-primary-orange-light text-primary-orange border-primary-orange/30 shadow-md' 
-                                : 'bg-[#0D1017] border-[#1E2533] text-slate-400 hover:text-slate-200'
+                                : 'bg-[#0A0A0A] border-[#1F1F1F] text-slate-400 hover:text-slate-200'
                         }`}
                     >
                         {t.icon}
@@ -541,7 +541,7 @@ export default function SecuritySessionsPage() {
                                 { label: 'Failed Logins Today', value: overview?.failedLoginsToday || 0, desc: 'Blocked attempts', isWarning: (overview?.failedLoginsToday || 0) > 10 },
                                 { label: 'Suspicious Activities 24h', value: overview?.suspiciousActivities || 0, desc: 'Fraud triggers', isWarning: (overview?.suspiciousActivities || 0) > 0 }
                             ].map((card, i) => (
-                                <div key={i} className="bg-[#0D1017] border border-[#1E2533] rounded-2xl p-5 shadow-2xl hover:border-white/10 transition-all duration-300">
+                                <div key={i} className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-5 shadow-2xl hover:border-white/10 transition-all duration-300">
                                     <p className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">{card.label}</p>
                                     <h3 className={`text-xl font-black mt-1.5 font-mono ${
                                         card.isWarning ? 'text-rose-400 animate-pulse' : 'text-white'
@@ -558,7 +558,7 @@ export default function SecuritySessionsPage() {
                                 { label: 'New Devices Detected', value: overview?.newDevicesDetected || 0, desc: 'Weekly new identifiers' },
                                 { label: 'Open Security Incidents', value: overview?.securityIncidents || 0, desc: 'Requires attention', isWarning: (overview?.securityIncidents || 0) > 0 }
                             ].map((card, i) => (
-                                <div key={i} className="bg-[#0D1017] border border-[#1E2533] rounded-2xl p-5 shadow-2xl hover:border-white/10 transition-all duration-300">
+                                <div key={i} className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-5 shadow-2xl hover:border-white/10 transition-all duration-300">
                                     <p className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">{card.label}</p>
                                     <h3 className={`text-base font-black font-mono ${
                                         card.isWarning ? 'text-rose-400' : 'text-white'
@@ -572,7 +572,7 @@ export default function SecuritySessionsPage() {
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                             
                             {/* Geolocation Activity Map Panel */}
-                            <div className="lg:col-span-2 bg-[#0D1017] border border-[#1E2533] rounded-3xl p-6 shadow-2xl relative overflow-hidden flex flex-col justify-between">
+                            <div className="lg:col-span-2 bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl relative overflow-hidden flex flex-col justify-between">
                                 <div className="flex items-center justify-between pb-4 border-b border-white/5 mb-6">
                                     <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                         <Globe className="text-[#FF6B00]" size={16} />
@@ -582,14 +582,14 @@ export default function SecuritySessionsPage() {
                                 </div>
                                 
                                 {/* Custom SVG Map Grid */}
-                                <div className="h-64 bg-[#050816] rounded-2xl border border-white/5 relative flex items-center justify-center overflow-hidden">
+                                <div className="h-64 bg-[#000000] rounded-2xl border border-white/5 relative flex items-center justify-center overflow-hidden">
                                     <svg className="w-full h-full opacity-10 absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
                                         <path d="M0,20 L100,20 M0,40 L100,40 M0,60 L100,60 M0,80 L100,80" stroke="#FFFFFF" strokeWidth="0.1" />
                                         <path d="M20,0 L20,100 M40,0 L40,100 M60,0 L60,100 M80,0 L80,100" stroke="#FFFFFF" strokeWidth="0.1" />
                                     </svg>
                                     
                                     {/* Draw abstract landmass boundary outline */}
-                                    <svg className="w-48 h-48 text-[#1E2533] absolute" viewBox="0 0 100 100">
+                                    <svg className="w-48 h-48 text-[#1F1F1F] absolute" viewBox="0 0 100 100">
                                         <path d="M40,20 Q48,15 55,25 T70,35 T65,65 T50,85 T35,70 T38,40 Z" fill="currentColor" opacity="0.35" />
                                         <circle cx="55" cy="45" r="2" fill="#FF6B00" />
                                     </svg>
@@ -617,7 +617,7 @@ export default function SecuritySessionsPage() {
                                                 </span>
                                                 
                                                 {/* Tooltip on hover */}
-                                                <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 bg-[#0D1017] border border-[#1E2533] p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap text-[9px] pointer-events-none z-50">
+                                                <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 bg-[#0A0A0A] border border-[#1F1F1F] p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap text-[9px] pointer-events-none z-50">
                                                     <p className="font-bold text-white">@{loc.username}</p>
                                                     <p className="text-slate-400 font-mono">{loc.city || 'Nairobi'}, {loc.country || 'KE'} ({loc.ip})</p>
                                                     <p className={`font-black ${isSuspicious ? 'text-rose-400' : 'text-emerald-400'}`}>
@@ -631,7 +631,7 @@ export default function SecuritySessionsPage() {
                             </div>
 
                             {/* WebSocket Activity Stream */}
-                            <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-6 shadow-2xl flex flex-col justify-between overflow-hidden">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl flex flex-col justify-between overflow-hidden">
                                 <div className="flex items-center justify-between pb-3 border-b border-white/5 mb-4">
                                     <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                         <Terminal className="text-[#FF6B00]" size={16} />
@@ -645,7 +645,7 @@ export default function SecuritySessionsPage() {
 
                                 <div className="space-y-3 max-h-60 overflow-y-auto custom-scrollbar flex-1 pr-1">
                                     {liveEvents.map((evt, i) => (
-                                        <div key={i} className="p-3 bg-[#050816] border border-white/5 rounded-xl flex gap-2 font-mono">
+                                        <div key={i} className="p-3 bg-[#000000] border border-white/5 rounded-xl flex gap-2 font-mono">
                                             <span className="text-[9px] text-slate-500 select-none shrink-0 mt-0.5">{evt.time}</span>
                                             <div>
                                                 <p className="text-[10px] text-slate-300 font-semibold">{evt.message}</p>
@@ -664,8 +664,8 @@ export default function SecuritySessionsPage() {
                 {/* 2. ACTIVE SESSIONS TAB */}
                 {activeTab === 'sessions' && (
                     <div className="space-y-6 animate-in fade-in duration-300">
-                        <div className="bg-[#0D1017]/80 border border-[#1E2533] rounded-3xl overflow-hidden shadow-2xl">
-                            <div className="p-6 border-b border-[#1E2533] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl overflow-hidden shadow-2xl">
+                            <div className="p-6 border-b border-[#1F1F1F] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                     <Monitor className="text-primary-orange" size={16} />
                                     Active Sessions registry
@@ -677,7 +677,7 @@ export default function SecuritySessionsPage() {
                                         value={sessionSearch}
                                         onChange={(e) => setSessionSearch(e.target.value)}
                                         placeholder="Search user, IP, operating system..."
-                                        className="pl-9 pr-4 py-2 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none w-64"
+                                        className="pl-9 pr-4 py-2 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none w-64"
                                     />
                                 </div>
                             </div>
@@ -689,7 +689,7 @@ export default function SecuritySessionsPage() {
                                     webSessions.concat(mobileSessions).map((session, idx) => (
                                         <div key={idx} className="p-6 flex items-center justify-between hover:bg-white/[0.01] transition-all">
                                             <div className="flex items-center gap-4">
-                                                <div className={`w-10 h-10 rounded-xl bg-[#050816] border border-[#1E2533] flex items-center justify-center ${
+                                                <div className={`w-10 h-10 rounded-xl bg-[#000000] border border-[#1F1F1F] flex items-center justify-center ${
                                                     session.isTrusted ? 'text-emerald-400' : 'text-slate-500'
                                                 }`}>
                                                     {session.sessionType === 'mobile' ? <Smartphone size={20} /> : <Monitor size={20} />}
@@ -697,7 +697,7 @@ export default function SecuritySessionsPage() {
                                                 <div>
                                                     <div className="flex items-center gap-2">
                                                         <h4 className="text-sm font-bold text-white">@{session.userId?.username || 'Unknown'}</h4>
-                                                        <span className="text-[8px] font-black bg-white/[0.03] text-slate-500 px-1.5 py-0.5 rounded border border-[#1E2533] uppercase">{session.userId?.role || 'USER'}</span>
+                                                        <span className="text-[8px] font-black bg-white/[0.03] text-slate-500 px-1.5 py-0.5 rounded border border-[#1F1F1F] uppercase">{session.userId?.role || 'USER'}</span>
                                                     </div>
                                                     <p className="text-xs text-slate-500 mt-1">{session.deviceName || `Web Browser · ${session.browser || 'Generic'}`} ({session.platform || 'Unknown OS'})</p>
                                                 </div>
@@ -746,8 +746,8 @@ export default function SecuritySessionsPage() {
                 {/* 3. DEVICE FIREWALL REGISTRY TAB */}
                 {activeTab === 'devices' && (
                     <div className="space-y-6 animate-in fade-in duration-300">
-                        <div className="bg-[#0D1017]/80 border border-[#1E2533] rounded-3xl overflow-hidden shadow-2xl">
-                            <div className="p-6 border-b border-[#1E2533] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl overflow-hidden shadow-2xl">
+                            <div className="p-6 border-b border-[#1F1F1F] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                     <Smartphone className="text-primary-orange" size={16} />
                                     Trusted Devices Firewall Logs
@@ -759,7 +759,7 @@ export default function SecuritySessionsPage() {
                                         value={deviceSearch}
                                         onChange={(e) => setDeviceSearch(e.target.value)}
                                         placeholder="Search fingerprints, users..."
-                                        className="pl-9 pr-4 py-2 bg-[#050816] border border-[#1E2533] rounded-xl text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none w-64"
+                                        className="pl-9 pr-4 py-2 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none w-64"
                                     />
                                 </div>
                             </div>
@@ -771,7 +771,7 @@ export default function SecuritySessionsPage() {
                                     devices.filter(d => !deviceSearch || d.deviceId.includes(deviceSearch) || (d.userId as any)?.username?.includes(deviceSearch)).map((device, idx) => (
                                         <div key={idx} className="p-6 flex items-center justify-between hover:bg-white/[0.01] transition-all">
                                             <div className="flex items-center gap-4">
-                                                <div className={`w-10 h-10 rounded-xl bg-[#050816] border border-[#1E2533] flex items-center justify-center ${
+                                                <div className={`w-10 h-10 rounded-xl bg-[#000000] border border-[#1F1F1F] flex items-center justify-center ${
                                                     device.isBlocked ? 'text-rose-500' : 'text-slate-500'
                                                 }`}>
                                                     <Smartphone size={20} />
@@ -800,7 +800,7 @@ export default function SecuritySessionsPage() {
                                             <div className="flex items-center gap-2">
                                                 <button
                                                     onClick={() => setRenameDeviceState({ deviceId: device.deviceId, userId: device.userId?._id, deviceName: device.deviceName || '' })}
-                                                    className="px-2.5 py-1 bg-[#050816] hover:bg-white/[0.02] border border-[#1E2533] hover:border-white/10 text-[9px] font-black uppercase text-slate-400 hover:text-white rounded"
+                                                    className="px-2.5 py-1 bg-[#000000] hover:bg-white/[0.02] border border-[#1F1F1F] hover:border-white/10 text-[9px] font-black uppercase text-slate-400 hover:text-white rounded"
                                                 >
                                                     Rename
                                                 </button>
@@ -837,7 +837,7 @@ export default function SecuritySessionsPage() {
                 {/* 4. INCIDENTS Hub TAB */}
                 {activeTab === 'incidents' && (
                     <div className="space-y-6 animate-in fade-in duration-300">
-                        <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-8 shadow-2xl space-y-6">
+                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
                             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/5">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                     <ShieldAlert className="text-rose-500" size={16} />
@@ -848,7 +848,7 @@ export default function SecuritySessionsPage() {
                                     <select
                                         value={alertSeverityFilter}
                                         onChange={(e) => setAlertSeverityFilter(e.target.value)}
-                                        className="px-3 py-1.5 bg-[#050816] border border-[#1E2533] rounded-xl text-[10px] text-slate-400 font-bold uppercase"
+                                        className="px-3 py-1.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-[10px] text-slate-400 font-bold uppercase"
                                     >
                                         <option value="">All Severities</option>
                                         <option value="low">Low Severity</option>
@@ -858,7 +858,7 @@ export default function SecuritySessionsPage() {
                                     <select
                                         value={alertStatusFilter}
                                         onChange={(e) => setAlertStatusFilter(e.target.value)}
-                                        className="px-3 py-1.5 bg-[#050816] border border-[#1E2533] rounded-xl text-[10px] text-slate-400 font-bold uppercase"
+                                        className="px-3 py-1.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-[10px] text-slate-400 font-bold uppercase"
                                     >
                                         <option value="">All Statuses</option>
                                         <option value="NEW">New Incidents</option>
@@ -873,7 +873,7 @@ export default function SecuritySessionsPage() {
                             <div className="border border-white/5 rounded-2xl overflow-hidden">
                                 <table className="w-full text-left border-collapse">
                                     <thead>
-                                        <tr className="bg-[#050816] border-b border-[#1E2533] text-[9px] font-black uppercase text-slate-500 tracking-wider">
+                                        <tr className="bg-[#000000] border-b border-[#1F1F1F] text-[9px] font-black uppercase text-slate-500 tracking-wider">
                                             <th className="p-4">Incident Event</th>
                                             <th className="p-4">Impact User</th>
                                             <th className="p-4">Severity</th>
@@ -882,7 +882,7 @@ export default function SecuritySessionsPage() {
                                             <th className="p-4 text-right">Auditor actions</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-[#1E2533] text-xs">
+                                    <tbody className="divide-y divide-[#1F1F1F] text-xs">
                                         {securityAlerts.filter(a => {
                                             if (alertSeverityFilter && a.severity !== alertSeverityFilter) return false;
                                             if (alertStatusFilter && a.status !== alertStatusFilter) return false;
@@ -974,7 +974,7 @@ export default function SecuritySessionsPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-in fade-in duration-300">
                         {/* Global Policies Column */}
                         <div className="lg:col-span-2 space-y-8">
-                            <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-8 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                     <Sliders className="text-primary-orange" size={16} />
                                     Active Platform Security Policies
@@ -1014,7 +1014,7 @@ export default function SecuritySessionsPage() {
                                             type="number"
                                             value={sessionMaxAgeHours}
                                             onChange={(e) => handleUpdatePolicy('sessionMaxAgeHours', Number(e.target.value))}
-                                            className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono font-bold text-white focus:outline-none"
+                                            className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono font-bold text-white focus:outline-none"
                                         />
                                     </div>
                                     <div className="space-y-2">
@@ -1023,7 +1023,7 @@ export default function SecuritySessionsPage() {
                                             type="number"
                                             value={maxFailedLogins}
                                             onChange={(e) => handleUpdatePolicy('maxFailedLogins', Number(e.target.value))}
-                                            className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono font-bold text-white focus:outline-none"
+                                            className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono font-bold text-white focus:outline-none"
                                         />
                                     </div>
                                     <div className="space-y-2">
@@ -1032,7 +1032,7 @@ export default function SecuritySessionsPage() {
                                             type="number"
                                             value={lockoutMinutes}
                                             onChange={(e) => handleUpdatePolicy('lockoutMinutes', Number(e.target.value))}
-                                            className="w-full px-4 py-3 bg-[#050816] border border-[#1E2533] rounded-xl text-xs font-mono font-bold text-white focus:outline-none"
+                                            className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs font-mono font-bold text-white focus:outline-none"
                                         />
                                     </div>
                                 </div>
@@ -1040,7 +1040,7 @@ export default function SecuritySessionsPage() {
                         </div>
 
                         {/* Emergency Breaker Column */}
-                        <div className="bg-[#0D1017] border border-rose-500/20 rounded-3xl p-6 shadow-2xl space-y-6">
+                        <div className="bg-[#0A0A0A] border border-rose-500/20 rounded-3xl p-6 shadow-2xl space-y-6">
                             <h3 className="text-xs font-black uppercase text-rose-400 tracking-widest flex items-center gap-2 pb-4 border-b border-rose-500/20">
                                 <LockKeyhole className="text-rose-500 animate-pulse" size={16} />
                                 EMERGENCY CIRCUIT BREAKERS
@@ -1067,7 +1067,7 @@ export default function SecuritySessionsPage() {
                 {/* 6. FORENSICS & AUDIT LOGS TAB */}
                 {activeTab === 'forensics' && (
                     <div className="space-y-6 animate-in fade-in duration-300">
-                        <div className="bg-[#0D1017] border border-[#1E2533] rounded-3xl p-8 shadow-2xl space-y-6">
+                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
                             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/5">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                     <HardDrive className="text-slate-400" size={16} />
@@ -1082,13 +1082,13 @@ export default function SecuritySessionsPage() {
                                             value={auditSearch}
                                             onChange={(e) => { setAuditSearch(e.target.value); setAuditPage(1); }}
                                             placeholder="Search message, IP, user ID..."
-                                            className="pl-8 pr-3 py-1.5 bg-[#050816] border border-[#1E2533] rounded-xl text-[10px] text-white placeholder:text-slate-600 focus:outline-none"
+                                            className="pl-8 pr-3 py-1.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-[10px] text-white placeholder:text-slate-600 focus:outline-none"
                                         />
                                     </div>
                                     <select
                                         value={auditSeverity}
                                         onChange={(e) => { setAuditSeverity(e.target.value); setAuditPage(1); }}
-                                        className="px-2 py-1 bg-[#050816] border border-[#1E2533] rounded-xl text-[9px] text-slate-400 font-bold uppercase"
+                                        className="px-2 py-1 bg-[#000000] border border-[#1F1F1F] rounded-xl text-[9px] text-slate-400 font-bold uppercase"
                                     >
                                         <option value="">All Severity</option>
                                         <option value="low">Low</option>
@@ -1098,7 +1098,7 @@ export default function SecuritySessionsPage() {
                                     <select
                                         value={auditType}
                                         onChange={(e) => { setAuditType(e.target.value); setAuditPage(1); }}
-                                        className="px-2 py-1 bg-[#050816] border border-[#1E2533] rounded-xl text-[9px] text-slate-400 font-bold uppercase"
+                                        className="px-2 py-1 bg-[#000000] border border-[#1F1F1F] rounded-xl text-[9px] text-slate-400 font-bold uppercase"
                                     >
                                         <option value="">All Categories</option>
                                         <option value="FAILED_LOGIN">Failed Logins</option>
@@ -1123,7 +1123,7 @@ export default function SecuritySessionsPage() {
                             <div className="border border-white/5 rounded-2xl overflow-hidden">
                                 <table className="w-full text-left border-collapse">
                                     <thead>
-                                        <tr className="bg-[#050816] border-b border-[#1E2533] text-[9px] font-black uppercase text-slate-500 tracking-wider">
+                                        <tr className="bg-[#000000] border-b border-[#1F1F1F] text-[9px] font-black uppercase text-slate-500 tracking-wider">
                                             <th className="p-4">User</th>
                                             <th className="p-4">Security Event</th>
                                             <th className="p-4">Severity</th>
@@ -1131,7 +1131,7 @@ export default function SecuritySessionsPage() {
                                             <th className="p-4 text-right">Timestamp</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-[#1E2533] text-xs">
+                                    <tbody className="divide-y divide-[#1F1F1F] text-xs">
                                         {auditLogs.length === 0 ? (
                                             <tr>
                                                 <td colSpan={5} className="p-8 text-center text-slate-600 font-bold uppercase text-[9px]">No security audit events recorded</td>
@@ -1175,14 +1175,14 @@ export default function SecuritySessionsPage() {
                                         <button 
                                             disabled={auditPage <= 1}
                                             onClick={() => setAuditPage(prev => Math.max(1, prev - 1))}
-                                            className="px-3 py-1.5 bg-[#050816] hover:bg-white/[0.02] border border-[#1E2533] rounded-lg disabled:opacity-30"
+                                            className="px-3 py-1.5 bg-[#000000] hover:bg-white/[0.02] border border-[#1F1F1F] rounded-lg disabled:opacity-30"
                                         >
                                             Prev
                                         </button>
                                         <button 
                                             disabled={auditPage >= auditPagination.pages}
                                             onClick={() => setAuditPage(prev => Math.min(auditPagination.pages, prev + 1))}
-                                            className="px-3 py-1.5 bg-[#050816] hover:bg-white/[0.02] border border-[#1E2533] rounded-lg disabled:opacity-30"
+                                            className="px-3 py-1.5 bg-[#000000] hover:bg-white/[0.02] border border-[#1F1F1F] rounded-lg disabled:opacity-30"
                                         >
                                             Next
                                         </button>
@@ -1210,7 +1210,7 @@ interface ToggleSwitchProps {
 function ToggleSwitch({ title, desc, checked, onChange }: ToggleSwitchProps) {
     return (
         <div className={`flex items-center justify-between p-4 border rounded-2xl transition-all duration-300 ${
-            checked ? 'bg-primary-orange-light/5 border-primary-orange/20' : 'bg-[#050816] border-[#1E2533] shadow-inner'
+            checked ? 'bg-primary-orange-light/5 border-primary-orange/20' : 'bg-[#000000] border-[#1F1F1F] shadow-inner'
         }`}>
             <div className="mr-3">
                 <h4 className="text-xs font-black uppercase tracking-wider text-slate-200">{title}</h4>
@@ -1218,7 +1218,7 @@ function ToggleSwitch({ title, desc, checked, onChange }: ToggleSwitchProps) {
             </div>
             <button
                 onClick={() => onChange(!checked)}
-                className={`w-11 h-6 rounded-full relative transition-all duration-300 shrink-0 shadow-inner cursor-pointer outline-none ${checked ? 'bg-primary-orange' : 'bg-slate-800'}`}
+                className={`w-11 h-6 rounded-full relative transition-all duration-300 shrink-0 shadow-inner cursor-pointer outline-none ${checked ? 'bg-primary-orange' : 'bg-[#141414]'}`}
             >
                 <div className={`absolute top-0.5 w-5 h-5 rounded-full bg-white transition-all duration-300 shadow ${checked ? 'left-5.5' : 'left-0.5'}`} />
             </button>
