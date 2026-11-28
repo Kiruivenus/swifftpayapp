@@ -44,7 +44,7 @@ import {
 import { adminService } from '@/services/admin.service';
 
 export default function SettingsPage() {
-    const [activeTab, setActiveTab] = useState<'overview' | 'general' | 'gateways' | 'security' | 'email' | 'apikeys' | 'backups' | 'audit' | 'crypto'>('overview');
+    const [activeTab, setActiveTab] = useState<'overview' | 'general' | 'gateways' | 'security' | 'email' | 'apikeys' | 'backups' | 'audit' | 'crypto'>('general');
     
     const [settings, setSettings] = useState<any>(null);
     const [health, setHealth] = useState<any>(null);
@@ -90,7 +90,7 @@ export default function SettingsPage() {
         darkBase: '#000000',
         cardBg: '#0A0A0A'
     });
-    const [typography, setTypography] = useState('Outfit');
+    const [typography, setTypography] = useState('Plus Jakarta Sans');
 
     // Email Config States
     const [preferredEmailProvider, setPreferredEmailProvider] = useState<'smtp' | 'resend' | 'sendgrid' | 'mailgun' | 'ses'>('smtp');
@@ -199,7 +199,7 @@ export default function SettingsPage() {
                         cardBg: s.brandColors.cardBg || '#0A0A0A'
                     });
                 }
-                setTypography(s.typography || 'Outfit');
+                setTypography(s.typography || 'Plus Jakarta Sans');
 
                 setPreferredEmailProvider(s.preferredEmailProvider || 'smtp');
                 setSmtpHost(s.smtpHost || '');
@@ -601,7 +601,7 @@ export default function SettingsPage() {
             
             {/* Global Warning Status Alert Popup */}
             {statusAlert && (
-                <div className={`fixed top-6 right-6 z-50 flex items-center gap-3 px-6 py-4 rounded-2xl border backdrop-blur-md shadow-2xl animate-in slide-in-from-top-6 duration-300 ${
+                <div className={`fixed top-6 right-6 z-50 flex items-center gap-3 px-6 py-4 rounded-lg border backdrop-blur-md shadow-2xl animate-in slide-in-from-top-6 duration-300 ${
                     statusAlert.type === 'success' ? 'bg-emerald-950/90 border-emerald-500/30 text-emerald-300' : 'bg-rose-950/90 border-rose-500/30 text-rose-300'
                 }`}>
                     <AlertTriangle size={18} className={statusAlert.type === 'success' ? 'text-emerald-400' : 'text-rose-400'} />
@@ -610,10 +610,10 @@ export default function SettingsPage() {
             )}
 
             {/* Page Header */}
-            <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 border-b border-white/5 pb-6">
+            <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 border-b border-[#1A1A1D] pb-5">
                 <div>
-                    <h2 className="text-3xl font-black text-white tracking-tight uppercase">System Settings & Platform Control Center</h2>
-                    <p className="text-slate-400 text-xs mt-1 uppercase font-bold tracking-wider">SwiftPay Operational Core & Integration Dashboard</p>
+                    <h2 className="text-2xl font-bold text-white tracking-tight">Settings</h2>
+                    <p className="text-zinc-400 text-sm mt-1">Platform configuration, payment gateways, security policies, and integrations.</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
                     <button
@@ -660,25 +660,23 @@ export default function SettingsPage() {
             </div>
 
             {/* Operational Tabs Navigation */}
-            <div className="flex border-b border-white/5 overflow-x-auto gap-2 pb-2 custom-scrollbar">
+            <div className="flex border-b border-[#1A1A1D] overflow-x-auto gap-2 pb-3 custom-scrollbar">
                 {[
-                    { id: 'overview', label: 'Overview Dashboard', icon: <Activity size={16} /> },
-                    { id: 'general', label: 'General & Branding', icon: <Sliders size={16} /> },
-                    { id: 'gateways', label: 'Payment Gateways', icon: <Globe2 size={16} /> },
-                    { id: 'crypto', label: 'USDT Address Pool', icon: <Coins size={16} /> },
-                    { id: 'security', label: 'Security Controls', icon: <Shield size={16} /> },
-                    { id: 'email', label: 'Email & Integrations', icon: <Mail size={16} /> },
-                    { id: 'apikeys', label: 'Developer API Keys', icon: <Key size={16} /> },
-                    { id: 'backups', label: 'Backup & Restore', icon: <Database size={16} /> },
-                    { id: 'audit', label: 'Settings Audit logs', icon: <History size={16} /> }
+                    { id: 'general', label: 'General & Referrals', icon: <Sliders size={15} /> },
+                    { id: 'gateways', label: 'Payment Gateways', icon: <Globe2 size={15} /> },
+                    { id: 'crypto', label: 'USDT Address Pool', icon: <Coins size={15} /> },
+                    { id: 'security', label: 'Security Policies', icon: <Shield size={15} /> },
+                    { id: 'email', label: 'Email & Integrations', icon: <Mail size={15} /> },
+                    { id: 'apikeys', label: 'API Keys', icon: <Key size={15} /> },
+                    { id: 'backups', label: 'Backups', icon: <Database size={15} /> }
                 ].map(t => (
                     <button
                         key={t.id}
                         onClick={() => setActiveTab(t.id as any)}
-                        className={`flex items-center gap-2 px-4 py-3 rounded-xl border font-bold text-xs uppercase tracking-wider transition-all whitespace-nowrap outline-none ${
+                        className={`flex items-center gap-2 px-3.5 py-2 rounded-lg border font-medium text-xs transition-colors whitespace-nowrap outline-none ${
                             activeTab === t.id 
-                                ? 'bg-primary-orange-light text-primary-orange border-primary-orange/30 shadow-md' 
-                                : 'bg-[#0A0A0A] border-[#1F1F1F] text-slate-400 hover:text-slate-200'
+                                ? 'bg-[#FF7A00]/10 text-[#FF7A00] border-[#FF7A00]/30' 
+                                : 'bg-[#0A0A0C] border-[#1A1A1D] text-zinc-400 hover:text-white'
                         }`}
                     >
                         {t.icon}
@@ -702,7 +700,7 @@ export default function SettingsPage() {
                                 { label: 'Pending KYC Review', value: overview?.pendingKycReviews || 0, desc: 'Compliance backlog' },
                                 { label: 'Pending Withdrawals', value: overview?.pendingWithdrawals || 0, desc: 'Treasury payouts' }
                             ].map((card, i) => (
-                                <div key={i} className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-5 shadow-2xl hover:border-white/10 transition-all duration-300">
+                                <div key={i} className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-lg p-5 shadow-2xl hover:border-white/10 transition-all duration-300">
                                     <p className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">{card.label}</p>
                                     <h3 className="text-xl font-black text-white mt-1.5 font-mono">{card.value}</h3>
                                     <p className="text-[9px] text-slate-600 mt-1 uppercase font-semibold">{card.desc}</p>
@@ -718,7 +716,7 @@ export default function SettingsPage() {
                                 { label: 'Queue Backlog', value: health?.metrics?.queueLength !== undefined ? health.metrics.queueLength : '0', desc: 'Queued Emails' },
                                 { label: 'Last Config Backup', value: overview?.lastBackupTime !== 'N/A' && overview?.lastBackupTime ? new Date(overview.lastBackupTime).toLocaleTimeString() : 'N/A', desc: 'JSON snapshot' }
                             ].map((card, i) => (
-                                <div key={i} className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-5 shadow-2xl hover:border-white/10 transition-all duration-300">
+                                <div key={i} className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-lg p-5 shadow-2xl hover:border-white/10 transition-all duration-300">
                                     <p className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">{card.label}</p>
                                     <div className="flex items-center gap-2 mt-1.5">
                                         <h3 className={`text-base font-black font-mono ${
@@ -736,7 +734,7 @@ export default function SettingsPage() {
                         {/* Health Monitoring Metrics */}
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                             {/* Live System Performance Gauges */}
-                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl space-y-6 lg:col-span-2">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-6 shadow-2xl space-y-6 lg:col-span-2">
                                 <div className="flex items-center justify-between pb-4 border-b border-white/5">
                                     <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                         <Activity className="text-primary-orange" size={16} />
@@ -747,7 +745,7 @@ export default function SettingsPage() {
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     {/* CPU Usage Meter */}
-                                    <div className="space-y-2 bg-[#000000] border border-white/5 rounded-2xl p-4">
+                                    <div className="space-y-2 bg-[#000000] border border-white/5 rounded-lg p-4">
                                         <div className="flex items-center justify-between text-[10px] font-bold uppercase text-slate-400">
                                             <span>CPU LOAD</span>
                                             <span className="font-mono text-white text-xs">{health?.metrics?.cpuUsage || 0}%</span>
@@ -764,7 +762,7 @@ export default function SettingsPage() {
                                     </div>
 
                                     {/* RAM Usage Meter */}
-                                    <div className="space-y-2 bg-[#000000] border border-white/5 rounded-2xl p-4">
+                                    <div className="space-y-2 bg-[#000000] border border-white/5 rounded-lg p-4">
                                         <div className="flex items-center justify-between text-[10px] font-bold uppercase text-slate-400">
                                             <span>RAM UTILIZATION</span>
                                             <span className="font-mono text-white text-xs">{health?.metrics?.ramUsage || 0}%</span>
@@ -781,7 +779,7 @@ export default function SettingsPage() {
                                     </div>
 
                                     {/* DB latency stats */}
-                                    <div className="space-y-2 bg-[#000000] border border-white/5 rounded-2xl p-4">
+                                    <div className="space-y-2 bg-[#000000] border border-white/5 rounded-lg p-4">
                                         <p className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">DATABASE QUERY LATENCY</p>
                                         <div className="flex items-baseline gap-2">
                                             <span className="text-2xl font-black text-white font-mono">{health?.metrics?.dbLatencyMs || 0}</span>
@@ -793,7 +791,7 @@ export default function SettingsPage() {
                                     </div>
 
                                     {/* API response times */}
-                                    <div className="space-y-2 bg-[#000000] border border-white/5 rounded-2xl p-4">
+                                    <div className="space-y-2 bg-[#000000] border border-white/5 rounded-lg p-4">
                                         <p className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">API RESPONSE TIMES</p>
                                         <div className="flex items-baseline gap-2">
                                             <span className="text-2xl font-black text-white font-mono">{health?.metrics?.apiResponseTimeMs || 0}</span>
@@ -805,7 +803,7 @@ export default function SettingsPage() {
                             </div>
 
                             {/* Threat Intelligence Feed */}
-                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl space-y-4">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-6 shadow-2xl space-y-4">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-3 border-b border-white/5">
                                     <Shield className="text-rose-500" size={16} />
                                     Threat Alerts
@@ -840,7 +838,7 @@ export default function SettingsPage() {
                         {/* Config Column */}
                         <div className="lg:col-span-2 space-y-8">
                             {/* General status switches */}
-                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-8 shadow-2xl space-y-6">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                     <Sliders className="text-primary-orange" size={16} />
                                     Platform Toggles
@@ -927,7 +925,7 @@ export default function SettingsPage() {
                             </div>
 
                             {/* Referral Rewards configuration */}
-                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-8 shadow-2xl space-y-6">
                                 <div className="flex items-center justify-between pb-4 border-b border-white/5">
                                     <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                         <Gift className="text-primary-orange" size={16} />
@@ -1009,7 +1007,7 @@ export default function SettingsPage() {
 
                         {/* Branding and Visual Preview Card */}
                         <div className="space-y-8">
-                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-6 shadow-2xl space-y-6">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                     <ImageIcon className="text-primary-orange" size={16} />
                                     Brand Management
@@ -1038,7 +1036,7 @@ export default function SettingsPage() {
                                     </div>
 
                                     {/* Visual Style Preview Card */}
-                                    <div className="p-5 rounded-2xl border border-white/5 bg-[#000000] space-y-4 shadow-inner">
+                                    <div className="p-5 rounded-lg border border-white/5 bg-[#000000] space-y-4 shadow-inner">
                                         <div className="flex items-center justify-between">
                                             <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest font-mono">Global Style Preview</p>
                                             <span className="text-[8px] font-black text-[#FF6B00] uppercase tracking-widest animate-pulse">PREVIEWING DELTA</span>
@@ -1084,7 +1082,7 @@ export default function SettingsPage() {
                 {/* 3. PAYMENT GATEWAY TAB */}
                 {activeTab === 'gateways' && (
                     <div className="space-y-6 animate-in fade-in duration-300">
-                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
+                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-8 shadow-2xl space-y-6">
                             <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                 <Globe2 className="text-[#FF6B00]" size={16} />
                                 Payment Gateway Integrations
@@ -1161,7 +1159,7 @@ export default function SettingsPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-in fade-in duration-300">
                         {/* Rules columns */}
                         <div className="lg:col-span-2 space-y-8">
-                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-8 shadow-2xl space-y-6">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                     <Shield className="text-rose-500" size={16} />
                                     Access & 2FA Enforcement Rules
@@ -1228,7 +1226,7 @@ export default function SettingsPage() {
 
                         {/* Whitelist and Blacklist IP controls */}
                         <div className="space-y-8">
-                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-6 shadow-2xl space-y-6">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                     <LockKeyhole className="text-emerald-500" size={16} />
                                     Security Firewalls IP Whitelists
@@ -1268,7 +1266,7 @@ export default function SettingsPage() {
                                 </div>
                             </div>
 
-                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-6 shadow-2xl space-y-6">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                     <AlertOctagon className="text-rose-500" size={16} />
                                     IP Blacklist Firewall
@@ -1316,7 +1314,7 @@ export default function SettingsPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-in fade-in duration-300">
                         {/* Config and Testing forms */}
                         <div className="lg:col-span-2 space-y-8">
-                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-8 shadow-2xl space-y-6">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                     <Mail className="text-primary-orange" size={16} />
                                     Transactional Email Provider Routing
@@ -1447,7 +1445,7 @@ export default function SettingsPage() {
                         {/* Integration verification and Logs */}
                         <div className="space-y-8">
                             {/* Validation panel */}
-                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-6 shadow-2xl space-y-6">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                     <Send className="text-emerald-500" size={16} />
                                     Integration Connection Validator
@@ -1486,7 +1484,7 @@ export default function SettingsPage() {
                             </div>
 
                             {/* Recent Delivery logs */}
-                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl space-y-4">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-6 shadow-2xl space-y-4">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-3 border-b border-white/5">
                                     <FileText className="text-slate-400" size={16} />
                                     Recent Delivery Logs
@@ -1524,14 +1522,14 @@ export default function SettingsPage() {
                 {activeTab === 'apikeys' && (
                     <div className="space-y-8 animate-in fade-in duration-300">
                         {/* New Key forms */}
-                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
+                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-8 shadow-2xl space-y-6">
                             <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                 <Key className="text-amber-500" size={16} />
                                 Developer API Credentials Keys
                             </h3>
 
                             {createdKeyData && (
-                                <div className="p-6 bg-emerald-950/40 border border-emerald-500/30 rounded-2xl space-y-4 animate-in zoom-in-95">
+                                <div className="p-6 bg-emerald-950/40 border border-emerald-500/30 rounded-lg space-y-4 animate-in zoom-in-95">
                                     <div className="flex items-center gap-3">
                                         <CheckCircle className="text-emerald-400" size={24} />
                                         <div>
@@ -1560,7 +1558,7 @@ export default function SettingsPage() {
                                 </div>
                             )}
 
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end bg-[#000000] border border-white/5 p-6 rounded-2xl">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end bg-[#000000] border border-white/5 p-6 rounded-lg">
                                 <div className="space-y-2">
                                     <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">Credential Key Name</label>
                                     <input
@@ -1591,7 +1589,7 @@ export default function SettingsPage() {
                             </div>
 
                             {/* Active Keys Table */}
-                            <div className="border border-[#1F1F1F] rounded-2xl overflow-hidden mt-6">
+                            <div className="border border-[#1F1F1F] rounded-lg overflow-hidden mt-6">
                                 <table className="w-full border-collapse text-left">
                                     <thead>
                                         <tr className="bg-[#000000] border-b border-[#1F1F1F] text-[9px] font-black uppercase text-slate-500 tracking-wider">
@@ -1661,7 +1659,7 @@ export default function SettingsPage() {
                 {/* 7. BACKUP & RESTORE TAB */}
                 {activeTab === 'backups' && (
                     <div className="space-y-8 animate-in fade-in duration-300">
-                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
+                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-8 shadow-2xl space-y-6">
                             <div className="flex items-center justify-between pb-4 border-b border-white/5">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                     <Database className="text-emerald-400" size={16} />
@@ -1678,7 +1676,7 @@ export default function SettingsPage() {
                             </div>
 
                             {/* Backups table */}
-                            <div className="border border-[#1F1F1F] rounded-2xl overflow-hidden mt-6">
+                            <div className="border border-[#1F1F1F] rounded-lg overflow-hidden mt-6">
                                 <table className="w-full border-collapse text-left">
                                     <thead>
                                         <tr className="bg-[#000000] border-b border-[#1F1F1F] text-[9px] font-black uppercase text-slate-500 tracking-wider">
@@ -1720,7 +1718,7 @@ export default function SettingsPage() {
                         </div>
 
                         {/* Dangerous purges */}
-                        <div className="bg-rose-500/5 border border-rose-500/20 rounded-3xl p-6 space-y-4 ring-1 ring-rose-500/10">
+                        <div className="bg-rose-500/5 border border-rose-500/20 rounded-xl p-6 space-y-4 ring-1 ring-rose-500/10">
                             <h4 className="text-rose-400 font-bold text-xs uppercase tracking-wider flex items-center gap-2">
                                 <LockKeyhole size={16} />
                                 Platform Danger Zone
@@ -1745,13 +1743,13 @@ export default function SettingsPage() {
                 {/* 8. SETTINGS AUDIT LOGS TAB */}
                 {activeTab === 'audit' && (
                     <div className="space-y-6 animate-in fade-in duration-300">
-                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-4">
+                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-8 shadow-2xl space-y-4">
                             <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                 <History className="text-[#FF6B00]" size={16} />
                                 Platform Administrative Audit Logs
                             </h3>
 
-                            <div className="border border-[#1F1F1F] rounded-2xl overflow-hidden">
+                            <div className="border border-[#1F1F1F] rounded-lg overflow-hidden">
                                 <table className="w-full border-collapse text-left">
                                     <thead>
                                         <tr className="bg-[#000000] border-b border-[#1F1F1F] text-[9px] font-black uppercase text-slate-500 tracking-wider">
@@ -1797,7 +1795,7 @@ export default function SettingsPage() {
                 {/* USDT ADDRESS POOL TAB */}
                 {activeTab === 'crypto' && (
                     <div className="space-y-8 animate-in fade-in duration-300">
-                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
+                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-8 shadow-2xl space-y-6">
                             <div className="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-white/5 gap-4">
                                 <div>
                                     <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
@@ -1811,7 +1809,7 @@ export default function SettingsPage() {
                             </div>
 
                             {/* Add Address Form */}
-                            <div className="bg-[#000000] border border-white/5 p-6 rounded-2xl space-y-4">
+                            <div className="bg-[#000000] border border-white/5 p-6 rounded-lg space-y-4">
                                 <h4 className="text-xs font-bold text-white uppercase tracking-wider">
                                     Add New Deposit Address
                                 </h4>
@@ -1843,7 +1841,7 @@ export default function SettingsPage() {
                             </div>
 
                             {/* Pool List Table */}
-                            <div className="border border-[#1F1F1F] rounded-2xl overflow-hidden mt-6">
+                            <div className="border border-[#1F1F1F] rounded-lg overflow-hidden mt-6">
                                 <table className="w-full border-collapse text-left">
                                     <thead>
                                         <tr className="bg-[#000000] border-b border-[#1F1F1F] text-[9px] font-black uppercase text-slate-500 tracking-wider">
@@ -1915,7 +1913,7 @@ interface ToggleSwitchProps {
 
 function ToggleSwitch({ title, desc, checked, onChange }: ToggleSwitchProps) {
     return (
-        <div className={`flex items-center justify-between p-4 border rounded-2xl transition-all duration-300 ${
+        <div className={`flex items-center justify-between p-4 border rounded-lg transition-all duration-300 ${
             checked ? 'bg-primary-orange-light/5 border-primary-orange/20' : 'bg-[#000000] border-[#1F1F1F] shadow-inner'
         }`}>
             <div className="mr-3">
@@ -1940,7 +1938,7 @@ interface ColorPickerItemProps {
 
 function ColorPickerItem({ label, value, onChange }: ColorPickerItemProps) {
     return (
-        <div className="space-y-1.5 p-3.5 bg-[#000000] border border-white/5 rounded-2xl">
+        <div className="space-y-1.5 p-3.5 bg-[#000000] border border-white/5 rounded-lg">
             <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5 font-mono">{label}</label>
             <div className="flex items-center gap-2">
                 <input
@@ -1970,7 +1968,7 @@ interface LogoUploadProps {
 
 function LogoUploadItem({ label, type, currentUrl, onUpload, disabled }: LogoUploadProps) {
     return (
-        <div className="space-y-2 p-3 bg-[#000000] border border-white/5 rounded-2xl flex flex-col justify-between">
+        <div className="space-y-2 p-3 bg-[#000000] border border-white/5 rounded-lg flex flex-col justify-between">
             <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5 font-mono">{label}</p>
             
             <div className="flex items-center gap-3">
@@ -2008,7 +2006,7 @@ interface GatewayCardProps {
 
 function GatewayCard({ name, code, checked, onChange, telemetry, saving, onToggle }: GatewayCardProps) {
     return (
-        <div className={`p-6 border rounded-3xl space-y-4 transition-all duration-300 ${
+        <div className={`p-6 border rounded-xl space-y-4 transition-all duration-300 ${
             checked 
                 ? 'bg-primary-orange-light/5 border-primary-orange/20 shadow-lg' 
                 : 'bg-[#000000] border-[#1F1F1F] shadow-inner opacity-75'

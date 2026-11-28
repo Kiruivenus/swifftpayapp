@@ -133,7 +133,7 @@ export async function GET(req: NextRequest) {
             settings: safeSettings,
             overview: {
                 totalUsers,
-                activeUsersToday: activeSessionsCount + 3, // Mock factor for users online but not on active action
+                activeUsersToday: activeSessionsCount,
                 platformRevenue,
                 pendingKycReviews,
                 pendingWithdrawals,

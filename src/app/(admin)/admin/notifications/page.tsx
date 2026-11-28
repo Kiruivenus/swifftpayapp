@@ -278,7 +278,7 @@ export default function NotificationsPage() {
                 
                 {/* Left: Campaign Composer & Visual Analytics */}
                 <div className="lg:col-span-2 space-y-6">
-                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-6 md:p-8 shadow-2xl relative">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-lg p-6 md:p-8 shadow-2xl relative">
                         <div className="flex items-center justify-between border-b border-[#1F1F1F] pb-4 mb-6">
                             <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-3">
                                 <Megaphone className="text-primary-orange animate-pulse" size={20} />
@@ -413,7 +413,7 @@ export default function NotificationsPage() {
                     </div>
 
                     {/* Chart Visualization Center */}
-                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-6 shadow-2xl">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-lg p-6 shadow-2xl">
                         <div className="flex items-center justify-between border-b border-[#1F1F1F] pb-4 mb-6">
                             <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-3">
                                 <TrendingUp className="text-primary-orange" size={20} />
@@ -478,7 +478,7 @@ export default function NotificationsPage() {
 
                 {/* Right: Functional Settings Switched Dashboard */}
                 <div className="space-y-6">
-                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-6 shadow-2xl">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-lg p-6 shadow-2xl">
                         <div className="border-b border-[#1F1F1F] pb-4 mb-6">
                             <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
                                 <Shield className="text-primary-orange" size={18} />
@@ -514,7 +514,7 @@ export default function NotificationsPage() {
                         </div>
                     </div>
 
-                    <div className="bg-primary-orange/5 border border-primary-orange/20 rounded-2xl p-5 relative overflow-hidden shadow-xl">
+                    <div className="bg-primary-orange/5 border border-primary-orange/20 rounded-lg p-5 relative overflow-hidden shadow-xl">
                         <div className="flex gap-3">
                             <Info size={16} className="text-primary-orange shrink-0 mt-0.5" />
                             <div>
@@ -529,7 +529,7 @@ export default function NotificationsPage() {
             </div>
 
             {/* Recent Campaigns Table */}
-            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl overflow-hidden shadow-2xl">
+            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-lg overflow-hidden shadow-2xl">
                 <div className="p-6 border-b border-[#1F1F1F] flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-3">
                         <History className="text-slate-500" size={18} />
@@ -668,7 +668,7 @@ export default function NotificationsPage() {
             {/* Notification Preview Modal */}
             {showPreviewModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-in fade-in duration-300">
-                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] max-w-4xl w-full rounded-2xl overflow-hidden shadow-2xl flex flex-col h-[85vh]">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] max-w-4xl w-full rounded-lg overflow-hidden shadow-2xl flex flex-col h-[85vh]">
                         <div className="p-6 border-b border-[#1F1F1F] flex justify-between items-center bg-[#0A0A0A]">
                             <div>
                                 <h3 className="text-base font-bold text-white uppercase tracking-wider">Multi-Channel Layout Preview</h3>
@@ -708,10 +708,10 @@ export default function NotificationsPage() {
                             {/* Mobile push preview rendering */}
                             <div className="space-y-3">
                                 <h4 className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Mobile Push Notification Format</h4>
-                                <div className="max-w-[320px] mx-auto border border-[#1F1F1F] bg-[#000000] rounded-[2.5rem] p-3 shadow-inner relative h-[420px] flex flex-col justify-between">
+                                <div className="max-w-[320px] mx-auto border border-[#1F1F1F] bg-[#000000] rounded-xl p-3 shadow-inner relative h-[420px] flex flex-col justify-between">
                                     
                                     {/* Mock notification banner */}
-                                    <div className="bg-[#0A0A0A]/95 border border-[#1F1F1F] p-4 rounded-2xl shadow-2xl space-y-2 mt-4">
+                                    <div className="bg-[#0A0A0A]/95 border border-[#1F1F1F] p-4 rounded-lg shadow-2xl space-y-2 mt-4">
                                         <div className="flex justify-between items-center">
                                             <div className="flex items-center gap-1.5">
                                                 <div className="w-4 h-4 bg-primary-orange rounded flex items-center justify-center text-[10px]">⚡</div>
@@ -755,7 +755,7 @@ function AnalyticsCard({ title, value, trend, type }: { title: string; value: an
     };
 
     return (
-        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-5 hover:scale-[1.01] transition-all duration-300">
+        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-lg p-5 hover:scale-[1.01] transition-all duration-300">
             <div className="flex justify-between items-start">
                 <p className="text-[10px] font-black text-slate-500 uppercase tracking-wider">{title}</p>
                 <div className="w-7 h-7 rounded-lg bg-primary-orange/10 text-primary-orange flex items-center justify-center shrink-0">

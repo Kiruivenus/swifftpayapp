@@ -361,7 +361,7 @@ export default function SecuritySessionsPage() {
             
             {/* Global Warning Status Alert Popup */}
             {statusAlert && (
-                <div className={`fixed top-6 right-6 z-50 flex items-center gap-3 px-6 py-4 rounded-2xl border backdrop-blur-md shadow-2xl animate-in slide-in-from-top-6 duration-300 ${
+                <div className={`fixed top-6 right-6 z-50 flex items-center gap-3 px-6 py-4 rounded-lg border backdrop-blur-md shadow-2xl animate-in slide-in-from-top-6 duration-300 ${
                     statusAlert.type === 'success' ? 'bg-emerald-950/95 border-emerald-500/30 text-emerald-300' : 'bg-rose-950/95 border-rose-500/30 text-rose-300'
                 }`}>
                     <AlertTriangle size={18} className={statusAlert.type === 'success' ? 'text-emerald-400' : 'text-rose-400'} />
@@ -372,7 +372,7 @@ export default function SecuritySessionsPage() {
             {/* Rename Device Modal */}
             {renameDeviceState && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-md p-4 animate-in fade-in duration-300">
-                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] w-full max-w-md rounded-3xl p-8 shadow-2xl">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] w-full max-w-md rounded-xl p-8 shadow-2xl">
                         <h4 className="text-lg font-bold text-white uppercase tracking-wider mb-2">Rename Device Registry</h4>
                         <p className="text-xs text-slate-500 mb-6">Assign a human-readable identifier for fingerprint: <span className="font-mono text-primary-orange">{renameDeviceState.deviceId}</span></p>
                         <input
@@ -398,7 +398,7 @@ export default function SecuritySessionsPage() {
             {/* Resolve Incident Dialog Modal */}
             {activeIncidentId && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-md p-4 animate-in fade-in duration-300">
-                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] w-full max-w-md rounded-3xl p-8 shadow-2xl">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] w-full max-w-md rounded-xl p-8 shadow-2xl">
                         <h4 className="text-lg font-bold text-white uppercase tracking-wider mb-2">Resolve Security Incident</h4>
                         <p className="text-xs text-slate-500 mb-4">Provide forensics notes explaining resolution before closing the incident alert.</p>
                         <textarea
@@ -419,7 +419,7 @@ export default function SecuritySessionsPage() {
             {/* Emergency Action breaker Confirmation Modal */}
             {emergencyActionModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-md p-4 animate-in fade-in duration-300">
-                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] w-full max-w-md rounded-3xl p-8 shadow-2xl space-y-6">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] w-full max-w-md rounded-xl p-8 shadow-2xl space-y-6">
                         <div className="flex items-start gap-3">
                             <AlertOctagon size={24} className="text-rose-500 shrink-0 mt-0.5" />
                             <div>
@@ -541,7 +541,7 @@ export default function SecuritySessionsPage() {
                                 { label: 'Failed Logins Today', value: overview?.failedLoginsToday || 0, desc: 'Blocked attempts', isWarning: (overview?.failedLoginsToday || 0) > 10 },
                                 { label: 'Suspicious Activities 24h', value: overview?.suspiciousActivities || 0, desc: 'Fraud triggers', isWarning: (overview?.suspiciousActivities || 0) > 0 }
                             ].map((card, i) => (
-                                <div key={i} className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-5 shadow-2xl hover:border-white/10 transition-all duration-300">
+                                <div key={i} className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-lg p-5 shadow-2xl hover:border-white/10 transition-all duration-300">
                                     <p className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">{card.label}</p>
                                     <h3 className={`text-xl font-black mt-1.5 font-mono ${
                                         card.isWarning ? 'text-rose-400 animate-pulse' : 'text-white'
@@ -558,7 +558,7 @@ export default function SecuritySessionsPage() {
                                 { label: 'New Devices Detected', value: overview?.newDevicesDetected || 0, desc: 'Weekly new identifiers' },
                                 { label: 'Open Security Incidents', value: overview?.securityIncidents || 0, desc: 'Requires attention', isWarning: (overview?.securityIncidents || 0) > 0 }
                             ].map((card, i) => (
-                                <div key={i} className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-5 shadow-2xl hover:border-white/10 transition-all duration-300">
+                                <div key={i} className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-lg p-5 shadow-2xl hover:border-white/10 transition-all duration-300">
                                     <p className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">{card.label}</p>
                                     <h3 className={`text-base font-black font-mono ${
                                         card.isWarning ? 'text-rose-400' : 'text-white'
@@ -572,7 +572,7 @@ export default function SecuritySessionsPage() {
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                             
                             {/* Geolocation Activity Map Panel */}
-                            <div className="lg:col-span-2 bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl relative overflow-hidden flex flex-col justify-between">
+                            <div className="lg:col-span-2 bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-6 shadow-2xl relative overflow-hidden flex flex-col justify-between">
                                 <div className="flex items-center justify-between pb-4 border-b border-white/5 mb-6">
                                     <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                         <Globe className="text-[#FF6B00]" size={16} />
@@ -582,7 +582,7 @@ export default function SecuritySessionsPage() {
                                 </div>
                                 
                                 {/* Custom SVG Map Grid */}
-                                <div className="h-64 bg-[#000000] rounded-2xl border border-white/5 relative flex items-center justify-center overflow-hidden">
+                                <div className="h-64 bg-[#000000] rounded-lg border border-white/5 relative flex items-center justify-center overflow-hidden">
                                     <svg className="w-full h-full opacity-10 absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
                                         <path d="M0,20 L100,20 M0,40 L100,40 M0,60 L100,60 M0,80 L100,80" stroke="#FFFFFF" strokeWidth="0.1" />
                                         <path d="M20,0 L20,100 M40,0 L40,100 M60,0 L60,100 M80,0 L80,100" stroke="#FFFFFF" strokeWidth="0.1" />
@@ -631,7 +631,7 @@ export default function SecuritySessionsPage() {
                             </div>
 
                             {/* WebSocket Activity Stream */}
-                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl flex flex-col justify-between overflow-hidden">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-6 shadow-2xl flex flex-col justify-between overflow-hidden">
                                 <div className="flex items-center justify-between pb-3 border-b border-white/5 mb-4">
                                     <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                         <Terminal className="text-[#FF6B00]" size={16} />
@@ -664,7 +664,7 @@ export default function SecuritySessionsPage() {
                 {/* 2. ACTIVE SESSIONS TAB */}
                 {activeTab === 'sessions' && (
                     <div className="space-y-6 animate-in fade-in duration-300">
-                        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl overflow-hidden shadow-2xl">
+                        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl overflow-hidden shadow-2xl">
                             <div className="p-6 border-b border-[#1F1F1F] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                     <Monitor className="text-primary-orange" size={16} />
@@ -746,7 +746,7 @@ export default function SecuritySessionsPage() {
                 {/* 3. DEVICE FIREWALL REGISTRY TAB */}
                 {activeTab === 'devices' && (
                     <div className="space-y-6 animate-in fade-in duration-300">
-                        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl overflow-hidden shadow-2xl">
+                        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl overflow-hidden shadow-2xl">
                             <div className="p-6 border-b border-[#1F1F1F] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                     <Smartphone className="text-primary-orange" size={16} />
@@ -837,7 +837,7 @@ export default function SecuritySessionsPage() {
                 {/* 4. INCIDENTS Hub TAB */}
                 {activeTab === 'incidents' && (
                     <div className="space-y-6 animate-in fade-in duration-300">
-                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
+                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-8 shadow-2xl space-y-6">
                             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/5">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                     <ShieldAlert className="text-rose-500" size={16} />
@@ -870,7 +870,7 @@ export default function SecuritySessionsPage() {
                             </div>
 
                             {/* Incidents Table */}
-                            <div className="border border-white/5 rounded-2xl overflow-hidden">
+                            <div className="border border-white/5 rounded-lg overflow-hidden">
                                 <table className="w-full text-left border-collapse">
                                     <thead>
                                         <tr className="bg-[#000000] border-b border-[#1F1F1F] text-[9px] font-black uppercase text-slate-500 tracking-wider">
@@ -974,7 +974,7 @@ export default function SecuritySessionsPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-in fade-in duration-300">
                         {/* Global Policies Column */}
                         <div className="lg:col-span-2 space-y-8">
-                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
+                            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-8 shadow-2xl space-y-6">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2 pb-4 border-b border-white/5">
                                     <Sliders className="text-primary-orange" size={16} />
                                     Active Platform Security Policies
@@ -1040,7 +1040,7 @@ export default function SecuritySessionsPage() {
                         </div>
 
                         {/* Emergency Breaker Column */}
-                        <div className="bg-[#0A0A0A] border border-rose-500/20 rounded-3xl p-6 shadow-2xl space-y-6">
+                        <div className="bg-[#0A0A0A] border border-rose-500/20 rounded-xl p-6 shadow-2xl space-y-6">
                             <h3 className="text-xs font-black uppercase text-rose-400 tracking-widest flex items-center gap-2 pb-4 border-b border-rose-500/20">
                                 <LockKeyhole className="text-rose-500 animate-pulse" size={16} />
                                 EMERGENCY CIRCUIT BREAKERS
@@ -1067,7 +1067,7 @@ export default function SecuritySessionsPage() {
                 {/* 6. FORENSICS & AUDIT LOGS TAB */}
                 {activeTab === 'forensics' && (
                     <div className="space-y-6 animate-in fade-in duration-300">
-                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 shadow-2xl space-y-6">
+                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-8 shadow-2xl space-y-6">
                             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/5">
                                 <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
                                     <HardDrive className="text-slate-400" size={16} />
@@ -1120,7 +1120,7 @@ export default function SecuritySessionsPage() {
                             </div>
 
                             {/* Logs table */}
-                            <div className="border border-white/5 rounded-2xl overflow-hidden">
+                            <div className="border border-white/5 rounded-lg overflow-hidden">
                                 <table className="w-full text-left border-collapse">
                                     <thead>
                                         <tr className="bg-[#000000] border-b border-[#1F1F1F] text-[9px] font-black uppercase text-slate-500 tracking-wider">
@@ -1209,7 +1209,7 @@ interface ToggleSwitchProps {
 
 function ToggleSwitch({ title, desc, checked, onChange }: ToggleSwitchProps) {
     return (
-        <div className={`flex items-center justify-between p-4 border rounded-2xl transition-all duration-300 ${
+        <div className={`flex items-center justify-between p-4 border rounded-lg transition-all duration-300 ${
             checked ? 'bg-primary-orange-light/5 border-primary-orange/20' : 'bg-[#000000] border-[#1F1F1F] shadow-inner'
         }`}>
             <div className="mr-3">

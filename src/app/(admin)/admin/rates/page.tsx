@@ -362,7 +362,7 @@ export default function RatesPage() {
                     {/* Left & Middle: Analytics & Rates list */}
                     <div className="lg:col-span-2 space-y-8">
                         {/* Charts Area */}
-                        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-8 backdrop-blur-md shadow-2xl space-y-6">
+                        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl p-8 backdrop-blur-md shadow-2xl space-y-6">
                             <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-3">
                                 <Activity className="text-primary-orange" size={20} />
                                 Conversion Volume & Revenue (Past 7 Days)
@@ -373,7 +373,7 @@ export default function RatesPage() {
                         </div>
 
                         {/* Fx Rates List */}
-                        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-8 backdrop-blur-md shadow-2xl">
+                        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl p-8 backdrop-blur-md shadow-2xl">
                             <div className="flex items-center justify-between mb-8">
                                 <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-3">
                                     <Coins className="text-primary-orange" size={22} />
@@ -390,7 +390,7 @@ export default function RatesPage() {
                                     const isFrozen = config.conversionControl?.disabledCurrencies?.includes(rate.baseCurrency) || 
                                                      config.conversionControl?.disabledCurrencies?.includes(rate.quoteCurrency);
                                     return (
-                                        <div key={rate._id} className={`flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 bg-[#000000]/40 border border-[#1F1F1F] rounded-2xl hover:border-primary-orange/20 transition-all duration-300 group ${isFrozen ? 'opacity-40 select-none cursor-not-allowed border-rose-500/20' : ''}`}>
+                                        <div key={rate._id} className={`flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 bg-[#000000]/40 border border-[#1F1F1F] rounded-lg hover:border-primary-orange/20 transition-all duration-300 group ${isFrozen ? 'opacity-40 select-none cursor-not-allowed border-rose-500/20' : ''}`}>
                                             <div className="flex flex-col">
                                                 <div className="flex items-center gap-2 mb-1.5">
                                                     <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest">{rate.baseCurrency}/{rate.quoteCurrency}</span>
@@ -465,7 +465,7 @@ export default function RatesPage() {
 
                             <button
                                 onClick={() => setNewPairModal(true)}
-                                className="w-full mt-6 py-4 bg-[#000000] hover:bg-white/[0.02] border border-[#1F1F1F] hover:border-primary-orange/20 rounded-2xl text-slate-400 hover:text-white text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2"
+                                className="w-full mt-6 py-4 bg-[#000000] hover:bg-white/[0.02] border border-[#1F1F1F] hover:border-primary-orange/20 rounded-lg text-slate-400 hover:text-white text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2"
                             >
                                 <Plus size={16} />
                                 Add Rate Pairing
@@ -476,7 +476,7 @@ export default function RatesPage() {
                     {/* Right Side: Warning alerts & quick config */}
                     <div className="space-y-6">
                         {/* Alerts Box */}
-                        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-6 backdrop-blur-md shadow-2xl">
+                        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl p-6 backdrop-blur-md shadow-2xl">
                             <h4 className="text-xs font-bold text-white mb-6 uppercase tracking-wider flex items-center gap-2">
                                 <ShieldAlert className="text-primary-orange" size={16} />
                                 Live Treasury Alerts
@@ -492,7 +492,7 @@ export default function RatesPage() {
                                     </div>
                                 ))}
                                 {alerts.length === 0 && (
-                                    <div className="text-center py-6 border border-dashed border-[#1F1F1F] rounded-2xl">
+                                    <div className="text-center py-6 border border-dashed border-[#1F1F1F] rounded-lg">
                                         <ShieldCheck className="text-emerald-500 mx-auto mb-2" size={24} />
                                         <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Treasury status healthy. No alerts.</p>
                                     </div>
@@ -501,7 +501,7 @@ export default function RatesPage() {
                         </div>
 
                         {/* Conversions Kill Switch Info */}
-                        <div className={`bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-6 backdrop-blur-md shadow-2xl transition-all duration-500 ${config.conversionControl.conversionsFrozen ? 'ring-2 ring-rose-500/50 bg-rose-500/5 border-rose-500/30' : ''}`}>
+                        <div className={`bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl p-6 backdrop-blur-md shadow-2xl transition-all duration-500 ${config.conversionControl.conversionsFrozen ? 'ring-2 ring-rose-500/50 bg-rose-500/5 border-rose-500/30' : ''}`}>
                             <div className="flex items-center justify-between mb-4">
                                 <div className={`flex items-center gap-2 font-bold ${config.conversionControl.conversionsFrozen ? 'text-rose-400' : 'text-slate-400'}`}>
                                     <AlertCircle size={18} className={config.conversionControl.conversionsFrozen ? 'animate-pulse' : ''} />
@@ -532,7 +532,7 @@ export default function RatesPage() {
             {activeTab === 'fees' && (
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     {/* Left: Fee Editors */}
-                    <div className="lg:col-span-2 bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-8 backdrop-blur-md shadow-2xl space-y-8">
+                    <div className="lg:col-span-2 bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl p-8 backdrop-blur-md shadow-2xl space-y-8">
                         <div className="flex items-center justify-between border-b border-[#1F1F1F] pb-6">
                             <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-3">
                                 <Percent className="text-primary-orange" size={22} />
@@ -593,7 +593,7 @@ export default function RatesPage() {
                     </div>
 
                     {/* Right: Fee Impact Simulator */}
-                    <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-6 backdrop-blur-md shadow-2xl space-y-6">
+                    <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl p-6 backdrop-blur-md shadow-2xl space-y-6">
                         <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
                             <Settings2 size={16} className="text-primary-orange" />
                             Fee Impact Simulator
@@ -631,7 +631,7 @@ export default function RatesPage() {
                             </div>
 
                             {simResult !== null && (
-                                <div className="p-4 bg-[#000000] border border-white/[0.02] rounded-2xl flex flex-col items-center justify-center font-mono">
+                                <div className="p-4 bg-[#000000] border border-white/[0.02] rounded-lg flex flex-col items-center justify-center font-mono">
                                     <span className="text-[8px] text-slate-600 font-sans uppercase tracking-widest mb-1.5">Calculated Fee Impact</span>
                                     <span className="text-lg font-black text-white">{simResult.toLocaleString()} Units</span>
                                     <span className="text-[8px] text-slate-500 font-sans uppercase tracking-widest mt-1.5">
@@ -646,7 +646,7 @@ export default function RatesPage() {
 
             {/* TAB: Multi-Currency Engine */}
             {activeTab === 'currencies' && (
-                <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-8 backdrop-blur-md shadow-2xl space-y-6">
+                <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl p-8 backdrop-blur-md shadow-2xl space-y-6">
                     <div className="flex items-center justify-between border-b border-[#1F1F1F] pb-6">
                         <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-3">
                             <Coins className="text-primary-orange" size={22} />
@@ -663,7 +663,7 @@ export default function RatesPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {currencies.map((curr: any) => (
-                            <div key={curr._id} className="p-6 bg-[#000000]/40 border border-[#1F1F1F] rounded-2xl hover:border-primary-orange/20 transition-all flex flex-col justify-between gap-4">
+                            <div key={curr._id} className="p-6 bg-[#000000]/40 border border-[#1F1F1F] rounded-lg hover:border-primary-orange/20 transition-all flex flex-col justify-between gap-4">
                                 <div className="flex justify-between items-start">
                                     <div>
                                         <span className="text-lg font-mono font-black text-white">{curr.code}</span>
@@ -715,7 +715,7 @@ export default function RatesPage() {
 
             {/* TAB: Regional Operations */}
             {activeTab === 'regions' && (
-                <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-8 backdrop-blur-md shadow-2xl space-y-6">
+                <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl p-8 backdrop-blur-md shadow-2xl space-y-6">
                     <div className="flex items-center justify-between border-b border-[#1F1F1F] pb-6">
                         <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-3">
                             <Globe className="text-primary-orange" size={22} />
@@ -734,7 +734,7 @@ export default function RatesPage() {
                         {config.regions.map((region: any) => {
                             const isFrozen = config.conversionControl?.disabledRegions?.includes(region.countryCode);
                             return (
-                                <div key={region._id} className={`p-6 bg-[#000000]/40 border border-[#1F1F1F] rounded-2xl hover:border-primary-orange/20 transition-all flex flex-col justify-between gap-4 ${isFrozen ? 'opacity-40 border-rose-500/20' : ''}`}>
+                                <div key={region._id} className={`p-6 bg-[#000000]/40 border border-[#1F1F1F] rounded-lg hover:border-primary-orange/20 transition-all flex flex-col justify-between gap-4 ${isFrozen ? 'opacity-40 border-rose-500/20' : ''}`}>
                                     <div className="flex justify-between items-start">
                                         <div className="flex items-center gap-3">
                                             <div className="w-10 h-10 bg-primary-orange text-white rounded-xl flex items-center justify-center font-mono font-bold text-sm">
@@ -799,7 +799,7 @@ export default function RatesPage() {
 
             {/* TAB: Emergency Kill switches */}
             {activeTab === 'emergency' && (
-                <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-8 backdrop-blur-md shadow-2xl space-y-8">
+                <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl p-8 backdrop-blur-md shadow-2xl space-y-8">
                     <div className="flex items-center gap-3 border-b border-[#1F1F1F] pb-6">
                         <ShieldAlert className="text-rose-500 animate-pulse" size={24} />
                         <div>
@@ -814,7 +814,7 @@ export default function RatesPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {/* Conversions breaker */}
-                        <div className="p-6 bg-[#000000]/40 border border-[#1F1F1F] rounded-2xl flex flex-col justify-between gap-4">
+                        <div className="p-6 bg-[#000000]/40 border border-[#1F1F1F] rounded-lg flex flex-col justify-between gap-4">
                             <div>
                                 <span className={`text-[8px] font-black uppercase px-2 py-0.5 rounded ${config.conversionControl.conversionsFrozen ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'}`}>
                                     {config.conversionControl.conversionsFrozen ? 'Circuit Broken' : 'Operational'}
@@ -833,7 +833,7 @@ export default function RatesPage() {
                         </div>
 
                         {/* Deposits breaker */}
-                        <div className="p-6 bg-[#000000]/40 border border-[#1F1F1F] rounded-2xl flex flex-col justify-between gap-4">
+                        <div className="p-6 bg-[#000000]/40 border border-[#1F1F1F] rounded-lg flex flex-col justify-between gap-4">
                             <div>
                                 <span className={`text-[8px] font-black uppercase px-2 py-0.5 rounded ${config.conversionControl.depositsFrozen ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'}`}>
                                     {config.conversionControl.depositsFrozen ? 'Circuit Broken' : 'Operational'}
@@ -852,7 +852,7 @@ export default function RatesPage() {
                         </div>
 
                         {/* Withdrawals breaker */}
-                        <div className="p-6 bg-[#000000]/40 border border-[#1F1F1F] rounded-2xl flex flex-col justify-between gap-4">
+                        <div className="p-6 bg-[#000000]/40 border border-[#1F1F1F] rounded-lg flex flex-col justify-between gap-4">
                             <div>
                                 <span className={`text-[8px] font-black uppercase px-2 py-0.5 rounded ${config.conversionControl.withdrawalsFrozen ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'}`}>
                                     {config.conversionControl.withdrawalsFrozen ? 'Circuit Broken' : 'Operational'}
@@ -919,7 +919,7 @@ export default function RatesPage() {
 
             {/* TAB: Compliance Audit Logs */}
             {activeTab === 'history' && (
-                <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-8 backdrop-blur-md shadow-2xl space-y-6">
+                <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl p-8 backdrop-blur-md shadow-2xl space-y-6">
                     <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-3 border-b border-[#1F1F1F] pb-6">
                         <History className="text-primary-orange" size={22} />
                         Treasury Configuration Compliance History
@@ -927,7 +927,7 @@ export default function RatesPage() {
 
                     <div className="space-y-4">
                         {history.map((h: any, i: number) => (
-                            <div key={i} className="p-5 bg-[#000000]/40 border border-[#1F1F1F] rounded-2xl flex flex-col md:flex-row justify-between md:items-center gap-4 text-xs font-mono">
+                            <div key={i} className="p-5 bg-[#000000]/40 border border-[#1F1F1F] rounded-lg flex flex-col md:flex-row justify-between md:items-center gap-4 text-xs font-mono">
                                 <div>
                                     <span className="px-2 py-0.5 bg-primary-orange-light text-primary-orange border border-primary-orange-border/30 rounded text-[9px] font-black uppercase tracking-widest">
                                         {h.type}
@@ -961,9 +961,9 @@ export default function RatesPage() {
             {/* MODAL: Emergency Double Confirmation */}
             {confirmEmergency && (
                 <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-[70] flex items-center justify-center p-6 animate-in fade-in duration-300 font-sans">
-                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl w-full max-w-md p-8 shadow-2xl space-y-6">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl w-full max-w-md p-8 shadow-2xl space-y-6">
                         <div className="text-center">
-                            <div className="w-16 h-16 bg-rose-600/10 border border-rose-500/20 text-rose-500 rounded-2xl flex items-center justify-center mx-auto mb-4 animate-pulse">
+                            <div className="w-16 h-16 bg-rose-600/10 border border-rose-500/20 text-rose-500 rounded-lg flex items-center justify-center mx-auto mb-4 animate-pulse">
                                 <ShieldAlert size={36} />
                             </div>
                             <h3 className="text-lg font-bold text-white uppercase tracking-wider">Double Confirmation</h3>
@@ -1061,7 +1061,7 @@ export default function RatesPage() {
 // Subcomponent: Executive Metric Tile
 function MetricCard({ title, value, trend, up, desc }: any) {
     return (
-        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-6 backdrop-blur-md shadow-2xl flex flex-col justify-between gap-2 hover:border-primary-orange/20 transition-all duration-300 group">
+        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl p-6 backdrop-blur-md shadow-2xl flex flex-col justify-between gap-2 hover:border-primary-orange/20 transition-all duration-300 group">
             <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest group-hover:text-primary-orange transition-colors">{title}</span>
             <div className="flex items-baseline gap-2 mt-1">
                 <span className="text-xl font-black text-white font-mono">{value}</span>
@@ -1151,7 +1151,7 @@ function renderAnalyticsChart(charts: any) {
 function FeeEditorField({ label, config, onChange }: { label: string; config: any; onChange: (v: any) => void }) {
     if (!config) return null;
     return (
-        <div className="p-5 bg-[#000000]/30 border border-[#1F1F1F] rounded-2xl space-y-4">
+        <div className="p-5 bg-[#000000]/30 border border-[#1F1F1F] rounded-lg space-y-4">
             <div className="flex justify-between items-center">
                 <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{label}</span>
                 <select
@@ -1256,9 +1256,9 @@ function NewRateModal({ onClose, onSuccess }: any) {
  
     return (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-[60] flex items-center justify-center p-6 animate-in fade-in duration-300 font-sans">
-            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl w-full max-w-sm p-8 shadow-2xl space-y-6">
+            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl w-full max-w-sm p-8 shadow-2xl space-y-6">
                 <div className="text-center">
-                    <div className="w-16 h-16 bg-primary-orange-light border border-primary-orange-border/30 text-primary-orange rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <div className="w-16 h-16 bg-primary-orange-light border border-primary-orange-border/30 text-primary-orange rounded-lg flex items-center justify-center mx-auto mb-4">
                         <Plus size={32} />
                     </div>
                     <h3 className="text-lg font-bold text-white uppercase tracking-wider">Add Exchange Pair</h3>
@@ -1323,9 +1323,9 @@ function AddCurrencyModal({ onClose, onSuccess }: any) {
 
     return (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-[60] flex items-center justify-center p-6 animate-in fade-in duration-300 font-sans">
-            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl w-full max-w-sm p-8 shadow-2xl space-y-6">
+            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl w-full max-w-sm p-8 shadow-2xl space-y-6">
                 <div className="text-center">
-                    <div className="w-16 h-16 bg-primary-orange-light border border-primary-orange-border/30 text-primary-orange rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <div className="w-16 h-16 bg-primary-orange-light border border-primary-orange-border/30 text-primary-orange rounded-lg flex items-center justify-center mx-auto mb-4">
                         <Coins size={32} />
                     </div>
                     <h3 className="text-lg font-bold text-white uppercase tracking-wider">Add Supported Asset</h3>
@@ -1391,7 +1391,7 @@ function EditCurrencyModal({ currency, onClose, onSuccess }: any) {
 
     return (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-[60] flex items-center justify-center p-6 animate-in fade-in duration-300 font-sans">
-            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl w-full max-w-sm p-8 shadow-2xl space-y-6">
+            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl w-full max-w-sm p-8 shadow-2xl space-y-6">
                 <h3 className="text-base font-bold text-white uppercase tracking-wider text-center">
                     Configure Asset Rules ({currency.code})
                 </h3>
@@ -1488,9 +1488,9 @@ function AddRegionModal({ onClose, onSuccess }: any) {
  
     return (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-[60] flex items-center justify-center p-6 animate-in fade-in duration-300 font-sans">
-            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl w-full max-w-md p-8 shadow-2xl space-y-6">
+            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl w-full max-w-md p-8 shadow-2xl space-y-6">
                 <div className="text-center">
-                    <div className="w-16 h-16 bg-primary-orange-light border border-primary-orange-border/30 text-primary-orange rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <div className="w-16 h-16 bg-primary-orange-light border border-primary-orange-border/30 text-primary-orange rounded-lg flex items-center justify-center mx-auto mb-4">
                         <Globe size={32} />
                     </div>
                     <h3 className="text-lg font-bold text-white uppercase tracking-wider">Add Supported Region</h3>
@@ -1566,7 +1566,7 @@ function EditRegionModal({ region, onClose, onSuccess }: any) {
 
     return (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-[60] flex items-center justify-center p-6 animate-in fade-in duration-300 font-sans">
-            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl w-full max-w-lg p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto custom-scrollbar text-xs">
+            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl w-full max-w-lg p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto custom-scrollbar text-xs">
                 <h3 className="text-base font-bold text-white uppercase tracking-wider text-center">
                     Regional Settings: {region.countryName} ({region.countryCode})
                 </h3>

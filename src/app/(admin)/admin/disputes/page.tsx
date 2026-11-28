@@ -223,17 +223,17 @@ export default function AdminDisputesPage() {
 
             {/* KPI Ribbon */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div className="bg-[#0A0A0A] border border-[#1A233A] rounded-2xl p-5">
+                <div className="bg-[#0A0A0A] border border-[#1A233A] rounded-lg p-5">
                     <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Active Funds Held</span>
                     <h4 className="text-2xl font-black text-white mt-1">{holdsCount} Transactions</h4>
                     <p className="text-[10px] text-slate-400 mt-1">Pending administrative dispute review</p>
                 </div>
-                <div className="bg-[#0A0A0A] border border-[#1A233A] rounded-2xl p-5">
+                <div className="bg-[#0A0A0A] border border-[#1A233A] rounded-lg p-5">
                     <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Total Resolved (Reversed)</span>
                     <h4 className="text-2xl font-black text-rose-400 mt-1">{reversedCount} Transactions</h4>
                     <p className="text-[10px] text-slate-400 mt-1">Refunded to original senders</p>
                 </div>
-                <div className="bg-[#0A0A0A] border border-[#1A233A] rounded-2xl p-5">
+                <div className="bg-[#0A0A0A] border border-[#1A233A] rounded-lg p-5">
                     <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Flagged Risk Alerts</span>
                     <h4 className="text-2xl font-black text-amber-400 mt-1">{flaggedCount} Cases</h4>
                     <p className="text-[10px] text-slate-400 mt-1">Auto-flagged or user-reported disputes</p>
@@ -244,7 +244,7 @@ export default function AdminDisputesPage() {
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
                 
                 {/* Ledger Panel (Left 2 Columns) */}
-                <div className="xl:col-span-2 bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl overflow-hidden shadow-2xl flex flex-col min-h-[600px]">
+                <div className="xl:col-span-2 bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl overflow-hidden shadow-2xl flex flex-col min-h-[600px]">
                     <div className="p-6 border-b border-[#1F1F1F] flex flex-col gap-4 bg-gradient-to-r from-white/[0.005] to-transparent">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <h3 className="text-base font-bold text-white uppercase tracking-wider">Disputed Transactions Ledger</h3>
@@ -368,7 +368,7 @@ export default function AdminDisputesPage() {
                 </div>
 
                 {/* Fraud Intelligence Console (Right 1 Column) */}
-                <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-6 backdrop-blur-md shadow-2xl flex flex-col justify-between min-h-[600px]">
+                <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl p-6 backdrop-blur-md shadow-2xl flex flex-col justify-between min-h-[600px]">
                     {!selectedTx ? (
                         <div className="flex-1 flex flex-col items-center justify-center text-center py-20 text-slate-500">
                             <ShieldAlert className="text-slate-700 mb-3" size={40} />
@@ -391,7 +391,7 @@ export default function AdminDisputesPage() {
                                         </h3>
                                         <span className="text-[9px] font-bold font-mono text-slate-400">{selectedTx._id.slice(-10)}</span>
                                     </div>
-                                    <div className="mt-3 p-3.5 bg-[#000000] border border-[#1F1F1F] rounded-2xl space-y-2 text-xs">
+                                    <div className="mt-3 p-3.5 bg-[#000000] border border-[#1F1F1F] rounded-lg space-y-2 text-xs">
                                         <div className="flex justify-between">
                                             <span className="text-slate-500">Disputed Amount</span>
                                             <span className="font-bold text-white font-mono">{selectedTx.currency} {selectedTx.amount.toLocaleString()}</span>
@@ -424,7 +424,7 @@ export default function AdminDisputesPage() {
                                                 <ShieldAlert size={12} className="text-[#FF6B00]" />
                                                 Scam Heuristics & Risk Analysis
                                             </h4>
-                                            <div className="p-3.5 bg-[#000000] border border-[#1F1F1F] rounded-2xl space-y-3 text-xs">
+                                            <div className="p-3.5 bg-[#000000] border border-[#1F1F1F] rounded-lg space-y-3 text-xs">
                                                 {/* Risk Scores Grid */}
                                                 <div className="grid grid-cols-2 gap-2 text-center">
                                                     <div className="p-2.5 bg-white/[0.01] border border-[#1F1F1F] rounded-xl">
@@ -512,7 +512,7 @@ export default function AdminDisputesPage() {
                                 {/* Sender Profile */}
                                 <div className="space-y-2">
                                     <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Sender Profile (Plaintiff)</h4>
-                                    <div className="p-3.5 bg-[#000000] border border-[#1F1F1F] rounded-2xl space-y-2.5 text-xs">
+                                    <div className="p-3.5 bg-[#000000] border border-[#1F1F1F] rounded-lg space-y-2.5 text-xs">
                                         <div className="flex justify-between items-center">
                                             <span className="font-bold text-white capitalize">{senderProfile?.username || 'Unknown'}</span>
                                             <span className={`text-[8px] px-1.5 py-0.5 rounded font-black tracking-widest uppercase border ${
@@ -547,7 +547,7 @@ export default function AdminDisputesPage() {
                                 {/* Recipient Profile */}
                                 <div className="space-y-2">
                                     <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Recipient Profile (Defendant)</h4>
-                                    <div className="p-3.5 bg-[#000000] border border-[#1F1F1F] rounded-2xl space-y-2.5 text-xs">
+                                    <div className="p-3.5 bg-[#000000] border border-[#1F1F1F] rounded-lg space-y-2.5 text-xs">
                                         <div className="flex justify-between items-center">
                                             <span className="font-bold text-white capitalize">{recipientProfile?.username || 'Unknown'}</span>
                                             <span className={`text-[8px] px-1.5 py-0.5 rounded font-black tracking-widest uppercase border ${
@@ -603,7 +603,7 @@ export default function AdminDisputesPage() {
                                 {selectedTx.metadata && (
                                     <div className="space-y-2 font-mono text-[10px]">
                                         <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-widest font-sans">Request Context (Device / IP)</h4>
-                                        <div className="p-3 bg-[#000000] border border-[#1F1F1F] rounded-2xl space-y-1.5">
+                                        <div className="p-3 bg-[#000000] border border-[#1F1F1F] rounded-lg space-y-1.5">
                                             <p className="truncate"><span className="text-slate-500">IP Address:</span> {selectedTx.metadata.ip || '127.0.0.1'}</p>
                                             <p className="truncate"><span className="text-slate-500">Client Agent:</span> {selectedTx.metadata.userAgent || 'Unknown Mobile App'}</p>
                                         </div>
@@ -631,7 +631,7 @@ export default function AdminDisputesPage() {
                                         </button>
                                     </div>
                                 ) : (
-                                    <div className="p-3.5 bg-slate-500/5 border border-slate-500/10 rounded-2xl text-center">
+                                    <div className="p-3.5 bg-slate-500/5 border border-slate-500/10 rounded-lg text-center">
                                         <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-1">Resolution Status</span>
                                         <p className="text-xs font-bold text-slate-300">This dispute has already been resolved / {selectedTx.status}.</p>
                                     </div>
@@ -645,7 +645,7 @@ export default function AdminDisputesPage() {
             {/* Decision Confirmation Modal Overlay */}
             {confirmModal && (
                 <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-in fade-in duration-200">
-                    <div className="bg-[#0A0A0A] border border-[#1A233A] rounded-3xl max-w-md w-full p-6 space-y-6 shadow-2xl">
+                    <div className="bg-[#0A0A0A] border border-[#1A233A] rounded-xl max-w-md w-full p-6 space-y-6 shadow-2xl">
                         <div className="text-left">
                             <h3 className="text-lg font-black text-white uppercase tracking-wider flex items-center gap-2">
                                 <AlertTriangle className="text-[#FF6B00]" size={20} />
@@ -665,7 +665,7 @@ export default function AdminDisputesPage() {
                                 value={actionReason}
                                 onChange={(e) => setActionReason(e.target.value)}
                                 placeholder="Describe the fraud audit decision or scam evaluation logic (minimum 5 characters)..."
-                                className="w-full bg-[#000000] border border-[#1F1F1F] rounded-2xl p-4 text-xs text-slate-200 focus:outline-none focus:border-[#FF6B00] min-h-[100px]"
+                                className="w-full bg-[#000000] border border-[#1F1F1F] rounded-lg p-4 text-xs text-slate-200 focus:outline-none focus:border-[#FF6B00] min-h-[100px]"
                                 disabled={processingAction}
                             />
                         </div>
@@ -699,7 +699,7 @@ export default function AdminDisputesPage() {
             {/* Block User Confirmation Modal Overlay */}
             {blockConfirmModal && (
                 <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-in fade-in duration-200">
-                    <div className="bg-[#0A0A0A] border border-[#1A233A] rounded-3xl max-w-md w-full p-6 space-y-6 shadow-2xl">
+                    <div className="bg-[#0A0A0A] border border-[#1A233A] rounded-xl max-w-md w-full p-6 space-y-6 shadow-2xl">
                         <div className="text-left">
                             <h3 className="text-lg font-black text-white uppercase tracking-wider flex items-center gap-2">
                                 <AlertTriangle className="text-rose-500" size={20} />
@@ -741,7 +741,7 @@ export default function AdminDisputesPage() {
 // Sub-components
 function KpiTile({ label, value, subtext, icon }: { label: string; value: string; subtext: string; icon: React.ReactNode }) {
     return (
-        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl p-6 backdrop-blur-md shadow-lg flex justify-between items-start">
+        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl p-6 backdrop-blur-md shadow-lg flex justify-between items-start">
             <div className="space-y-1">
                 <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">{label}</span>
                 <span className="text-2xl font-black text-white block">{value}</span>

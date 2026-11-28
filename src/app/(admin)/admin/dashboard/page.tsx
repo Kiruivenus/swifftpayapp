@@ -56,10 +56,6 @@ export default function DashboardPage() {
     const [error, setError] = useState<string | null>(null);
     const [selectedTx, setSelectedTx] = useState<any | null>(null);
 
-    // Performance Stats (Dynamic CPU/RAM fluctuations)
-    const [cpuUsage, setCpuUsage] = useState(14);
-    const [memoryUsage, setMemoryUsage] = useState(41.2);
-
     // Dynamic clock
     const [currentTime, setCurrentTime] = useState('');
 
@@ -69,23 +65,8 @@ export default function DashboardPage() {
             setCurrentTime(new Date().toLocaleString());
         }, 1000);
 
-        // Fluctuate CPU and RAM slightly to look like active control panels
-        const cpuTimer = setInterval(() => {
-            setCpuUsage(prev => {
-                const delta = Math.floor(Math.random() * 5) - 2;
-                const next = prev + delta;
-                return Math.max(8, Math.min(35, next));
-            });
-            setMemoryUsage(prev => {
-                const delta = (Math.random() * 0.4) - 0.2;
-                const next = prev + delta;
-                return Math.max(38, Math.min(45, parseFloat(next.toFixed(1))));
-            });
-        }, 3000);
-
         return () => {
             clearInterval(timeTimer);
-            clearInterval(cpuTimer);
         };
     }, []);
 
@@ -170,7 +151,7 @@ export default function DashboardPage() {
     }, [chartTimeframe, activeChartTab]);
 
     if (loading) return <DashboardSkeleton />;
-    if (error) return <div className="p-8 text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-2xl font-bold font-sans">{error}</div>;
+    if (error) return <div className="p-8 text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-lg font-bold font-sans">{error}</div>;
 
     // Combine recent registrations, transactions, and KYC submits into a single chronological activity timeline
     const activityTimeline = [
@@ -228,97 +209,96 @@ export default function DashboardPage() {
     return (
         <div className="space-y-8 animate-in fade-in duration-500 font-sans text-slate-100 max-w-[1600px] mx-auto pb-16">
             
-            {/* Top Section / Professional Welcome */}
-            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 border-b border-[#1F1F1F] pb-6">
+            {/* Header */}
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-[#1A1A1D] pb-5">
                 <div>
-                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white flex items-center gap-3 font-sans">
-                        Control Center
-                        <span className="text-xs px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full font-mono font-bold animate-pulse">
-                            Live Sync
-                        </span>
+                    <h2 className="text-2xl font-bold tracking-tight text-white">
+                        Dashboard
                     </h2>
-                    <p className="text-slate-400 mt-1.5 text-xs font-semibold uppercase tracking-wider">SwiftPay Fintech Administration & Liquidity Console</p>
+                    <p className="text-zinc-400 mt-1 text-sm">
+                        Platform metrics, pending review queues, and recent ledger activity.
+                    </p>
                 </div>
                 
-                {/* Clock / Last sync & Search */}
-                <div className="flex flex-wrap items-center gap-4">
-                    <div className="flex items-center gap-3 px-4 py-2.5 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl shadow-inner font-mono text-xs text-slate-400">
-                        <Clock size={14} className="text-primary-orange" />
-                        <span>System Time: <span className="text-white font-bold">{currentTime || '...'}</span></span>
+                {/* Clock & Quick Queues */}
+                <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex items-center gap-2.5 px-3.5 py-2 bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg font-mono text-xs text-zinc-400">
+                        <Clock size={14} className="text-[#FF7A00]" />
+                        <span className="text-zinc-200">{currentTime || '...'}</span>
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <Link href="/admin/kyc" className="px-4 py-2.5 bg-primary-orange hover:bg-primary-orange-hover text-white text-xs font-black rounded-xl transition-all shadow-md shadow-primary-orange/15 uppercase tracking-widest flex items-center gap-1.5">
+                        <Link href="/admin/kyc" className="px-3.5 py-2 bg-[#FF7A00] hover:bg-[#e56c00] text-white text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5">
                             Pending KYC ({stats?.pendingKyc || 0})
                         </Link>
-                        <Link href="/admin/finance" className="px-4 py-2.5 bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 text-[#FF7A00] hover:text-white text-xs font-black rounded-xl transition-all uppercase tracking-widest flex items-center gap-1.5">
-                            Approvals Queue ({withdrawals.length})
+                        <Link href="/admin/finance" className="px-3.5 py-2 bg-[#0A0A0C] hover:bg-white/[0.04] border border-[#1A1A1D] text-zinc-200 hover:text-white text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5">
+                            Withdrawals ({withdrawals.length})
                         </Link>
                     </div>
                 </div>
             </div>
 
             {/* Primary KPI Analytics Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <KpiCard 
-                    label="Total Users Database"
+                    label="Total Users"
                     value={stats?.totalUsers.toLocaleString() || "0"}
-                    delta={stats?.deltas.users || "0%"}
+                    delta={stats?.deltas.users || ""}
                     comparison="vs last month"
                     sparkData={[10, 12, 11, 15, 18, 22, 25, 29]}
                     color="#FF7A00"
                     icon={<Users size={16} />}
                 />
                 <KpiCard 
-                    label="Verified Identites"
+                    label="Verified Users"
                     value={stats?.verifiedUsers.toLocaleString() || "0"}
-                    delta={stats?.deltas.kyc || "0%"}
-                    comparison="vs last month"
+                    delta={stats?.deltas.kyc || ""}
+                    comparison="KYC approved"
                     sparkData={[6, 8, 9, 11, 14, 18, 19, 23]}
                     color="#3B82F6"
                     icon={<ShieldCheck size={16} />}
                 />
                 <KpiCard 
-                    label="Active Sessions Today"
+                    label="Active Sessions"
                     value={(stats?.activeSessions || 0).toLocaleString()}
-                    delta="+6.4%"
-                    comparison="vs yesterday"
-                    sparkData={[80, 110, 95, 115, 130, 148, 142, 155]}
+                    delta=""
+                    comparison="Active right now"
+                    sparkData={[8, 10, 9, 11, 13, 14, 14, stats?.activeSessions || 0]}
                     color="#10B981"
                     icon={<Activity size={16} />}
                 />
                 <KpiCard 
-                    label="Estimated Gross Revenue"
-                    value={`KES ${(stats?.finance.totalWithdrawalsKES ? Math.round(stats.finance.totalWithdrawalsKES * 0.015) : 14250).toLocaleString()}`}
-                    delta="+5.1%"
-                    comparison="vs last month"
-                    sparkData={[12, 14, 13, 17, 21, 23, 27, 31]}
+                    label="Est. Fee Revenue"
+                    value={`KES ${(stats?.finance.totalWithdrawalsKES ? Math.round(stats.finance.totalWithdrawalsKES * 0.015) : 0).toLocaleString()}`}
+                    delta=""
+                    comparison="1.5% est. on withdrawals"
+                    sparkData={[0, 0, 0, 0, 0, 0, 0, stats?.finance.totalWithdrawalsKES ? Math.round(stats.finance.totalWithdrawalsKES * 0.015) : 0]}
                     color="#F59E0B"
                     icon={<TrendingUp size={16} />}
                 />
                 <KpiCard 
-                    label="Platform Cash Inflow"
+                    label="Total Deposits"
                     value={`KES ${(stats?.finance.totalDepositsKES || 0).toLocaleString()}`}
-                    delta={stats?.deltas.deposits || "0%"}
+                    delta={stats?.deltas.deposits || ""}
                     comparison="vs last month"
                     sparkData={[140, 150, 130, 190, 220, 240, 260, 290]}
                     color="#10B981"
                     icon={<Wallet size={16} />}
                 />
                 <KpiCard 
-                    label="Platform Cash Outflow"
+                    label="Total Withdrawals"
                     value={`KES ${(stats?.finance.totalWithdrawalsKES || 0).toLocaleString()}`}
-                    delta={stats?.deltas.volume || "0%"}
+                    delta={stats?.deltas.volume || ""}
                     comparison="vs last month"
                     sparkData={[90, 80, 110, 105, 130, 120, 140, 150]}
                     color="#EF4444"
                     icon={<ArrowUpRight size={16} />}
                 />
                 <KpiCard 
-                    label="Pending KYC Reviews"
+                    label="Pending KYC"
                     value={stats?.pendingKyc.toString() || "0"}
                     delta=""
-                    comparison="Immediate action needed"
+                    comparison="Awaiting review"
                     sparkData={[4, 5, 3, 2, 4, 3, 1, stats?.pendingKyc || 0]}
                     color="#8B5CF6"
                     icon={<ShieldCheck size={16} />}
@@ -328,7 +308,7 @@ export default function DashboardPage() {
                     label="Pending Withdrawals"
                     value={withdrawals.length.toString()}
                     delta=""
-                    comparison="Payout queue checklist"
+                    comparison="Awaiting payout"
                     sparkData={[2, 3, 1, 4, 2, 3, 1, withdrawals.length]}
                     color="#EC4899"
                     icon={<ArrowDownRight size={16} />}
@@ -341,7 +321,7 @@ export default function DashboardPage() {
                 
                 {/* Left: timescale chart dashboard */}
                 <div className="lg:col-span-2 space-y-6">
-                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 md:p-8 relative overflow-hidden shadow-2xl">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-6 md:p-8 relative overflow-hidden shadow-2xl">
                         
                         {/* Header options */}
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
@@ -431,7 +411,7 @@ export default function DashboardPage() {
                 <div className="space-y-6">
                     
                     {/* Live Platform Health Status Card */}
-                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-6 shadow-2xl">
                         <h3 className="text-xs font-black text-slate-500 uppercase tracking-widest mb-4 flex items-center justify-between">
                             Platform Status
                             <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
@@ -444,17 +424,36 @@ export default function DashboardPage() {
                         </div>
                     </div>
 
-                    {/* Performance System Metrics Dashboard (CPU/RAM) */}
-                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl space-y-5">
-                        <h3 className="text-xs font-black text-slate-500 uppercase tracking-widest flex items-center gap-2">
-                            <Cpu size={14} className="text-primary-orange" />
-                            Core Performance Pulse
+                    {/* Queue & Operations Summary */}
+                    <div className="bg-[#0A0A0C] border border-[#1A1A1D] rounded-xl p-5 space-y-4">
+                        <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider flex items-center gap-2">
+                            <Activity size={14} className="text-[#FF7A00]" />
+                            Operational Queues
                         </h3>
                         
-                        <div className="space-y-4 font-mono">
-                            <PerformanceGauge label="CPU Usage Core" value={cpuUsage} text={`${cpuUsage}%`} progress={cpuUsage} color="from-[#FF7A00] to-amber-500" />
-                            <PerformanceGauge label="Memory Consumption" value={memoryUsage} text={`${memoryUsage}%`} progress={memoryUsage} color="from-blue-500 to-[#FF7A00]" />
-                            <PerformanceGauge label="Active Connections" value={stats?.activeSessions || 1} text={`${stats?.activeSessions || 1} admin sessions`} progress={Math.min(100, (stats?.activeSessions || 1) * 20)} color="from-emerald-500 to-teal-400" />
+                        <div className="space-y-3 text-xs">
+                            <div className="flex items-center justify-between py-2 border-b border-white/[0.04]">
+                                <span className="text-zinc-400">Active Sessions</span>
+                                <span className="font-mono font-semibold text-white">{stats?.activeSessions || 0}</span>
+                            </div>
+                            <div className="flex items-center justify-between py-2 border-b border-white/[0.04]">
+                                <span className="text-zinc-400">Verification Rate</span>
+                                <span className="font-mono font-semibold text-emerald-400">
+                                    {stats?.totalUsers ? `${Math.round((stats.verifiedUsers / stats.totalUsers) * 100)}%` : '0%'}
+                                </span>
+                            </div>
+                            <div className="flex items-center justify-between py-2 border-b border-white/[0.04]">
+                                <span className="text-zinc-400">Pending KYC Queue</span>
+                                <Link href="/admin/kyc" className="font-mono font-semibold text-[#FF7A00] hover:underline">
+                                    {stats?.pendingKyc || 0} review{stats?.pendingKyc === 1 ? '' : 's'}
+                                </Link>
+                            </div>
+                            <div className="flex items-center justify-between py-2">
+                                <span className="text-zinc-400">Pending Withdrawals</span>
+                                <Link href="/admin/finance" className="font-mono font-semibold text-[#FF7A00] hover:underline">
+                                    {withdrawals.length} payout{withdrawals.length === 1 ? '' : 's'}
+                                </Link>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -465,7 +464,7 @@ export default function DashboardPage() {
                 
                 {/* Action shortcut center left pane */}
                 <div className="space-y-6">
-                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-6 shadow-2xl relative overflow-hidden">
                         <h3 className="text-xs font-black text-slate-500 uppercase tracking-widest mb-6">Action shortcut center</h3>
                         <div className="grid grid-cols-2 gap-4">
                             <ActionLink href="/admin/kyc" label="Review KYC" desc="Validate ID papers" icon={<ShieldCheck className="text-purple-400" size={16} />} />
@@ -479,7 +478,7 @@ export default function DashboardPage() {
                     </div>
 
                     {/* Timeline Live Activity feed */}
-                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-6 shadow-2xl">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-6 shadow-2xl">
                         <h3 className="text-xs font-black text-slate-500 uppercase tracking-widest mb-6">Live activity center</h3>
                         <div className="space-y-4 max-h-[380px] overflow-y-auto pr-1.5 custom-scrollbar">
                             {activityTimeline.map((item) => (
@@ -499,7 +498,7 @@ export default function DashboardPage() {
 
                 {/* Filterable Recent Transactions dashboard view */}
                 <div className="xl:col-span-2 space-y-6">
-                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl overflow-hidden shadow-2xl flex flex-col min-h-[500px]">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl overflow-hidden shadow-2xl flex flex-col min-h-[500px]">
                         
                         {/* Transaction search controls */}
                         <div className="p-6 border-b border-[#1F1F1F] flex flex-col gap-4">
@@ -603,7 +602,7 @@ export default function DashboardPage() {
             {/* Modal for Details */}
             {selectedTx && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-300 font-sans">
-                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl animate-in slide-in-from-bottom-4 duration-500 text-[#F3F4F6]">
+                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl w-full max-w-lg overflow-hidden shadow-2xl animate-in slide-in-from-bottom-4 duration-500 text-[#F3F4F6]">
                         <div className="p-6 border-b border-[#1F1F1F] flex items-center justify-between">
                             <div>
                                 <h3 className="text-base font-bold text-white uppercase tracking-wider">Transaction Data</h3>
@@ -662,7 +661,7 @@ export default function DashboardPage() {
 
 function KpiCard({ label, value, delta, comparison, sparkData, color, icon, isAlert }: any) {
     return (
-        <div className={`bg-[#0A0A0A]/80 border rounded-3xl p-5 hover:shadow-[0_4px_25px_rgba(255,122,0,0.04)] hover:-translate-y-0.5 transition-all duration-300 group relative overflow-hidden
+        <div className={`bg-[#0A0A0A]/80 border rounded-xl p-5 hover:shadow-[0_4px_25px_rgba(255,122,0,0.04)] hover:-translate-y-0.5 transition-all duration-300 group relative overflow-hidden
             ${isAlert ? 'border-rose-500/20 shadow-[0_0_12px_rgba(244,63,94,0.02)]' : 'border-[#1F1F1F]'}
         `}>
             
@@ -780,7 +779,7 @@ function ActionLink({ href, label, desc, icon }: any) {
     return (
         <Link 
             href={href} 
-            className="p-3 bg-[#000000]/50 border border-[#1F1F1F] hover:border-primary-orange/30 rounded-2xl flex flex-col gap-2 group transition-all duration-300 hover:shadow-lg shadow-inner"
+            className="p-3 bg-[#000000]/50 border border-[#1F1F1F] hover:border-primary-orange/30 rounded-lg flex flex-col gap-2 group transition-all duration-300 hover:shadow-lg shadow-inner"
         >
             <div className="w-8 h-8 rounded-lg bg-[#0A0A0A] border border-white/5 flex items-center justify-center group-hover:scale-105 transition-transform duration-300 shadow-sm shrink-0">
                 {icon}
@@ -795,7 +794,7 @@ function ActionLink({ href, label, desc, icon }: any) {
 
 function ActivityFeedItem({ type, user, desc, time, tag, statusColor }: any) {
     return (
-        <div className="flex items-start justify-between p-3.5 bg-[#000000]/40 border border-white/5 rounded-2xl hover:border-[#1F1F1F] transition-all">
+        <div className="flex items-start justify-between p-3.5 bg-[#000000]/40 border border-white/5 rounded-lg hover:border-[#1F1F1F] transition-all">
             <div className="flex gap-3">
                 <div className="w-8 h-8 rounded-lg bg-[#0A0A0A] border border-white/5 flex items-center justify-center font-black text-xs text-primary-orange shadow-inner uppercase shrink-0">
                     {user ? user.substring(0, 2) : 'SY'}
@@ -861,11 +860,11 @@ function DashboardSkeleton() {
         <div className="space-y-8 animate-pulse p-8 max-w-[1600px] mx-auto font-sans">
             <div className="h-10 bg-white/5 rounded-xl w-1/4"></div>
             <div className="grid grid-cols-4 gap-6">
-                {Array(8).fill(0).map((_, i) => <div key={i} className="h-28 bg-white/5 rounded-3xl"></div>)}
+                {Array(8).fill(0).map((_, i) => <div key={i} className="h-28 bg-white/5 rounded-xl"></div>)}
             </div>
             <div className="grid grid-cols-3 gap-8">
-                <div className="col-span-2 h-96 bg-white/5 rounded-3xl"></div>
-                <div className="h-96 bg-white/5 rounded-3xl"></div>
+                <div className="col-span-2 h-96 bg-white/5 rounded-xl"></div>
+                <div className="h-96 bg-white/5 rounded-xl"></div>
             </div>
         </div>
     );

@@ -156,6 +156,13 @@ export default function UsersPage() {
     ]);
 
     useEffect(() => {
+        if (typeof window !== 'undefined') {
+            const q = new URLSearchParams(window.location.search).get('search');
+            if (q) setSearch(q);
+        }
+    }, []);
+
+    useEffect(() => {
         fetchAnalytics();
     }, [fetchAnalytics]);
 
@@ -195,169 +202,151 @@ export default function UsersPage() {
     };
 
     return (
-        <div className="space-y-8 animate-in fade-in duration-700 font-sans text-slate-100 min-h-screen pb-20 select-none">
+        <div className="space-y-4 font-sans text-zinc-100 pb-16">
             
-            {/* Page Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div>
-                    <h2 className="text-3xl font-black text-white tracking-tight flex items-center gap-3">
-                        <Users className="text-[#FF6B00]" />
-                        User Operations Center
-                    </h2>
-                    <p className="text-slate-400 mt-1 text-sm font-medium">Lifecycle management, compliance audits, ledger control, and real-time security logs.</p>
-                </div>
-                <div className="flex items-center gap-3">
-                    <button
-                        onClick={() => { fetchUsers(); fetchAnalytics(); }}
-                        className="p-3 bg-[#0A0A0A] hover:bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl text-slate-400 hover:text-white transition-all"
-                        title="Refresh Data"
-                    >
-                        <RefreshCcw size={16} />
-                    </button>
-                    <button
-                        onClick={() => setShowAddAdmin(true)}
-                        className="flex items-center gap-2 px-6 py-3 bg-[#FF6B00] hover:bg-[#FF7A00] text-white text-xs font-black rounded-xl transition-all shadow-lg shadow-[#FF6B00]/10 uppercase tracking-widest"
-                    >
-                        <UserPlus size={16} />
-                        Add Admin
-                    </button>
-                </div>
-            </div>
-
-            {/* KPI Metrics Dashboard Panel */}
-            <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+            {/* Compact 5-Stat Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
                 {analyticsLoading ? (
                     Array.from({ length: 5 }).map((_, idx) => (
-                        <div key={idx} className="h-28 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl animate-pulse" />
+                        <div key={idx} className="h-14 bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg animate-pulse" />
                     ))
                 ) : (
                     <>
-                        <div className="p-5 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl shadow-xl flex flex-col justify-between">
-                            <div className="flex items-center justify-between">
-                                <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Total Users</span>
-                                <div className="text-[9px] font-black text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-0.5">
-                                    <TrendingUp size={10} />
-                                    {analytics?.trends?.userTrend || '0%'}
-                                </div>
+                        <div className="px-3 py-2.5 bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg flex items-center justify-between gap-2">
+                            <div className="min-w-0">
+                                <p className="text-[11px] font-medium text-zinc-400 truncate">Total Users</p>
+                                <p className="text-lg font-bold text-white font-mono leading-tight mt-0.5">
+                                    {analytics?.totalUsers?.toLocaleString() || 0}
+                                </p>
                             </div>
-                            <h4 className="text-2xl font-black tracking-tight text-white mt-3 font-mono">
-                                {analytics?.totalUsers?.toLocaleString() || 0}
-                            </h4>
+                            <span className="text-[11px] font-mono text-emerald-400 shrink-0">
+                                {analytics?.trends?.userTrend || '0%'}
+                            </span>
                         </div>
 
-                        <div className="p-5 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl shadow-xl flex flex-col justify-between">
-                            <div className="flex items-center justify-between">
-                                <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Active Today</span>
-                                <div className="text-[9px] font-black text-[#FF6B00] bg-[#FF6B00]/10 px-2 py-0.5 rounded-full">
-                                    {analytics?.trends?.activeTrend || '0%'}
-                                </div>
+                        <div className="px-3 py-2.5 bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg flex items-center justify-between gap-2">
+                            <div className="min-w-0">
+                                <p className="text-[11px] font-medium text-zinc-400 truncate">Active Today</p>
+                                <p className="text-lg font-bold text-white font-mono leading-tight mt-0.5">
+                                    {analytics?.activeUsersToday?.toLocaleString() || 0}
+                                </p>
                             </div>
-                            <h4 className="text-2xl font-black tracking-tight text-white mt-3 font-mono">
-                                {analytics?.activeUsersToday?.toLocaleString() || 0}
-                            </h4>
+                            <span className="text-[11px] font-mono text-[#FF7A00] shrink-0">
+                                {analytics?.trends?.activeTrend || '0%'}
+                            </span>
                         </div>
 
-                        <div className="p-5 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl shadow-xl flex flex-col justify-between">
-                            <div className="flex items-center justify-between">
-                                <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Verified (KYC)</span>
-                                <div className="text-[9px] font-black text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                                    {((analytics?.verifiedUsers / analytics?.totalUsers) * 100 || 0).toFixed(0)}%
-                                </div>
+                        <div className="px-3 py-2.5 bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg flex items-center justify-between gap-2">
+                            <div className="min-w-0">
+                                <p className="text-[11px] font-medium text-zinc-400 truncate">Verified KYC</p>
+                                <p className="text-lg font-bold text-white font-mono leading-tight mt-0.5">
+                                    {analytics?.verifiedUsers?.toLocaleString() || 0}
+                                </p>
                             </div>
-                            <h4 className="text-2xl font-black tracking-tight text-white mt-3 font-mono">
-                                {analytics?.verifiedUsers?.toLocaleString() || 0}
-                            </h4>
+                            <span className="text-[11px] font-mono text-emerald-400 shrink-0">
+                                {analytics?.totalUsers ? ((analytics.verifiedUsers / analytics.totalUsers) * 100).toFixed(0) : 0}%
+                            </span>
                         </div>
 
-                        <div className="p-5 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl shadow-xl flex flex-col justify-between">
-                            <div className="flex items-center justify-between">
-                                <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Pending KYC</span>
-                                <div className="text-[9px] font-black text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full uppercase tracking-wider">
-                                    {analytics?.pendingKycUsers || 0} Req
-                                </div>
+                        <div className="px-3 py-2.5 bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg flex items-center justify-between gap-2">
+                            <div className="min-w-0">
+                                <p className="text-[11px] font-medium text-zinc-400 truncate">Pending KYC</p>
+                                <p className="text-lg font-bold text-white font-mono leading-tight mt-0.5">
+                                    {analytics?.pendingKycUsers?.toLocaleString() || 0}
+                                </p>
                             </div>
-                            <h4 className="text-2xl font-black tracking-tight text-white mt-3 font-mono">
-                                {analytics?.pendingKycUsers?.toLocaleString() || 0}
-                            </h4>
+                            <span className="text-[11px] font-mono text-amber-400 shrink-0">
+                                {analytics?.pendingKycUsers || 0} req
+                            </span>
                         </div>
 
-                        <div className="p-5 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl shadow-xl flex flex-col justify-between">
-                            <div className="flex items-center justify-between">
-                                <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Suspended</span>
-                                <div className="text-[9px] font-black text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full">
-                                    {((analytics?.suspendedUsers / analytics?.totalUsers) * 100 || 0).toFixed(1)}%
-                                </div>
+                        <div className="col-span-2 sm:col-span-1 px-3 py-2.5 bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg flex items-center justify-between gap-2">
+                            <div className="min-w-0">
+                                <p className="text-[11px] font-medium text-zinc-400 truncate">Suspended</p>
+                                <p className="text-lg font-bold text-white font-mono leading-tight mt-0.5">
+                                    {analytics?.suspendedUsers?.toLocaleString() || 0}
+                                </p>
                             </div>
-                            <h4 className="text-2xl font-black tracking-tight text-white mt-3 font-mono">
-                                {analytics?.suspendedUsers?.toLocaleString() || 0}
-                            </h4>
+                            <span className="text-[11px] font-mono text-rose-400 shrink-0">
+                                {analytics?.totalUsers ? ((analytics.suspendedUsers / analytics.totalUsers) * 100).toFixed(1) : '0.0'}%
+                            </span>
                         </div>
                     </>
                 )}
             </div>
 
-            {/* Advanced Search & Filtering Command Center */}
-            <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-2xl p-5 space-y-4 backdrop-blur-md">
-                
-                {/* Search Bar Input Group */}
-                <div className="flex flex-col md:flex-row gap-3">
-                    <div className="relative flex-1 flex">
-                        {/* Search Type Dropdown Segment */}
+            {/* Search & Action Toolbar (Flat, no card wrapper) */}
+            <div className="space-y-3 pt-1">
+                <div className="flex flex-col lg:flex-row gap-2.5">
+                    <div className="flex flex-1 min-w-0">
                         <select
                             value={searchType}
                             onChange={(e) => setSearchType(e.target.value)}
-                            className="bg-[#000000] border-r-0 border-[#1F1F1F] text-slate-400 px-3 py-3 rounded-l-xl text-xs font-bold uppercase tracking-wider outline-none focus:border-[#262626] appearance-none cursor-pointer"
-                            style={{ minWidth: '120px' }}
+                            className="bg-[#0A0A0C] border border-[#1A1A1D] border-r-0 text-zinc-300 px-2.5 py-2 rounded-l-lg text-xs font-medium outline-none focus:border-[#FF7A00]/60 cursor-pointer shrink-0"
                         >
-                            <option value="ALL">All Fields</option>
+                            <option value="ALL">All</option>
                             <option value="ID">User ID</option>
                             <option value="EMAIL">Email</option>
                             <option value="PHONE">Phone</option>
-                            <option value="REFERRAL">Referral Code</option>
-                            <option value="WALLET">USDT Address</option>
+                            <option value="REFERRAL">Referral</option>
+                            <option value="WALLET">USDT</option>
                         </select>
-                        <div className="relative flex-1">
-                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600" size={18} />
+                        <div className="relative flex-1 min-w-0">
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={15} />
                             <input
                                 type="text"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder={
-                                    searchType === 'ALL' ? "Search by username, email, phone, name..." :
-                                    searchType === 'ID' ? "Enter exact MongoDB User ID..." :
+                                    searchType === 'ALL' ? "Search username, email, phone..." :
+                                    searchType === 'ID' ? "Enter User ID..." :
                                     searchType === 'EMAIL' ? "Enter email address..." :
                                     searchType === 'PHONE' ? "Enter phone number..." :
                                     searchType === 'REFERRAL' ? "Enter referral code..." :
-                                    "Enter USDT ERC20/TRC20 Address..."
+                                    "Enter USDT address..."
                                 }
-                                className="w-full pl-12 pr-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-r-xl text-slate-200 placeholder:text-slate-700 focus:outline-none focus:border-[#FF6B00]/60 transition-all font-medium text-sm"
+                                className="w-full pl-9 pr-3 py-2 bg-[#0A0A0C] border border-[#1A1A1D] rounded-r-lg text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-[#FF7A00]/60 text-sm"
                             />
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
                         <button
                             onClick={() => setShowFilters(!showFilters)}
-                            className={`flex items-center gap-2 px-5 py-3 border rounded-xl text-xs font-black uppercase tracking-widest transition-all ${
-                                showFilters ? 'bg-[#FF6B00]/10 border-[#FF6B00] text-[#FF6B00]' : 'bg-[#000000] border-[#1F1F1F] text-slate-400 hover:text-white'
+                            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 border rounded-lg text-xs font-medium transition-colors ${
+                                showFilters ? 'bg-[#FF7A00]/10 border-[#FF7A00]/40 text-[#FF7A00]' : 'bg-[#0A0A0C] border-[#1A1A1D] text-zinc-300 hover:text-white'
                             }`}
                         >
-                            <Filter size={16} />
-                            Advanced Filters
+                            <Filter size={14} />
+                            Filters
+                        </button>
+                        <button
+                            onClick={() => { fetchUsers(); fetchAnalytics(); }}
+                            className="p-2 bg-[#0A0A0C] hover:bg-white/[0.04] border border-[#1A1A1D] rounded-lg text-zinc-400 hover:text-white transition-colors"
+                            title="Refresh"
+                        >
+                            <RefreshCcw size={15} />
+                        </button>
+                        <button
+                            onClick={() => setShowAddAdmin(true)}
+                            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 bg-[#FF7A00] hover:bg-[#e56c00] text-white text-xs font-semibold rounded-lg transition-colors whitespace-nowrap"
+                        >
+                            <UserPlus size={14} />
+                            Add Admin
                         </button>
                     </div>
                 </div>
 
-                {/* Expandable Advanced Filters Accordion */}
+                {/* Expandable Advanced Filters (Flat hairline panel) */}
                 {showFilters && (
-                    <div className="p-5 bg-[#000000]/60 border border-[#1F1F1F]/80 rounded-xl grid grid-cols-1 md:grid-cols-4 gap-4 animate-in slide-in-from-top-2 duration-300">
+                    <div className="py-4 border-y border-[#1A1A1D] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         
                         <div className="space-y-1">
-                            <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-1">KYC STATUS</label>
+                            <label className="text-[11px] font-medium text-zinc-400">KYC Status</label>
                             <select
                                 value={kycFilter}
                                 onChange={(e) => setKycFilter(e.target.value)}
-                                className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                className="w-full bg-[#0A0A0C] border border-[#1A1A1D] text-zinc-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF7A00]"
                             >
                                 <option value="">All Statuses</option>
                                 <option value="NOT_STARTED">Not Started</option>
@@ -368,11 +357,11 @@ export default function UsersPage() {
                         </div>
 
                         <div className="space-y-1">
-                            <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-1">USER STATUS</label>
+                            <label className="text-[11px] font-medium text-zinc-400">Account Status</label>
                             <select
                                 value={statusFilter}
                                 onChange={(e) => setStatusFilter(e.target.value)}
-                                className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                className="w-full bg-[#0A0A0C] border border-[#1A1A1D] text-zinc-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF7A00]"
                             >
                                 <option value="">All Account Status</option>
                                 <option value="ACTIVE">Active</option>
@@ -382,152 +371,152 @@ export default function UsersPage() {
                         </div>
 
                         <div className="space-y-1">
-                            <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-1">Country ISO Code</label>
+                            <label className="text-[11px] font-medium text-zinc-400">Country Code</label>
                             <input
                                 type="text"
                                 placeholder="e.g. KE, UG, TZ"
                                 value={countryFilter}
                                 onChange={(e) => setCountryFilter(e.target.value)}
-                                className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                className="w-full bg-[#0A0A0C] border border-[#1A1A1D] text-zinc-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF7A00]"
                             />
                         </div>
 
                         <div className="grid grid-cols-2 gap-2">
                             <div className="space-y-1">
-                                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-1">MIN DEPOSIT</label>
+                                <label className="text-[11px] font-medium text-zinc-400">Min Deposit</label>
                                 <input
                                     type="number"
                                     placeholder="Min"
                                     value={depositMin}
                                     onChange={(e) => setDepositMin(e.target.value)}
-                                    className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                    className="w-full bg-[#0A0A0C] border border-[#1A1A1D] text-zinc-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF7A00]"
                                 />
                             </div>
                             <div className="space-y-1">
-                                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-1">MAX DEPOSIT</label>
+                                <label className="text-[11px] font-medium text-zinc-400">Max Deposit</label>
                                 <input
                                     type="number"
                                     placeholder="Max"
                                     value={depositMax}
                                     onChange={(e) => setDepositMax(e.target.value)}
-                                    className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                    className="w-full bg-[#0A0A0C] border border-[#1A1A1D] text-zinc-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF7A00]"
                                 />
                             </div>
                         </div>
 
                         <div className="grid grid-cols-2 gap-2">
                             <div className="space-y-1">
-                                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-1">MIN WITHDRAWAL</label>
+                                <label className="text-[11px] font-medium text-zinc-400">Min Withdrawal</label>
                                 <input
                                     type="number"
                                     placeholder="Min"
                                     value={withdrawMin}
                                     onChange={(e) => setWithdrawMin(e.target.value)}
-                                    className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                    className="w-full bg-[#0A0A0C] border border-[#1A1A1D] text-zinc-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF7A00]"
                                 />
                             </div>
                             <div className="space-y-1">
-                                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-1">MAX WITHDRAWAL</label>
+                                <label className="text-[11px] font-medium text-zinc-400">Max Withdrawal</label>
                                 <input
                                     type="number"
                                     placeholder="Max"
                                     value={withdrawMax}
                                     onChange={(e) => setWithdrawMax(e.target.value)}
-                                    className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                    className="w-full bg-[#0A0A0C] border border-[#1A1A1D] text-zinc-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF7A00]"
                                 />
                             </div>
                         </div>
 
                         <div className="grid grid-cols-2 gap-2">
                             <div className="space-y-1">
-                                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-1">MIN REFERRALS</label>
+                                <label className="text-[11px] font-medium text-zinc-400">Min Referrals</label>
                                 <input
                                     type="number"
                                     placeholder="0"
                                     value={referralCountMin}
                                     onChange={(e) => setReferralCountMin(e.target.value)}
-                                    className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                    className="w-full bg-[#0A0A0C] border border-[#1A1A1D] text-zinc-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF7A00]"
                                 />
                             </div>
                             <div className="space-y-1">
-                                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-1">MAX REFERRALS</label>
+                                <label className="text-[11px] font-medium text-zinc-400">Max Referrals</label>
                                 <input
                                     type="number"
                                     placeholder="100+"
                                     value={referralCountMax}
                                     onChange={(e) => setReferralCountMax(e.target.value)}
-                                    className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                    className="w-full bg-[#0A0A0C] border border-[#1A1A1D] text-zinc-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF7A00]"
                                 />
                             </div>
                         </div>
 
                         <div className="space-y-1">
-                            <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-1">REGISTRATION START</label>
+                            <label className="text-[11px] font-medium text-zinc-400">Registered From</label>
                             <input
                                 type="date"
                                 value={regDateStart}
                                 onChange={(e) => setRegDateStart(e.target.value)}
-                                className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                className="w-full bg-[#0A0A0C] border border-[#1A1A1D] text-zinc-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF7A00]"
                             />
                         </div>
 
                         <div className="space-y-1">
-                            <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-1">REGISTRATION END</label>
+                            <label className="text-[11px] font-medium text-zinc-400">Registered To</label>
                             <input
                                 type="date"
                                 value={regDateEnd}
                                 onChange={(e) => setRegDateEnd(e.target.value)}
-                                className="w-full bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF6B00]"
+                                className="w-full bg-[#0A0A0C] border border-[#1A1A1D] text-zinc-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#FF7A00]"
                             />
                         </div>
 
-                        <div className="col-span-full flex justify-end gap-3 mt-2 border-t border-[#1F1F1F]/50 pt-4">
+                        <div className="col-span-full flex justify-end gap-2 pt-2">
                             <button
                                 onClick={resetFilters}
-                                className="px-4 py-2 bg-transparent text-slate-500 hover:text-slate-300 text-xs font-bold uppercase tracking-wider"
+                                className="px-3 py-1.5 text-zinc-400 hover:text-white text-xs font-medium"
                             >
-                                Reset Filters
+                                Reset
                             </button>
                             <button
                                 onClick={() => setShowFilters(false)}
-                                className="px-5 py-2.5 bg-[#141414] hover:bg-slate-700 text-slate-300 text-xs font-black rounded-lg transition-colors uppercase tracking-wider"
+                                className="px-4 py-1.5 bg-[#1A1A1D] hover:bg-zinc-800 text-white text-xs font-medium rounded-lg transition-colors"
                             >
-                                Apply & Close
+                                Done
                             </button>
                         </div>
                     </div>
                 )}
             </div>
 
-            {/* Responsive User Operations Listing Panel */}
-            <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-3xl overflow-hidden backdrop-blur-md min-h-[400px] flex flex-col shadow-2xl">
+            {/* Users List (Flat on canvas, no outer card) */}
+            <div className="border-t border-[#1A1A1D]">
                 
-                {/* Desktop View Table */}
-                <div className="hidden md:block overflow-x-auto flex-1">
+                {/* Desktop Table */}
+                <div className="hidden md:block overflow-x-auto">
                     <table className="w-full text-left">
                         <thead>
-                            <tr className="bg-white/[0.02] text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-[#1F1F1F]">
-                                <th className="px-6 py-4">User Details</th>
-                                <th className="px-6 py-4">Contact</th>
-                                <th className="px-6 py-4">KYC Status</th>
-                                <th className="px-6 py-4">Role</th>
-                                <th className="px-6 py-4">Ledger Balance</th>
-                                <th className="px-6 py-4 text-right">Quick Actions</th>
+                            <tr className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider border-b border-[#1A1A1D]">
+                                <th className="py-3 pr-4">User</th>
+                                <th className="py-3 px-4">Contact</th>
+                                <th className="py-3 px-4">KYC</th>
+                                <th className="py-3 px-4">Role</th>
+                                <th className="py-3 px-4">Balance</th>
+                                <th className="py-3 pl-4 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#1F1F1F]">
+                        <tbody className="divide-y divide-[#1A1A1D]">
                             {loading ? (
                                 <tr>
-                                    <td colSpan={6} className="py-24 text-center">
-                                        <Loader2 className="animate-spin text-[#FF6B00] mx-auto" size={32} />
-                                        <p className="text-slate-500 mt-4 font-bold uppercase tracking-widest text-[9px]">Querying User Ledger Collections...</p>
+                                    <td colSpan={6} className="py-16 text-center">
+                                        <Loader2 className="animate-spin text-[#FF7A00] mx-auto" size={24} />
+                                        <p className="text-zinc-500 mt-3 text-xs">Loading users...</p>
                                     </td>
                                 </tr>
                             ) : users.length === 0 ? (
                                 <tr>
-                                    <td colSpan={6} className="py-24 text-center">
-                                        <AlertCircle className="text-slate-700 mx-auto mb-3" size={36} />
-                                        <p className="text-slate-500 font-bold uppercase tracking-widest text-[10px]">No users found matching query constraints</p>
+                                    <td colSpan={6} className="py-16 text-center">
+                                        <AlertCircle className="text-zinc-600 mx-auto mb-2" size={28} />
+                                        <p className="text-zinc-500 text-xs">No users found matching your query</p>
                                     </td>
                                 </tr>
                             ) : (
@@ -546,16 +535,16 @@ export default function UsersPage() {
                     </table>
                 </div>
 
-                {/* Mobile View Card Grid */}
-                <div className="block md:hidden flex-1 p-4 space-y-4">
+                {/* Mobile Flat List (No nested cards) */}
+                <div className="block md:hidden divide-y divide-[#1A1A1D]">
                     {loading ? (
-                        <div className="py-24 text-center">
-                            <Loader2 className="animate-spin text-[#FF6B00] mx-auto" size={32} />
+                        <div className="py-16 text-center">
+                            <Loader2 className="animate-spin text-[#FF7A00] mx-auto" size={24} />
                         </div>
                     ) : users.length === 0 ? (
-                        <div className="py-24 text-center">
-                            <AlertCircle className="text-slate-700 mx-auto mb-3" size={36} />
-                            <p className="text-slate-500 font-bold uppercase tracking-widest text-[10px]">No matches found</p>
+                        <div className="py-16 text-center">
+                            <AlertCircle className="text-zinc-600 mx-auto mb-2" size={28} />
+                            <p className="text-zinc-500 text-xs">No users found</p>
                         </div>
                     ) : (
                         users.map((user) => (
@@ -570,51 +559,26 @@ export default function UsersPage() {
                     )}
                 </div>
 
-                {/* Modals & Sidebar Containers */}
-                {showAddAdmin && (
-                    <AddAdminModal
-                        onClose={() => setShowAddAdmin(false)}
-                        onSuccess={() => { fetchUsers(); fetchAnalytics(); }}
-                        triggerAlert={triggerAlert}
-                    />
-                )}
-                {selectedUserId && (
-                    <UserDetailsDrawer
-                        userId={selectedUserId}
-                        onClose={() => setSelectedUserId(null)}
-                        onRefresh={() => { fetchUsers(); fetchAnalytics(); }}
-                        triggerAlert={triggerAlert}
-                    />
-                )}
-                {showFreezeModal && (
-                    <FreezeFundsModal
-                        user={showFreezeModal}
-                        onClose={() => setShowFreezeModal(null)}
-                        onSuccess={() => { fetchUsers(); fetchAnalytics(); }}
-                        triggerAlert={triggerAlert}
-                    />
-                )}
-
                 {/* Pagination Controls */}
-                <div className="p-6 border-t border-[#1F1F1F] flex items-center justify-between bg-white/[0.01]">
-                    <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">
-                        Showing {total === 0 ? 0 : (page - 1) * 10 + 1} to {Math.min(page * 10, total)} of {total} users
+                <div className="py-4 border-t border-[#1A1A1D] flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <p className="text-xs text-zinc-400">
+                        Showing {total === 0 ? 0 : (page - 1) * 10 + 1}–{Math.min(page * 10, total)} of {total} users
                     </p>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5">
                         <button
                             onClick={() => setPage(p => Math.max(1, p - 1))}
                             disabled={page === 1}
-                            className="p-2.5 text-slate-500 hover:text-white transition-colors disabled:opacity-20 hover:bg-white/[0.04] rounded-lg border border-[#1F1F1F]/50"
+                            className="p-2 text-zinc-400 hover:text-white transition-colors disabled:opacity-30 hover:bg-white/[0.04] rounded-lg border border-[#1A1A1D]"
                         >
-                            <ChevronLeft size={16} />
+                            <ChevronLeft size={15} />
                         </button>
                         <div className="flex items-center gap-1 font-mono">
                             {Array.from({ length: Math.min(5, Math.ceil(total / 10)) }).map((_, i) => (
                                 <button
                                     key={i}
                                     onClick={() => setPage(i + 1)}
-                                    className={`w-9 h-9 rounded-lg font-bold text-xs flex items-center justify-center transition-all border ${
-                                        page === i + 1 ? 'bg-[#FF6B00] border-[#FF6B00] text-white shadow-lg shadow-[#FF6B00]/10' : 'text-slate-400 border-[#1F1F1F] hover:bg-white/[0.04]'
+                                    className={`w-8 h-8 rounded-lg font-semibold text-xs flex items-center justify-center transition-colors border ${
+                                        page === i + 1 ? 'bg-[#FF7A00] border-[#FF7A00] text-white' : 'text-zinc-400 border-[#1A1A1D] hover:bg-white/[0.04]'
                                     }`}
                                 >
                                     {i + 1}
@@ -624,21 +588,46 @@ export default function UsersPage() {
                         <button
                             onClick={() => setPage(p => Math.min(Math.ceil(total / 10), p + 1))}
                             disabled={page >= Math.ceil(total / 10)}
-                            className="p-2.5 text-slate-500 hover:text-white transition-colors disabled:opacity-20 hover:bg-white/[0.04] rounded-lg border border-[#1F1F1F]/50"
+                            className="p-2 text-zinc-400 hover:text-white transition-colors disabled:opacity-30 hover:bg-white/[0.04] rounded-lg border border-[#1A1A1D]"
                         >
-                            <ChevronRight size={16} />
+                            <ChevronRight size={15} />
                         </button>
                     </div>
                 </div>
             </div>
 
-            {/* Global Warning Status Alert Popup */}
+            {/* Modals & Full-Viewport Slide-Over Drawer */}
+            {showAddAdmin && (
+                <AddAdminModal
+                    onClose={() => setShowAddAdmin(false)}
+                    onSuccess={() => { fetchUsers(); fetchAnalytics(); }}
+                    triggerAlert={triggerAlert}
+                />
+            )}
+            {selectedUserId && (
+                <UserDetailsDrawer
+                    userId={selectedUserId}
+                    onClose={() => setSelectedUserId(null)}
+                    onRefresh={() => { fetchUsers(); fetchAnalytics(); }}
+                    triggerAlert={triggerAlert}
+                />
+            )}
+            {showFreezeModal && (
+                <FreezeFundsModal
+                    user={showFreezeModal}
+                    onClose={() => setShowFreezeModal(null)}
+                    onSuccess={() => { fetchUsers(); fetchAnalytics(); }}
+                    triggerAlert={triggerAlert}
+                />
+            )}
+
+            {/* Global Status Alert Popup */}
             {statusAlert && (
-                <div className={`fixed top-6 right-6 z-50 flex items-center gap-3 px-6 py-4 rounded-2xl border backdrop-blur-md shadow-2xl animate-in slide-in-from-top-6 duration-300 ${
-                    statusAlert.type === 'success' ? 'bg-emerald-950/90 border-emerald-500/30 text-emerald-300' : 'bg-rose-950/90 border-rose-500/30 text-rose-300'
+                <div className={`fixed bottom-4 right-4 left-4 sm:left-auto z-[60] flex items-center gap-2.5 px-4 py-3 rounded-lg border shadow-xl ${
+                    statusAlert.type === 'success' ? 'bg-emerald-950 border-emerald-500/40 text-emerald-200' : 'bg-rose-950 border-rose-500/40 text-rose-200'
                 }`}>
-                    <AlertCircle size={18} className={statusAlert.type === 'success' ? 'text-emerald-400' : 'text-rose-400'} />
-                    <p className="text-xs font-bold uppercase tracking-wider">{statusAlert.message}</p>
+                    <AlertCircle size={16} className={statusAlert.type === 'success' ? 'text-emerald-400 shrink-0' : 'text-rose-400 shrink-0'} />
+                    <p className="text-xs font-medium">{statusAlert.message}</p>
                 </div>
             )}
         </div>
@@ -671,7 +660,7 @@ function UserTableRow({ user, onView, onFreeze, onStatusChange }: any) {
         <tr className="group hover:bg-white/[0.01] transition-all duration-300">
             <td className="px-6 py-5">
                 <div className="flex items-center gap-4">
-                    <div className="w-11 h-11 rounded-2xl bg-[#000000] flex items-center justify-center font-black text-sm text-[#FF6B00] border border-[#1F1F1F] group-hover:border-[#FF6B00]/30 transition-all shadow-inner uppercase">
+                    <div className="w-11 h-11 rounded-lg bg-[#000000] flex items-center justify-center font-black text-sm text-[#FF6B00] border border-[#1F1F1F] group-hover:border-[#FF6B00]/30 transition-all shadow-inner uppercase">
                         {user.username?.[0] || 'U'}
                     </div>
                     <div>
@@ -734,55 +723,58 @@ function UserTableRow({ user, onView, onFreeze, onStatusChange }: any) {
     );
 }
 
-// Card grid component for mobile screen sizes
+// Flat list row for mobile screens (no card box)
 function UserMobileCard({ user, onView, onFreeze, onStatusChange }: any) {
     return (
-        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#1F1F1F]/50 pb-3">
-                <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#000000] border border-[#1F1F1F] flex items-center justify-center font-black text-[#FF6B00]">
+        <div className="py-3.5 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+                <button onClick={onView} className="flex items-center gap-2.5 min-w-0 text-left">
+                    <div className="w-8 h-8 rounded-lg bg-[#0A0A0C] border border-[#1A1A1D] flex items-center justify-center font-bold text-xs text-[#FF7A00] shrink-0">
                         {user.username?.[0]?.toUpperCase()}
                     </div>
-                    <div>
-                        <h4 className="text-sm font-bold text-white capitalize">{user.fullName || user.username}</h4>
-                        <span className="text-[9px] font-black text-slate-500 uppercase tracking-wider">@{user.username}</span>
+                    <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                            <h4 className="text-sm font-semibold text-white capitalize truncate">{user.fullName || user.username}</h4>
+                            {user.status === 'BLOCKED' && (
+                                <span className="text-[10px] font-semibold text-rose-400">Suspended</span>
+                            )}
+                        </div>
+                        <p className="text-xs text-zinc-500 truncate">@{user.username}</p>
                     </div>
+                </button>
+                <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-white/[0.04] text-zinc-300 border border-[#1A1A1D] uppercase shrink-0">
+                    {user.role}
+                </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 text-left">
+                <div className="min-w-0">
+                    <p className="text-xs text-zinc-300 truncate">{user.email}</p>
+                    <p className="text-[11px] text-zinc-500 font-mono">{user.phoneE164}</p>
                 </div>
-                <div className="flex items-center gap-1.5">
-                    <span className="text-[9px] font-black px-2 py-0.5 rounded bg-white/[0.04] text-slate-400 border border-white/5 uppercase">
-                        {user.role}
-                    </span>
+                <div className="text-right font-mono">
+                    <p className="text-xs text-white font-semibold">KES {user.kesBalance?.toLocaleString() || 0}</p>
+                    <p className="text-[11px] text-zinc-400">{user.usdtBalance || 0} USDT</p>
                 </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 text-left">
-                <div className="space-y-1">
-                    <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest">Contact Info</span>
-                    <p className="text-xs text-slate-300 font-medium truncate">{user.email}</p>
-                    <p className="text-[10px] text-slate-400 font-mono">{user.phoneE164}</p>
-                </div>
-                <div className="space-y-1">
-                    <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest">Balances</span>
-                    <p className="text-xs text-white font-mono font-bold">KES {user.kesBalance?.toLocaleString()}</p>
-                    <p className="text-[10px] text-slate-400 font-mono">{user.usdtBalance} USDT</p>
-                </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-3 border-t border-[#1F1F1F]/50">
-                <div className={`inline-flex px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-wider ${
-                    user.kycStatus === 'APPROVED' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
+            <div className="flex items-center justify-between gap-2 pt-1">
+                <span className={`text-[11px] font-medium ${
+                    user.kycStatus === 'APPROVED' ? 'text-emerald-400' :
+                    user.kycStatus === 'PENDING' ? 'text-amber-400' :
+                    user.kycStatus === 'REJECTED' ? 'text-rose-400' : 'text-zinc-500'
                 }`}>
-                    KYC: {user.kycStatus}
-                </div>
+                    KYC: {user.kycStatus?.replace('_', ' ')}
+                </span>
 
-                <div className="flex gap-2">
-                    <button onClick={onView} className="px-3 py-1.5 bg-[#FF6B00]/10 border border-[#FF6B00]/20 hover:border-[#FF6B00] text-[#FF6B00] rounded-lg text-[9px] font-black uppercase tracking-wider transition-all">
-                        Manage Profile
+                <div className="flex items-center gap-1.5">
+                    <button onClick={onView} className="px-3 py-1.5 bg-[#FF7A00] hover:bg-[#e56c00] text-white rounded-lg text-xs font-medium transition-colors">
+                        Manage
                     </button>
-                    <button onClick={onFreeze} className="p-1.5 bg-[#141414] border border-[#1F1F1F] text-slate-300 hover:text-white rounded-lg">
+                    <button onClick={onFreeze} className="p-1.5 bg-[#0A0A0C] border border-[#1A1A1D] text-zinc-300 hover:text-amber-400 rounded-lg" title="Freeze Funds">
                         <Shield size={14} />
                     </button>
-                    <button onClick={onStatusChange} className={`p-1.5 border rounded-lg ${user.status === 'BLOCKED' ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-rose-500/10 border-rose-500/20 text-rose-400'}`}>
+                    <button onClick={onStatusChange} className={`p-1.5 border rounded-lg ${user.status === 'BLOCKED' ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-rose-500/10 border-rose-500/20 text-rose-400'}`} title={user.status === 'BLOCKED' ? 'Unsuspend' : 'Suspend'}>
                         {user.status === 'BLOCKED' ? <Unlock size={14} /> : <Ban size={14} />}
                     </button>
                 </div>
@@ -830,7 +822,7 @@ function AddAdminModal({ onClose, onSuccess, triggerAlert }: { onClose: () => vo
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-300 select-none">
-            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300">
+            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl w-full max-w-lg overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300">
                 <div className="p-6 border-b border-[#1F1F1F] flex items-center justify-between">
                     <h3 className="text-lg font-black text-white uppercase tracking-wider">Promote Platform Administrator</h3>
                     <button onClick={onClose} className="text-slate-500 hover:text-white transition-colors text-2xl font-bold">&times;</button>
@@ -937,7 +929,7 @@ function FreezeFundsModal({ user, onClose, onSuccess, triggerAlert }: { user: an
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-300 font-sans select-none">
-            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300">
+            <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300">
                 <div className="p-6 border-b border-[#1F1F1F]">
                     <h3 className="text-lg font-bold text-white flex items-center gap-3 uppercase tracking-wider">
                         <Shield className="text-amber-500" size={22} />
@@ -1231,28 +1223,29 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
     };
 
     return (
-        <div className="fixed inset-0 z-50 overflow-hidden flex justify-end animate-in fade-in duration-300 select-none">
-            <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
-            <div className="relative w-full max-w-3xl bg-[#0A0A0A] border-l border-[#1F1F1F] shadow-2xl flex flex-col h-full animate-in slide-in-from-right duration-350">
+        <div className="fixed inset-0 z-50 overflow-hidden flex justify-end">
+            <div className="absolute inset-0 bg-black/80" onClick={onClose} />
+            <div className="relative w-full max-w-2xl bg-[#050507] border-l border-[#1A1A1D] flex flex-col h-full">
                 
                 {/* Header Section */}
-                <div className="p-6 border-b border-[#1F1F1F] flex items-center justify-between">
-                    <div>
-                        <h3 className="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
-                            <Shield className="text-[#FF6B00]" size={18} />
-                            Enterprise Ops Desk
+                <div className="px-4 sm:px-6 py-4 border-b border-[#1A1A1D] flex items-center justify-between gap-3 shrink-0">
+                    <div className="min-w-0">
+                        <h3 className="text-base font-bold text-white truncate">
+                            {profile?.user?.fullName || profile?.user?.username || 'User Profile'}
                         </h3>
-                        <p className="text-[10px] text-slate-500 mt-1 uppercase font-bold tracking-widest">ID: {userId}</p>
+                        <p className="text-xs text-zinc-500 font-mono truncate">
+                            {profile?.user?.username ? `@${profile.user.username}` : `ID: ${userId}`}
+                        </p>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 shrink-0">
                         <button
                             onClick={handleExportData}
-                            className="p-2 text-slate-400 hover:text-white bg-[#0A0A0A] hover:bg-[#141414] border border-[#1F1F1F] rounded-lg transition-all"
-                            title="Export Profile Metadata JSON"
+                            className="p-2 text-zinc-400 hover:text-white bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg transition-colors"
+                            title="Export JSON"
                         >
                             <Download size={14} />
                         </button>
-                        <button onClick={onClose} className="p-2 text-slate-500 hover:text-white transition-colors bg-[#0A0A0A] border border-[#1F1F1F]/50 rounded-lg">
+                        <button onClick={onClose} className="p-2 text-zinc-400 hover:text-white bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg transition-colors">
                             <X size={16} />
                         </button>
                     </div>
@@ -1260,82 +1253,82 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
 
                 {loading ? (
                     <div className="flex-1 flex flex-col items-center justify-center">
-                        <Loader2 className="animate-spin text-[#FF6B00] mb-3" size={32} />
-                        <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Fetching user intelligence profile...</p>
+                        <Loader2 className="animate-spin text-[#FF7A00] mb-3" size={28} />
+                        <p className="text-xs text-zinc-500">Loading user profile...</p>
                     </div>
                 ) : (
                     <>
-                        {/* Drawer Tabs Selection Bar */}
-                        <div className="flex border-b border-[#1F1F1F] px-6 overflow-x-auto bg-[#000000]/30 shrink-0 select-none scrollbar-none">
+                        {/* Drawer Tabs (Wraps cleanly on mobile — no ugly scrollbar) */}
+                        <div className="flex flex-wrap gap-1.5 border-b border-[#1A1A1D] px-4 sm:px-6 py-2.5 bg-[#08080A] shrink-0">
                             {[
-                                { id: 'details', label: 'General info', icon: Users },
-                                { id: 'kyc', label: 'KYC Audit', icon: UserCheck },
-                                { id: 'wallet', label: 'Wallet balance', icon: Wallet },
-                                { id: 'security', label: 'Security & risk', icon: Fingerprint },
-                                { id: 'history', label: 'Action logs', icon: FileText }
+                                { id: 'details', label: 'General', icon: Users },
+                                { id: 'kyc', label: 'KYC', icon: UserCheck },
+                                { id: 'wallet', label: 'Wallet', icon: Wallet },
+                                { id: 'security', label: 'Security', icon: Fingerprint },
+                                { id: 'history', label: 'Logs', icon: FileText }
                             ].map(tab => (
                                 <button
                                     key={tab.id}
                                     onClick={() => setActiveTab(tab.id)}
-                                    className={`py-4 px-3 border-b-2 text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all whitespace-nowrap ${
+                                    className={`py-1.5 px-3 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors ${
                                         activeTab === tab.id
-                                            ? 'border-[#FF6B00] text-[#FF6B00]'
-                                            : 'border-transparent text-slate-500 hover:text-slate-300'
+                                            ? 'bg-[#FF7A00]/15 text-[#FF7A00] border border-[#FF7A00]/30'
+                                            : 'text-zinc-400 hover:text-white border border-transparent hover:bg-white/[0.04]'
                                     }`}
                                 >
-                                    <tab.icon size={14} />
+                                    <tab.icon size={13} />
                                     {tab.label}
                                 </button>
                             ))}
                         </div>
 
                         {/* Scrollable View Area */}
-                        <div className="flex-1 overflow-y-auto p-6 space-y-8 custom-scrollbar">
+                        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-6">
                             
                             {/* TAB 1: General Details & Edit Form */}
                             {activeTab === 'details' && (
-                                <div className="space-y-6 animate-in fade-in duration-300">
+                                <div className="space-y-6">
                                     <form onSubmit={handleUpdateDetails} className="space-y-4 text-left">
-                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1F1F1F]/50 pb-2">Profile parameters</h4>
+                                        <h4 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider border-b border-[#1A1A1D] pb-2">Profile Details</h4>
                                         
-                                        <div className="grid grid-cols-2 gap-4">
-                                            <div className="space-y-1.5">
-                                                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Username</label>
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            <div className="space-y-1">
+                                                <label className="text-xs text-zinc-400">Username</label>
                                                 <input
                                                     type="text"
                                                     disabled
                                                     value={profile?.user.username}
-                                                    className="w-full bg-[#000000] border border-[#1F1F1F] rounded-xl px-4 py-2.5 text-xs text-slate-500 cursor-not-allowed outline-none"
+                                                    className="w-full bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg px-3 py-2 text-xs text-zinc-500 cursor-not-allowed outline-none"
                                                 />
                                             </div>
-                                            <div className="space-y-1.5">
-                                                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Full Name</label>
+                                            <div className="space-y-1">
+                                                <label className="text-xs text-zinc-400">Full Name</label>
                                                 <input
                                                     type="text"
                                                     value={editData.fullName}
                                                     onChange={e => setEditData({ ...editData, fullName: e.target.value })}
-                                                    className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none"
+                                                    className="w-full bg-[#0A0A0C] border border-[#1A1A1D] focus:border-[#FF7A00] rounded-lg px-3 py-2 text-xs text-zinc-100 outline-none"
                                                 />
                                             </div>
                                         </div>
 
-                                        <div className="space-y-1.5">
-                                            <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Email Address</label>
+                                        <div className="space-y-1">
+                                            <label className="text-xs text-zinc-400">Email Address</label>
                                             <input
                                                 type="email"
                                                 value={editData.email}
                                                 onChange={e => setEditData({ ...editData, email: e.target.value })}
-                                                className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none"
+                                                className="w-full bg-[#0A0A0C] border border-[#1A1A1D] focus:border-[#FF7A00] rounded-lg px-3 py-2 text-xs text-zinc-100 outline-none"
                                             />
                                         </div>
 
-                                        <div className="grid grid-cols-2 gap-4">
-                                            <div className="space-y-1.5">
-                                                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Access Role</label>
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            <div className="space-y-1">
+                                                <label className="text-xs text-zinc-400">Access Role</label>
                                                 <select
                                                     value={editData.role}
                                                     onChange={e => setEditData({ ...editData, role: e.target.value })}
-                                                    className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-300 outline-none cursor-pointer"
+                                                    className="w-full bg-[#0A0A0C] border border-[#1A1A1D] focus:border-[#FF7A00] rounded-lg px-3 py-2 text-xs text-zinc-200 outline-none cursor-pointer"
                                                 >
                                                     <option value="user">Platform User</option>
                                                     <option value="admin">Administrator</option>
@@ -1345,12 +1338,12 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                     <option value="auditor">Internal Auditor</option>
                                                 </select>
                                             </div>
-                                            <div className="space-y-1.5">
-                                                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Account Status</label>
+                                            <div className="space-y-1">
+                                                <label className="text-xs text-zinc-400">Account Status</label>
                                                 <select
                                                     value={editData.status}
                                                     onChange={e => setEditData({ ...editData, status: e.target.value })}
-                                                    className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-300 outline-none cursor-pointer"
+                                                    className="w-full bg-[#0A0A0C] border border-[#1A1A1D] focus:border-[#FF7A00] rounded-lg px-3 py-2 text-xs text-zinc-200 outline-none cursor-pointer"
                                                 >
                                                     <option value="ACTIVE">ACTIVE</option>
                                                     <option value="BLOCKED">SUSPENDED</option>
@@ -1362,52 +1355,49 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                         <button
                                             type="submit"
                                             disabled={submitting === 'edit'}
-                                            className="px-5 py-2.5 bg-[#FF6B00] hover:bg-[#FF7A00] disabled:opacity-50 text-white text-[10px] font-black rounded-lg transition-colors uppercase tracking-widest"
+                                            className="w-full sm:w-auto px-4 py-2 bg-[#FF7A00] hover:bg-[#e56c00] disabled:opacity-50 text-white text-xs font-semibold rounded-lg transition-colors"
                                         >
-                                            {submitting === 'edit' ? 'Saving Details...' : 'Save General Updates'}
+                                            {submitting === 'edit' ? 'Saving...' : 'Save Changes'}
                                         </button>
                                     </form>
 
                                     {/* Security & Access Controls */}
-                                    <div className="space-y-4 text-left border-t border-[#1F1F1F]/60 pt-6">
-                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1F1F1F]/50 pb-2">Access Credentials</h4>
-                                        <div className="flex gap-2 items-end">
-                                            <div className="space-y-1.5 flex-1">
-                                                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Reset Password (Min 8 chars)</label>
-                                                <input
-                                                    type="text"
-                                                    value={newPassword}
-                                                    onChange={e => setNewPassword(e.target.value)}
-                                                    placeholder="Input new secure password..."
-                                                    className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none font-mono"
-                                                />
-                                            </div>
+                                    <div className="space-y-3 text-left border-t border-[#1A1A1D] pt-5">
+                                        <h4 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Reset Password</h4>
+                                        <div className="flex flex-col sm:flex-row gap-2">
+                                            <input
+                                                type="text"
+                                                value={newPassword}
+                                                onChange={e => setNewPassword(e.target.value)}
+                                                placeholder="New password (min 8 chars)..."
+                                                className="flex-1 bg-[#0A0A0C] border border-[#1A1A1D] focus:border-[#FF7A00] rounded-lg px-3 py-2 text-xs text-zinc-100 outline-none font-mono"
+                                            />
                                             <button
                                                 type="button"
                                                 onClick={handleResetPassword}
                                                 disabled={submitting === 'password'}
-                                                className="px-5 py-3 bg-[#0A0A0A] hover:bg-[#0A0A0A] border border-[#1F1F1F] text-[#FF6B00] text-[10px] font-black rounded-xl uppercase tracking-widest transition-all"
+                                                className="px-4 py-2 bg-[#0A0A0C] hover:bg-white/[0.04] border border-[#1A1A1D] text-[#FF7A00] text-xs font-semibold rounded-lg transition-colors whitespace-nowrap"
                                             >
                                                 Reset Password
                                             </button>
                                         </div>
                                     </div>
 
-                                    {/* Destruction Panel */}
-                                    <div className="p-5 bg-rose-950/10 border border-rose-900/30 rounded-2xl text-left space-y-3 mt-6">
-                                        <h4 className="text-xs font-black text-rose-400 uppercase tracking-widest flex items-center gap-2">
-                                            <Trash2 size={16} />
+                                    {/* Danger Zone (Flat hairline section) */}
+                                    <div className="border-t border-rose-900/40 pt-5 text-left space-y-2.5">
+                                        <h4 className="text-xs font-semibold text-rose-400 uppercase tracking-wider flex items-center gap-1.5">
+                                            <Trash2 size={14} />
                                             Danger Zone
                                         </h4>
-                                        <p className="text-[10px] text-slate-500 leading-relaxed">
-                                            Soft deleting this profile blocks login access, revokes active web/mobile devices, and masks identifying records. Administrative audit history of user logs remains persistent.
+                                        <p className="text-xs text-zinc-500 leading-relaxed">
+                                            Soft deleting this account blocks login access, revokes active sessions, and preserves audit history.
                                         </p>
                                         <button
                                             onClick={handleDeleteUser}
                                             disabled={submitting === 'delete'}
-                                            className="px-5 py-2.5 bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-black rounded-xl uppercase tracking-widest transition-all shadow-md shadow-rose-900/10"
+                                            className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold rounded-lg transition-colors"
                                         >
-                                            Delete User Account
+                                            Delete Account
                                         </button>
                                     </div>
                                 </div>
@@ -1427,7 +1417,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
 
                                     {profile?.kycDocs && profile.kycDocs.length > 0 ? (
                                         profile.kycDocs.map((doc: any, index: number) => (
-                                            <div key={doc._id} className="p-5 bg-[#000000]/30 border border-[#1F1F1F] rounded-2xl space-y-4">
+                                            <div key={doc._id} className="p-5 bg-[#000000]/30 border border-[#1F1F1F] rounded-lg space-y-4">
                                                 <div className="flex justify-between items-center text-xs text-slate-400 border-b border-[#1F1F1F]/30 pb-2.5 font-mono">
                                                     <span>Req #{index + 1} ({doc.documentType})</span>
                                                     <span>Doc Number: {doc.documentNumber}</span>
@@ -1471,7 +1461,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                             </div>
                                         ))
                                     ) : (
-                                        <div className="py-12 bg-[#000000]/20 border border-dashed border-[#1F1F1F] rounded-2xl text-center">
+                                        <div className="py-12 bg-[#000000]/20 border border-dashed border-[#1F1F1F] rounded-lg text-center">
                                             <AlertCircle size={32} className="text-slate-600 mx-auto mb-2" />
                                             <p className="text-xs text-slate-500">No KYC Document files uploaded for this user yet.</p>
                                         </div>
@@ -1513,14 +1503,14 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                             {activeTab === 'wallet' && (
                                 <div className="space-y-6 animate-in fade-in duration-300 text-left">
                                     <div className="grid grid-cols-2 gap-4">
-                                        <div className="p-5 bg-[#000000]/30 border border-[#1F1F1F] rounded-2xl">
+                                        <div className="p-5 bg-[#000000]/30 border border-[#1F1F1F] rounded-lg">
                                             <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">KES Balance</span>
                                             <p className="text-xl font-black text-white font-mono mt-1">{(profile?.user?.kesBalance || 0).toLocaleString()}</p>
                                             {profile?.wallet?.lockedKES > 0 && (
                                                 <span className="text-[9px] font-bold text-rose-400 mt-2 block font-mono">-{profile.wallet.lockedKES.toLocaleString()} Locked (Frozen)</span>
                                             )}
                                         </div>
-                                        <div className="p-5 bg-[#000000]/30 border border-[#1F1F1F] rounded-2xl">
+                                        <div className="p-5 bg-[#000000]/30 border border-[#1F1F1F] rounded-lg">
                                             <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5">USDT Balance</span>
                                             <p className="text-xl font-black text-[#FF6B00] font-mono mt-1">{(profile?.user?.usdtBalance || 0).toLocaleString()}</p>
                                             {profile?.wallet?.lockedUSDT > 0 && (
@@ -1530,52 +1520,52 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                     </div>
 
                                     {/* Manual balance adjustment form */}
-                                    <form onSubmit={handleAdjustBalance} className="p-5 bg-[#000000]/20 border border-[#1F1F1F] rounded-2xl space-y-4">
-                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1F1F1F]/50 pb-2">Modify Wallet Balances (Ledger Adjustment)</h4>
-                                        <div className="grid grid-cols-3 gap-3">
+                                    <form onSubmit={handleAdjustBalance} className="border-t border-[#1A1A1D] pt-5 space-y-4">
+                                        <h4 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Adjust Wallet Balance</h4>
+                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                             <div className="space-y-1">
-                                                <label className="text-[8px] font-black text-slate-500 uppercase tracking-widest pl-0.5">Currency</label>
+                                                <label className="text-xs text-zinc-400">Currency</label>
                                                 <select
                                                     value={adjustData.currency}
                                                     onChange={e => setAdjustData({ ...adjustData, currency: e.target.value })}
-                                                    className="w-full bg-[#000000] border border-[#1F1F1F] rounded-lg px-2 py-2 text-xs text-slate-300 outline-none"
+                                                    className="w-full bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg px-2.5 py-2 text-xs text-zinc-200 outline-none"
                                                 >
                                                     <option value="KES">KES Ledger</option>
                                                     <option value="USDT">USDT Ledger</option>
                                                 </select>
                                             </div>
                                             <div className="space-y-1">
-                                                <label className="text-[8px] font-black text-slate-500 uppercase tracking-widest pl-0.5">Adjustment Type</label>
+                                                <label className="text-xs text-zinc-400">Type</label>
                                                 <select
                                                     value={adjustData.type}
                                                     onChange={e => setAdjustData({ ...adjustData, type: e.target.value })}
-                                                    className="w-full bg-[#000000] border border-[#1F1F1F] rounded-lg px-2 py-2 text-xs text-slate-300 outline-none"
+                                                    className="w-full bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg px-2.5 py-2 text-xs text-zinc-200 outline-none"
                                                 >
-                                                    <option value="CREDIT">CREDIT (+) </option>
-                                                    <option value="DEBIT">DEBIT (-) </option>
+                                                    <option value="CREDIT">CREDIT (+)</option>
+                                                    <option value="DEBIT">DEBIT (-)</option>
                                                 </select>
                                             </div>
                                             <div className="space-y-1">
-                                                <label className="text-[8px] font-black text-slate-500 uppercase tracking-widest pl-0.5">Amount</label>
+                                                <label className="text-xs text-zinc-400">Amount</label>
                                                 <input
                                                     type="number"
                                                     value={adjustData.amount}
                                                     onChange={e => setAdjustData({ ...adjustData, amount: e.target.value })}
                                                     placeholder="0.00"
-                                                    className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-lg px-3 py-2 text-xs text-white outline-none font-mono"
+                                                    className="w-full bg-[#0A0A0C] border border-[#1A1A1D] focus:border-[#FF7A00] rounded-lg px-3 py-2 text-xs text-white outline-none font-mono"
                                                     required
                                                 />
                                             </div>
                                         </div>
 
                                         <div className="space-y-1">
-                                            <label className="text-[8px] font-black text-slate-500 uppercase tracking-widest pl-0.5">Verification / Reason</label>
+                                            <label className="text-xs text-zinc-400">Reason</label>
                                             <input
                                                 type="text"
                                                 value={adjustData.reason}
                                                 onChange={e => setAdjustData({ ...adjustData, reason: e.target.value })}
-                                                placeholder="Provide reason for balance change..."
-                                                className="w-full bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-lg px-3 py-2.5 text-xs text-white outline-none"
+                                                placeholder="Reason for balance adjustment..."
+                                                className="w-full bg-[#0A0A0C] border border-[#1A1A1D] focus:border-[#FF7A00] rounded-lg px-3 py-2 text-xs text-white outline-none"
                                                 required
                                             />
                                         </div>
@@ -1583,9 +1573,9 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                         <button
                                             type="submit"
                                             disabled={submitting === 'balance'}
-                                            className="px-5 py-2.5 bg-[#FF6B00] hover:bg-[#FF7A00] disabled:opacity-50 text-white text-[10px] font-black rounded-lg transition-colors uppercase tracking-widest"
+                                            className="w-full sm:w-auto px-4 py-2 bg-[#FF7A00] hover:bg-[#e56c00] disabled:opacity-50 text-white text-xs font-semibold rounded-lg transition-colors"
                                         >
-                                            {submitting === 'balance' ? 'Processing adjustment...' : 'Submit Ledger Adjustment'}
+                                            {submitting === 'balance' ? 'Processing...' : 'Submit Adjustment'}
                                         </button>
                                     </form>
 
@@ -1618,7 +1608,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                             {activeTab === 'security' && (
                                 <div className="space-y-6 animate-in fade-in duration-300 text-left">
                                     {/* Risk score metric card */}
-                                    <div className={`p-5 rounded-2xl border text-left flex items-center justify-between ${getRiskBadgeColor(profile?.securitySummary?.riskScore || 0)}`}>
+                                    <div className={`p-5 rounded-lg border text-left flex items-center justify-between ${getRiskBadgeColor(profile?.securitySummary?.riskScore || 0)}`}>
                                         <div className="space-y-1.5 flex-1 pr-6">
                                             <div className="flex items-center gap-2">
                                                 <Shield size={16} />
@@ -1676,7 +1666,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                                         {sess.status === 'active' && (
                                                             <button
                                                                 onClick={() => handleRevokeSingleSession(sess._id)}
-                                                                className="px-2.5 py-1 bg-rose-500/10 hover:bg-rose-600 border border-rose-500/20 text-rose-400 hover:text-white text-[8px] font-black rounded transition-all opacity-0 group-hover:opacity-100 uppercase"
+                                                                className="px-2.5 py-1 bg-rose-500/10 hover:bg-rose-600 border border-rose-500/20 text-rose-400 hover:text-white text-[10px] font-semibold rounded transition-colors shrink-0"
                                                             >
                                                                 Revoke
                                                             </button>
@@ -1773,7 +1763,7 @@ function UserDetailsDrawer({ userId, onClose, onRefresh, triggerAlert }: { userI
                                     </div>
 
                                     {/* Direct dispatch notification form */}
-                                    <form onSubmit={handleSendNotification} className="p-5 bg-[#000000]/20 border border-[#1F1F1F] rounded-2xl space-y-4">
+                                    <form onSubmit={handleSendNotification} className="p-5 bg-[#000000]/20 border border-[#1F1F1F] rounded-lg space-y-4">
                                         <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-[#1F1F1F]/50 pb-2 flex items-center gap-2">
                                             <Send size={14} className="text-[#FF6B00]" />
                                             Dispatch custom user alert

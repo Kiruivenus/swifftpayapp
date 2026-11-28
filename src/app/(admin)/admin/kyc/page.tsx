@@ -229,7 +229,7 @@ export default function KycPage() {
             <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
                 {analyticsLoading ? (
                     Array.from({ length: 6 }).map((_, idx) => (
-                        <div key={idx} className="h-24 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl animate-pulse" />
+                        <div key={idx} className="h-24 bg-[#0A0A0A] border border-[#1F1F1F] rounded-lg animate-pulse" />
                     ))
                 ) : (
                     <>
@@ -274,7 +274,7 @@ export default function KycPage() {
                             <Loader2 className="animate-spin text-[#FF6B00] mx-auto" size={28} />
                         </div>
                     ) : requests.length === 0 ? (
-                        <div className="p-8 bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl text-center">
+                        <div className="p-8 bg-[#0A0A0A] border border-[#1F1F1F] rounded-lg text-center">
                             <UserCheck className="mx-auto text-slate-700 mb-3" size={32} />
                             <p className="text-slate-500 font-bold uppercase tracking-widest text-[9px]">Verification queue is empty</p>
                         </div>
@@ -298,12 +298,12 @@ export default function KycPage() {
                 {/* Right Side: Compliance Review Dashboard workspace */}
                 <div className="lg:col-span-3 space-y-6">
                     {selectedRequest ? (
-                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl overflow-hidden shadow-2xl flex flex-col min-h-[700px] animate-in fade-in duration-300">
+                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl overflow-hidden shadow-2xl flex flex-col min-h-[700px] animate-in fade-in duration-300">
                             
                             {/* Profile Header */}
                             <div className="p-6 border-b border-[#1F1F1F] flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white/[0.01]">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-2xl bg-[#000000] border border-[#1F1F1F] flex items-center justify-center font-black text-lg text-[#FF6B00] capitalize">
+                                    <div className="w-12 h-12 rounded-lg bg-[#000000] border border-[#1F1F1F] flex items-center justify-center font-black text-lg text-[#FF6B00] capitalize">
                                         {selectedRequest.userId?.username?.[0] || 'U'}
                                     </div>
                                     <div className="text-left">
@@ -372,7 +372,7 @@ export default function KycPage() {
                                     )}
 
                                     {/* Viewer Container */}
-                                    <div className="relative border border-[#1F1F1F] rounded-2xl bg-[#000000] overflow-hidden min-h-[380px] flex items-center justify-center shadow-inner group">
+                                    <div className="relative border border-[#1F1F1F] rounded-lg bg-[#000000] overflow-hidden min-h-[380px] flex items-center justify-center shadow-inner group">
                                         
                                         {/* Sandbox Toolbar (Zoom & Rotate Controls) */}
                                         <div className="absolute top-4 left-4 z-10 flex items-center gap-1 bg-[#0A0A0A]/90 border border-[#1F1F1F] p-1 rounded-xl shadow-lg opacity-80 group-hover:opacity-100 transition-opacity">
@@ -472,7 +472,7 @@ export default function KycPage() {
                                 <div className="xl:col-span-2 space-y-6 text-left">
                                     
                                     {/* AI Assisted Fraud Analysis */}
-                                    <div className="p-5 bg-[#000000]/60 border border-[#1F1F1F] rounded-2xl space-y-4">
+                                    <div className="p-5 bg-[#000000]/60 border border-[#1F1F1F] rounded-lg space-y-4">
                                         <div className="flex items-center justify-between border-b border-[#1F1F1F]/50 pb-2">
                                             <h4 className="text-xs font-black text-white uppercase tracking-wider flex items-center gap-1.5">
                                                 <Activity size={14} className="text-[#FF6B00]" />
@@ -493,7 +493,7 @@ export default function KycPage() {
                                     </div>
 
                                     {/* Face & ID Verification confidence percentage details */}
-                                    <div className="p-5 bg-[#000000]/60 border border-[#1F1F1F] rounded-2xl space-y-4">
+                                    <div className="p-5 bg-[#000000]/60 border border-[#1F1F1F] rounded-lg space-y-4">
                                         <h4 className="text-xs font-black text-white uppercase tracking-wider border-b border-[#1F1F1F]/50 pb-2 flex items-center gap-1.5">
                                             <UserCheck size={14} className="text-emerald-400" />
                                             Identity Verification Comparisons
@@ -612,7 +612,7 @@ export default function KycPage() {
                             </div>
                         </div>
                     ) : (
-                        <div className="h-full bg-white/[0.01] border border-dashed border-white/5 rounded-3xl flex flex-col items-center justify-center p-12 text-center opacity-65 backdrop-blur-sm min-h-[600px]">
+                        <div className="h-full bg-white/[0.01] border border-dashed border-white/5 rounded-xl flex flex-col items-center justify-center p-12 text-center opacity-65 backdrop-blur-sm min-h-[600px]">
                             <ShieldCheck size={56} className="text-slate-800 mb-6 filter drop-shadow-[0_0_8px_rgba(255,122,0,0.1)]" />
                             <h3 className="text-base font-bold text-slate-400 uppercase tracking-wider">Select verification request</h3>
                             <p className="text-slate-600 max-w-xs mt-2 text-xs leading-relaxed">Identity verification documents and AI detection audits will appear here once selected.</p>
@@ -653,7 +653,7 @@ function KycQueueItem({ name, email, type, date, active, status, risk, onClick }
     return (
         <div
             onClick={onClick}
-            className={`p-4 border rounded-2xl cursor-pointer transition-all flex items-center justify-between text-left group select-none ${
+            className={`p-4 border rounded-lg cursor-pointer transition-all flex items-center justify-between text-left group select-none ${
                 active ? 'border-[#FF6B00] bg-[#FF6B00]/5 scale-[1.01]' : 'border-[#1F1F1F] bg-[#0A0A0A]/60 hover:bg-[#0A0A0A]/90'
             }`}
         >
