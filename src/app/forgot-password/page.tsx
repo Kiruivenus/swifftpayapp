@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Mail, ArrowRight, Loader2, AlertCircle, CheckCircle2, ShieldCheck, ArrowLeft } from 'lucide-react';
+import { Mail, ArrowRight, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
+import PublicNavbar from '@/components/layout/public-navbar';
 
 export default function ForgotPasswordPage() {
     const [email, setEmail] = useState('');
@@ -39,18 +40,7 @@ export default function ForgotPasswordPage() {
         <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#000000] text-[#F3F4F6] flex flex-col relative font-sans selection:bg-[#FF6B00]/30">
 
             {/* Fixed Responsive Top Header */}
-            <header className="fixed top-0 left-0 right-0 h-16 px-5 sm:px-8 lg:px-10 bg-[#000000]/85 backdrop-blur-xl border-b border-[#1A1A1A] flex items-center justify-between z-50">
-                <Link href="/" className="flex items-center gap-2.5">
-                    <img src="/logo.png" alt="SwiftPay Logo" className="w-8 h-8 object-contain rounded-xl shadow-lg shadow-[#FF6B00]/15" />
-                    <span className="text-lg font-extrabold tracking-tight text-white">SwiftPay</span>
-                </Link>
-                <div className="flex items-center gap-3">
-                    <span className="hidden sm:inline text-xs text-neutral-500 font-medium">Remembered your password?</span>
-                    <Link href="/login" className="text-xs font-bold text-[#FF7A00] hover:text-orange-400 transition-colors bg-[#111113] px-3.5 sm:px-4 py-2 rounded-xl border border-[#222222] hover:border-[#FF6B00]/40">
-                        Sign In
-                    </Link>
-                </div>
-            </header>
+            <PublicNavbar />
 
             {/* 60 / 40 Split Body Below Fixed Header */}
             <div className="pt-16 flex-1 flex flex-col lg:flex-row lg:h-[calc(100vh-4rem)] lg:overflow-hidden">

@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import PublicNavbar from '@/components/layout/public-navbar';
 import {
   ArrowRight,
   ShieldCheck,
@@ -24,37 +25,8 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-[#000000] text-[#F3F4F6] overflow-hidden font-sans selection:bg-[#FF6B00]/30">
       
-      {/* Sticky Blurred Navbar */}
-      <nav className="fixed top-0 w-full z-50 bg-[#000000]/90 md:bg-[#000000]/75 backdrop-blur-md border-b border-[#1F1F1F]/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-3 group cursor-pointer">
-            <img src="/logo.png" alt="SwiftPay Logo" className="w-9 h-9 object-contain rounded-xl shadow-lg shadow-[#FF6B00]/10 group-hover:scale-105 transition-transform" />
-            <span className="text-xl font-bold tracking-tight text-white">SwiftPay</span>
-          </div>
-
-          <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-400">
-            <Link href="#features" className="hover:text-white transition-colors">Features</Link>
-            <Link href="#how-it-works" className="hover:text-white transition-colors">How It Works</Link>
-            <Link href="#security" className="hover:text-white transition-colors">Security</Link>
-            <Link href="#download" className="hover:text-white transition-colors">Download</Link>
-          </div>
-
-          <div className="flex items-center gap-3 sm:gap-4">
-            <Link
-              href="/login"
-              className="px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl"
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/register"
-              className="px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-bold text-white bg-[#FF6B00] hover:bg-[#FF7A00] rounded-xl shadow-lg shadow-[#FF6B00]/10 hover:shadow-[#FF6B00]/25 transition-all hover:-translate-y-0.5"
-            >
-              Get Started
-            </Link>
-          </div>
-        </div>
-      </nav>
+      {/* Fixed Responsive Navbar */}
+      <PublicNavbar />
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-24 md:pt-40 md:pb-32 px-4 sm:px-6 overflow-hidden">
