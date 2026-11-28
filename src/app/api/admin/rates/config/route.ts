@@ -116,12 +116,12 @@ export async function GET(req: NextRequest) {
             return fee;
         };
         
-        const dailyVolume = dailyTransactions.reduce((acc, tx) => acc + getKesValue(tx), 0);
-        const monthlyVolume = monthlyTransactions.reduce((acc, tx) => acc + getKesValue(tx), 0);
-        const revenueGenerated = monthlyTransactions.reduce((acc, tx) => acc + getKesFee(tx), 0);
+        const dailyVolume = parseFloat(dailyTransactions.reduce((acc, tx) => acc + getKesValue(tx), 0).toFixed(2));
+        const monthlyVolume = parseFloat(monthlyTransactions.reduce((acc, tx) => acc + getKesValue(tx), 0).toFixed(2));
+        const revenueGenerated = parseFloat(monthlyTransactions.reduce((acc, tx) => acc + getKesFee(tx), 0).toFixed(2));
         
         const conversionTxs = monthlyTransactions.filter(tx => tx.type === 'CONVERT');
-        const exchangeProfit = conversionTxs.reduce((acc, tx) => acc + getKesFee(tx), 0);
+        const exchangeProfit = parseFloat(conversionTxs.reduce((acc, tx) => acc + getKesFee(tx), 0).toFixed(2));
         
         const totalConverts = await Transaction.countDocuments({
             type: 'CONVERT',

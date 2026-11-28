@@ -309,51 +309,51 @@ export default function RatesPage() {
     const { metrics = {}, charts = {}, alerts = [] } = config;
 
     return (
-        <div className="space-y-8 animate-in fade-in duration-700 pb-20 font-sans">
+        <div className="space-y-6 pb-16 font-sans">
             {/* Page Header */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1A1A1D] pb-4">
                 <div>
-                    <h2 className="text-3xl font-bold text-white tracking-tight">Treasury & Rates Console</h2>
-                    <p className="text-slate-400 mt-1">Global liquidity desk, exchange pairs synchronization, and multi-country operational limits.</p>
+                    <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Rates & Currencies</h2>
+                    <p className="text-zinc-400 text-xs sm:text-sm mt-0.5">Live exchange pairs, fees, regions, and emergency controls.</p>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2">
                     <button
                         onClick={fetchData}
-                        className="flex items-center justify-center w-10 h-10 bg-[#0A0A0A] hover:bg-white/[0.03] text-slate-400 hover:text-white rounded-xl border border-[#1F1F1F] transition-all"
-                        title="Reload Treasury State"
+                        className="flex items-center justify-center p-2 bg-[#0A0A0C] hover:bg-white/[0.04] text-zinc-400 hover:text-white rounded-lg border border-[#1A1A1D] transition-colors"
+                        title="Reload Rates"
                     >
-                        <RefreshCw size={16} />
+                        <RefreshCw size={15} />
                     </button>
                     <button
                         onClick={fetchHistory}
-                        className="flex items-center gap-2 px-4 py-2.5 bg-[#0A0A0A] hover:bg-white/[0.03] text-white font-bold text-xs uppercase tracking-wider rounded-xl border border-[#1F1F1F] transition-all shadow-sm"
+                        className="flex items-center gap-1.5 px-3 py-2 bg-[#0A0A0C] hover:bg-white/[0.04] text-zinc-200 hover:text-white font-medium text-xs rounded-lg border border-[#1A1A1D] transition-colors"
                     >
-                        <History size={16} />
-                        Compliance Logs
+                        <History size={14} />
+                        History
                     </button>
                 </div>
             </div>
 
-            {/* Treasury Overview Metrics Ribbon */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-                <MetricCard title="Daily Volume" value={`${metrics.dailyVolume?.toLocaleString() || 0} KES`} trend="+4.8%" up={true} />
-                <MetricCard title="Monthly Volume" value={`${metrics.monthlyVolume?.toLocaleString() || 0} KES`} trend="+12.5%" up={true} />
-                <MetricCard title="Total Platform Revenue" value={`${metrics.revenueGenerated?.toLocaleString() || 0} KES`} desc="Fees in past 30 days" />
-                <MetricCard title="Exchange Profit" value={`${metrics.exchangeProfit?.toLocaleString() || 0} KES`} desc="Conversion spread margins" />
-                <MetricCard title="Active Regions" value={metrics.activeRegions} desc="Enabled country terminals" />
-                <MetricCard title="Supported Currencies" value={metrics.supportedCurrencies} desc="Asset codes registered" />
-                <MetricCard title="Avg conversion size" value={`${metrics.avgConversionVolume?.toLocaleString() || 0} KES`} />
-                <MetricCard title="Conversion success" value={`${metrics.conversionSuccessRate || 0}%`} desc="SLA fulfillment rate" />
+            {/* Compact Responsive Metrics Strip (Real DB values, no fake trends) */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <MetricCard title="24h Volume" value={`KES ${Number(metrics.dailyVolume || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`} />
+                <MetricCard title="30d Volume" value={`KES ${Number(metrics.monthlyVolume || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`} />
+                <MetricCard title="30d Fee Revenue" value={`KES ${Number(metrics.revenueGenerated || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`} />
+                <MetricCard title="Exchange Profit" value={`KES ${Number(metrics.exchangeProfit || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`} />
+                <MetricCard title="Active Regions" value={metrics.activeRegions ?? 0} />
+                <MetricCard title="Currencies" value={metrics.supportedCurrencies ?? 0} />
+                <MetricCard title="Avg Conversion" value={`KES ${Number(metrics.avgConversionVolume || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`} />
+                <MetricCard title="Success Rate" value={`${metrics.conversionSuccessRate ?? 0}%`} />
             </div>
 
-            {/* Navigation Tabs */}
-            <div className="border-b border-[#1F1F1F] flex gap-8 overflow-x-auto pb-px scrollbar-none">
-                <TabButton label="Exchange Desk" active={activeTab === 'overview'} onClick={() => setActiveTab('overview')} />
-                <TabButton label="Fee Management" active={activeTab === 'fees'} onClick={() => setActiveTab('fees')} />
-                <TabButton label="Multi-Currency Engine" active={activeTab === 'currencies'} onClick={() => setActiveTab('currencies')} />
-                <TabButton label="Regional Operations" active={activeTab === 'regions'} onClick={() => setActiveTab('regions')} />
-                <TabButton label="Global Kill Switches" active={activeTab === 'emergency'} onClick={() => setActiveTab('emergency')} />
-                <TabButton label="Audit Trail Logs" active={activeTab === 'history'} onClick={fetchHistory} />
+            {/* Navigation Tabs (Wraps cleanly on mobile) */}
+            <div className="border-b border-[#1A1A1D] flex flex-wrap gap-1.5 pb-3">
+                <TabButton label="Exchange Pairs" active={activeTab === 'overview'} onClick={() => setActiveTab('overview')} />
+                <TabButton label="Fees" active={activeTab === 'fees'} onClick={() => setActiveTab('fees')} />
+                <TabButton label="Currencies" active={activeTab === 'currencies'} onClick={() => setActiveTab('currencies')} />
+                <TabButton label="Regions" active={activeTab === 'regions'} onClick={() => setActiveTab('regions')} />
+                <TabButton label="Kill Switches" active={activeTab === 'emergency'} onClick={() => setActiveTab('emergency')} />
+                <TabButton label="Audit Logs" active={activeTab === 'history'} onClick={fetchHistory} />
             </div>
 
             {/* TAB: Exchange Desk (Overview & Charts & Rates) */}
@@ -1058,20 +1058,20 @@ export default function RatesPage() {
     );
 }
 
-// Subcomponent: Executive Metric Tile
+// Subcomponent: Compact Metric Tile
 function MetricCard({ title, value, trend, up, desc }: any) {
     return (
-        <div className="bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl p-6 backdrop-blur-md shadow-2xl flex flex-col justify-between gap-2 hover:border-primary-orange/20 transition-all duration-300 group">
-            <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest group-hover:text-primary-orange transition-colors">{title}</span>
-            <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-xl font-black text-white font-mono">{value}</span>
+        <div className="bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg px-3.5 py-2.5 flex flex-col justify-between gap-1">
+            <span className="text-[11px] font-medium text-zinc-400 truncate">{title}</span>
+            <div className="flex items-baseline gap-2 min-w-0">
+                <span className="text-sm sm:text-base font-bold text-white font-mono truncate">{value}</span>
                 {trend && (
-                    <span className={`text-[10px] font-bold ${up ? 'text-emerald-400' : 'text-rose-400'}`}>
+                    <span className={`text-[10px] font-semibold shrink-0 ${up ? 'text-emerald-400' : 'text-rose-400'}`}>
                         {trend}
                     </span>
                 )}
             </div>
-            {desc && <p className="text-[9px] text-slate-500 font-medium font-sans mt-0.5">{desc}</p>}
+            {desc && <p className="text-[10px] text-zinc-500 truncate">{desc}</p>}
         </div>
     );
 }
@@ -1081,7 +1081,11 @@ function TabButton({ label, active, onClick }: { label: string; active: boolean;
     return (
         <button
             onClick={onClick}
-            className={`pb-4 text-xs font-black uppercase tracking-widest border-b-2 transition-all relative outline-none shrink-0 ${active ? 'border-primary-orange text-white' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors outline-none ${
+                active
+                    ? 'bg-[#FF7A00]/10 border-[#FF7A00]/30 text-[#FF7A00]'
+                    : 'bg-[#0A0A0C] border-[#1A1A1D] text-zinc-400 hover:text-white'
+            }`}
         >
             {label}
         </button>

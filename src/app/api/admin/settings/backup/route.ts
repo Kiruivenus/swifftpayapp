@@ -2,37 +2,34 @@ import { NextRequest, NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import PlatformSettings from '@/models/PlatformSettings';
 import SecurityPolicy from '@/models/SecurityPolicy';
+import ConfigBackup from '@/models/ConfigBackup';
 import { validateAdmin } from '@/lib/adminAuth';
 import { PERMISSIONS } from '@/lib/rbac';
-import fs from 'fs';
-import path from 'path';
-
-const backupsDir = path.join(process.cwd(), 'backups');
 
 export async function GET(req: NextRequest) {
     const { error } = await validateAdmin(req, PERMISSIONS.PLATFORM_SETTINGS);
     if (error) return error;
 
     try {
-        if (!fs.existsSync(backupsDir)) {
-            fs.mkdirSync(backupsDir, { recursive: true });
-        }
+        await dbConnect();
+        const records = await ConfigBackup.find({})
+            .select('filename sizeBytes generatedBy status createdAt')
+            .sort({ createdAt: -1 })
+            .limit(30)
+            .lean();
 
-        const files = fs.readdirSync(backupsDir)
-            .filter(f => f.startsWith('backup_') && f.endsWith('.json'))
-            .map(f => {
-                const filePath = path.join(backupsDir, f);
-                const stat = fs.statSync(filePath);
-                return {
-                    filename: f,
-                    size: `${(stat.size / 1024).toFixed(2)} KB`,
-                    createdAt: stat.mtime.toISOString(),
-                    status: 'COMPLETED'
-                };
-            })
-            .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        const backups = records.map((b: any) => ({
+            id: b._id.toString(),
+            filename: b.filename,
+            file: b.filename,
+            size: `${((b.sizeBytes || 0) / 1024).toFixed(2)} KB`,
+            createdAt: b.createdAt,
+            time: b.createdAt,
+            generatedBy: b.generatedBy || 'System',
+            status: b.status || 'COMPLETED'
+        }));
 
-        return NextResponse.json({ success: true, backups: files });
+        return NextResponse.json({ success: true, backups });
     } catch (err: any) {
         return NextResponse.json({ success: false, message: err.message }, { status: 500 });
     }
@@ -49,25 +46,25 @@ export async function POST(req: NextRequest) {
             (SecurityPolicy as any).getSettings()
         ]);
 
-        const backupData = {
-            metadata: {
-                version: '1.0.0',
-                date: new Date().toISOString(),
-                generatedBy: admin.email || 'System'
-            },
-            settings: settings.toObject(),
-            securityPolicy: securityPolicy.toObject()
-        };
-
-        if (!fs.existsSync(backupsDir)) {
-            fs.mkdirSync(backupsDir, { recursive: true });
-        }
-
+        const settingsSnapshot = settings.toObject();
+        const securityPolicySnapshot = securityPolicy.toObject();
         const filename = `backup_${Date.now()}.json`;
-        const filePath = path.join(backupsDir, filename);
-        fs.writeFileSync(filePath, JSON.stringify(backupData, null, 2), 'utf-8');
+        const payload = JSON.stringify({ settings: settingsSnapshot, securityPolicy: securityPolicySnapshot });
 
-        return NextResponse.json({ success: true, message: `Backup point ${filename} compiled successfully.` });
+        await ConfigBackup.create({
+            filename,
+            sizeBytes: Buffer.byteLength(payload, 'utf8'),
+            generatedBy: admin.email || 'Admin',
+            status: 'COMPLETED',
+            settingsSnapshot,
+            securityPolicySnapshot
+        });
+
+        return NextResponse.json({
+            success: true,
+            filename,
+            message: `Backup snapshot ${filename} saved to database.`
+        });
     } catch (err: any) {
         return NextResponse.json({ success: false, message: err.message }, { status: 500 });
     }
@@ -85,22 +82,17 @@ export async function PUT(req: NextRequest) {
             return NextResponse.json({ success: false, message: 'Backup filename is required.' }, { status: 400 });
         }
 
-        const filePath = path.join(backupsDir, filename);
-        if (!fs.existsSync(filePath)) {
-            return NextResponse.json({ success: false, message: 'Backup file does not exist.' }, { status: 404 });
+        await dbConnect();
+        const backup = await ConfigBackup.findOne({ filename });
+        if (!backup) {
+            return NextResponse.json({ success: false, message: 'Backup snapshot not found in database.' }, { status: 404 });
         }
 
-        const fileContent = fs.readFileSync(filePath, 'utf-8');
-        const backupData = JSON.parse(fileContent);
-
-        await dbConnect();
-        
-        // Restore settings
-        if (backupData.settings) {
+        if (backup.settingsSnapshot) {
             const settings = await (PlatformSettings as any).getSettings();
-            Object.keys(backupData.settings).forEach(key => {
+            Object.keys(backup.settingsSnapshot).forEach(key => {
                 if (key !== '_id' && key !== '__v' && settings[key] !== undefined) {
-                    settings[key] = backupData.settings[key];
+                    settings[key] = backup.settingsSnapshot[key];
                 }
             });
             settings.updatedBy = admin.id;
@@ -108,12 +100,11 @@ export async function PUT(req: NextRequest) {
             await settings.save();
         }
 
-        // Restore SecurityPolicy
-        if (backupData.securityPolicy) {
+        if (backup.securityPolicySnapshot) {
             const securityPolicy = await (SecurityPolicy as any).getSettings();
-            Object.keys(backupData.securityPolicy).forEach(key => {
+            Object.keys(backup.securityPolicySnapshot).forEach(key => {
                 if (key !== '_id' && key !== '__v' && securityPolicy[key] !== undefined) {
-                    securityPolicy[key] = backupData.securityPolicy[key];
+                    securityPolicy[key] = backup.securityPolicySnapshot[key];
                 }
             });
             securityPolicy.updatedBy = admin.id;
@@ -121,7 +112,7 @@ export async function PUT(req: NextRequest) {
             await securityPolicy.save();
         }
 
-        return NextResponse.json({ success: true, message: 'Settings configuration restored successfully from backup point.' });
+        return NextResponse.json({ success: true, message: 'Settings restored from database snapshot.' });
     } catch (err: any) {
         return NextResponse.json({ success: false, message: err.message }, { status: 500 });
     }

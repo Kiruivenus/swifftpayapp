@@ -660,20 +660,20 @@ export default function SettingsPage() {
             </div>
 
             {/* Operational Tabs Navigation */}
-            <div className="flex border-b border-[#1A1A1D] overflow-x-auto gap-2 pb-3 custom-scrollbar">
+            <div className="flex flex-wrap border-b border-[#1A1A1D] gap-1.5 pb-3">
                 {[
-                    { id: 'general', label: 'General & Referrals', icon: <Sliders size={15} /> },
-                    { id: 'gateways', label: 'Payment Gateways', icon: <Globe2 size={15} /> },
-                    { id: 'crypto', label: 'USDT Address Pool', icon: <Coins size={15} /> },
-                    { id: 'security', label: 'Security Policies', icon: <Shield size={15} /> },
-                    { id: 'email', label: 'Email & Integrations', icon: <Mail size={15} /> },
-                    { id: 'apikeys', label: 'API Keys', icon: <Key size={15} /> },
-                    { id: 'backups', label: 'Backups', icon: <Database size={15} /> }
+                    { id: 'general', label: 'General & Referrals', icon: <Sliders size={14} /> },
+                    { id: 'gateways', label: 'Payment Gateways', icon: <Globe2 size={14} /> },
+                    { id: 'crypto', label: 'USDT Pool', icon: <Coins size={14} /> },
+                    { id: 'security', label: 'Security', icon: <Shield size={14} /> },
+                    { id: 'email', label: 'Email & API', icon: <Mail size={14} /> },
+                    { id: 'apikeys', label: 'API Keys', icon: <Key size={14} /> },
+                    { id: 'backups', label: 'Backups', icon: <Database size={14} /> }
                 ].map(t => (
                     <button
                         key={t.id}
                         onClick={() => setActiveTab(t.id as any)}
-                        className={`flex items-center gap-2 px-3.5 py-2 rounded-lg border font-medium text-xs transition-colors whitespace-nowrap outline-none ${
+                        className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border font-medium text-xs transition-colors whitespace-nowrap outline-none ${
                             activeTab === t.id 
                                 ? 'bg-[#FF7A00]/10 text-[#FF7A00] border-[#FF7A00]/30' 
                                 : 'bg-[#0A0A0C] border-[#1A1A1D] text-zinc-400 hover:text-white'
@@ -1658,55 +1658,66 @@ export default function SettingsPage() {
 
                 {/* 7. BACKUP & RESTORE TAB */}
                 {activeTab === 'backups' && (
-                    <div className="space-y-8 animate-in fade-in duration-300">
-                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl p-8 shadow-2xl space-y-6">
-                            <div className="flex items-center justify-between pb-4 border-b border-white/5">
-                                <h3 className="text-xs font-black uppercase text-white tracking-widest flex items-center gap-2">
-                                    <Database className="text-emerald-400" size={16} />
-                                    Primary Configuration Backups Desk
-                                </h3>
+                    <div className="space-y-6">
+                        <div className="space-y-4">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#1A1A1D]">
+                                <div>
+                                    <h3 className="text-sm font-semibold text-white flex items-center gap-2">
+                                        <Database className="text-emerald-400 shrink-0" size={16} />
+                                        Configuration Backups
+                                    </h3>
+                                    <p className="text-xs text-zinc-400 mt-0.5">
+                                        Snapshots of platform settings and security policies stored in MongoDB.
+                                    </p>
+                                </div>
                                 <button
                                     onClick={handleCreateBackup}
                                     disabled={saving}
-                                    className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-widest rounded-xl transition-all flex items-center gap-2"
+                                    className="w-full sm:w-auto px-4 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-semibold text-xs rounded-lg transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
                                 >
                                     {saving ? <Loader2 className="animate-spin" size={14} /> : <Plus size={14} />}
                                     Generate Restore Point
                                 </button>
                             </div>
 
-                            {/* Backups table */}
-                            <div className="border border-[#1F1F1F] rounded-lg overflow-hidden mt-6">
+                            {/* Desktop Backups Table */}
+                            <div className="hidden md:block border-t border-b border-[#1A1A1D] overflow-x-auto">
                                 <table className="w-full border-collapse text-left">
                                     <thead>
-                                        <tr className="bg-[#000000] border-b border-[#1F1F1F] text-[9px] font-black uppercase text-slate-500 tracking-wider">
-                                            <th className="p-4">Restore File ID</th>
-                                            <th className="p-4">Filesize</th>
-                                            <th className="p-4">Created At</th>
-                                            <th className="p-4">Restore Status</th>
-                                            <th className="p-4 text-right">Actions</th>
+                                        <tr className="border-b border-[#1A1A1D] text-[11px] font-semibold uppercase text-zinc-400 tracking-wider">
+                                            <th className="py-3 pr-4">Snapshot ID</th>
+                                            <th className="py-3 px-4">Size</th>
+                                            <th className="py-3 px-4">Created</th>
+                                            <th className="py-3 px-4">Status</th>
+                                            <th className="py-3 pl-4 text-right">Action</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-[#1F1F1F] text-xs">
+                                    <tbody className="divide-y divide-[#1A1A1D] text-xs">
                                         {backups.length === 0 ? (
                                             <tr>
-                                                <td colSpan={5} className="p-8 text-center text-slate-600 font-bold uppercase text-[9px]">No config restore points compiled</td>
+                                                <td colSpan={5} className="py-10 text-center text-zinc-500 text-xs">
+                                                    No restore points saved yet. Click &ldquo;Generate Restore Point&rdquo; to create one.
+                                                </td>
                                             </tr>
                                         ) : (
                                             backups.map((bk, i) => (
-                                                <tr key={i} className="hover:bg-white/[0.01]">
-                                                    <td className="p-4 font-bold text-slate-200 select-all font-mono">{bk.file}</td>
-                                                    <td className="p-4 font-mono text-slate-400">{bk.size}</td>
-                                                    <td className="p-4 font-mono text-slate-500">{new Date(bk.time).toLocaleString()}</td>
-                                                    <td className="p-4">
-                                                        <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full text-[8px] font-black uppercase tracking-wider">SECURE</span>
+                                                <tr key={bk.id || i} className="hover:bg-white/[0.02]">
+                                                    <td className="py-3 pr-4 font-medium text-zinc-200 select-all font-mono">{bk.filename || bk.file}</td>
+                                                    <td className="py-3 px-4 font-mono text-zinc-400">{bk.size}</td>
+                                                    <td className="py-3 px-4 font-mono text-zinc-400">
+                                                        {bk.createdAt || bk.time ? new Date(bk.createdAt || bk.time).toLocaleString() : 'N/A'}
                                                     </td>
-                                                    <td className="p-4 text-right">
+                                                    <td className="py-3 px-4">
+                                                        <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded text-[10px] font-semibold uppercase">
+                                                            {bk.status || 'COMPLETED'}
+                                                        </span>
+                                                    </td>
+                                                    <td className="py-3 pl-4 text-right">
                                                         <button 
-                                                            onClick={() => handleRestoreBackup(bk.file)}
-                                                            className="px-3 py-1.5 bg-[#000000] hover:bg-white/[0.02] border border-[#1F1F1F] hover:border-emerald-500/30 text-[9px] font-black uppercase text-emerald-400 tracking-widest rounded"
+                                                            onClick={() => handleRestoreBackup(bk.filename || bk.file)}
+                                                            className="px-3 py-1.5 bg-[#0A0A0C] hover:bg-white/[0.04] border border-[#1A1A1D] hover:border-emerald-500/30 text-xs font-medium text-emerald-400 rounded-lg transition-colors"
                                                         >
-                                                            Restore Point
+                                                            Restore
                                                         </button>
                                                     </td>
                                                 </tr>
@@ -1715,26 +1726,53 @@ export default function SettingsPage() {
                                     </tbody>
                                 </table>
                             </div>
+
+                            {/* Mobile Backups List */}
+                            <div className="block md:hidden divide-y divide-[#1A1A1D] border-t border-b border-[#1A1A1D]">
+                                {backups.length === 0 ? (
+                                    <p className="py-8 text-center text-zinc-500 text-xs">
+                                        No restore points saved yet.
+                                    </p>
+                                ) : (
+                                    backups.map((bk, i) => (
+                                        <div key={bk.id || i} className="py-3 flex items-center justify-between gap-3">
+                                            <div className="min-w-0">
+                                                <p className="text-xs font-mono font-medium text-zinc-200 truncate">{bk.filename || bk.file}</p>
+                                                <p className="text-[11px] text-zinc-500 font-mono mt-0.5">
+                                                    {bk.size} · {bk.createdAt || bk.time ? new Date(bk.createdAt || bk.time).toLocaleDateString() : 'N/A'}
+                                                </p>
+                                            </div>
+                                            <button 
+                                                onClick={() => handleRestoreBackup(bk.filename || bk.file)}
+                                                className="px-3 py-1.5 bg-[#0A0A0C] border border-[#1A1A1D] text-xs font-medium text-emerald-400 rounded-lg shrink-0"
+                                            >
+                                                Restore
+                                            </button>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
                         </div>
 
                         {/* Dangerous purges */}
-                        <div className="bg-rose-500/5 border border-rose-500/20 rounded-xl p-6 space-y-4 ring-1 ring-rose-500/10">
-                            <h4 className="text-rose-400 font-bold text-xs uppercase tracking-wider flex items-center gap-2">
-                                <LockKeyhole size={16} />
-                                Platform Danger Zone
+                        <div className="border-t border-rose-900/40 pt-5 space-y-2.5">
+                            <h4 className="text-rose-400 font-semibold text-xs uppercase tracking-wider flex items-center gap-1.5">
+                                <LockKeyhole size={14} />
+                                Danger Zone
                             </h4>
-                            <p className="text-slate-500 text-[11px] leading-relaxed font-medium">
-                                Warning: Executing Cache Purge immediately breaks active memory routes and logs out all dashboard accounts. Use only during emergencies.
+                            <p className="text-zinc-500 text-xs leading-relaxed">
+                                Refreshing platform caches clears cached settings and forces a fresh database reload.
                             </p>
                             <button
                                 onClick={() => {
-                                    if (confirm('Verify Cache purge action? This will flush RAM buffers.')) {
-                                        triggerAlert('success', 'Platform caches cleared.');
+                                    if (confirm('Reload settings from database?')) {
+                                        fetchData(false);
+                                        triggerAlert('success', 'Settings reloaded from database.');
                                     }
                                 }}
-                                className="px-5 py-3 border border-rose-500/30 text-rose-400 hover:bg-rose-600 hover:text-white text-[9px] font-black uppercase tracking-widest rounded-xl transition-all"
+                                className="px-4 py-2 border border-rose-500/30 text-rose-400 hover:bg-rose-600 hover:text-white text-xs font-semibold rounded-lg transition-colors"
                             >
-                                Purge RAM Buffers
+                                Reload Configuration
                             </button>
                         </div>
                     </div>
@@ -1841,7 +1879,7 @@ export default function SettingsPage() {
                             </div>
 
                             {/* Pool List Table */}
-                            <div className="border border-[#1F1F1F] rounded-lg overflow-hidden mt-6">
+                            <div className="border border-[#1F1F1F] rounded-lg overflow-x-auto mt-6">
                                 <table className="w-full border-collapse text-left">
                                     <thead>
                                         <tr className="bg-[#000000] border-b border-[#1F1F1F] text-[9px] font-black uppercase text-slate-500 tracking-wider">

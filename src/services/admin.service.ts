@@ -177,10 +177,17 @@ class AdminService {
         currency?: string;
         from?: string;
         to?: string;
+        disputesOnly?: boolean;
         page?: number;
         limit?: number
     }) {
-        const query = new URLSearchParams(params as any).toString();
+        const cleanParams: Record<string, string> = {};
+        Object.entries(params).forEach(([k, v]) => {
+            if (v !== undefined && v !== null && v !== '') {
+                cleanParams[k] = String(v);
+            }
+        });
+        const query = new URLSearchParams(cleanParams).toString();
         return this.fetchJson(`/api/admin/transactions?${query}`);
     }
 

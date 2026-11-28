@@ -16,6 +16,7 @@ export async function GET(req: NextRequest) {
     const currency = searchParams.get('currency');
     const from = searchParams.get('from');
     const to = searchParams.get('to');
+    const disputesOnly = searchParams.get('disputesOnly') === 'true';
     const page = parseInt(searchParams.get('page') || '1');
     const limit = parseInt(searchParams.get('limit') || '20');
     const skip = (page - 1) * limit;
@@ -24,6 +25,13 @@ export async function GET(req: NextRequest) {
         await dbConnect();
 
         const query: any = {};
+
+        if (disputesOnly && !status) {
+            query.$or = [
+                { isFlagged: true },
+                { status: { $in: ['HOLD', 'ESCALATED', 'REVERSED'] } }
+            ];
+        }
 
         // 1. Unified Search (q)
         if (q) {
@@ -40,7 +48,7 @@ export async function GET(req: NextRequest) {
             }, '_id');
             const userIds = users.map(u => u._id.toString());
 
-            query.$or = [
+            const searchOr: any[] = [
                 { userId: { $in: userIds } },
                 { mpesaReceiptNumber: searchRegex },
                 { toAddress: searchRegex },
@@ -49,7 +57,14 @@ export async function GET(req: NextRequest) {
 
             // If it's a valid MongoDB ID, search by ID too
             if (q.match(/^[0-9a-fA-F]{24}$/)) {
-                query.$or.push({ _id: q });
+                searchOr.push({ _id: q });
+            }
+
+            if (query.$or) {
+                query.$and = [{ $or: query.$or }, { $or: searchOr }];
+                delete query.$or;
+            } else {
+                query.$or = searchOr;
             }
         }
 
@@ -65,13 +80,16 @@ export async function GET(req: NextRequest) {
             if (to) query.createdAt.$lte = new Date(to);
         }
 
-        const [transactions, total] = await Promise.all([
+        const [transactions, total, holdsCount, reversedCount, flaggedCount] = await Promise.all([
             Transaction.find(query)
                 .populate('userId', 'username email fullName profilePhotoUrl phone')
                 .sort({ createdAt: -1 })
                 .skip(skip)
                 .limit(limit),
-            Transaction.countDocuments(query)
+            Transaction.countDocuments(query),
+            disputesOnly ? Transaction.countDocuments({ status: 'HOLD' }) : Promise.resolve(0),
+            disputesOnly ? Transaction.countDocuments({ status: 'REVERSED' }) : Promise.resolve(0),
+            disputesOnly ? Transaction.countDocuments({ isFlagged: true }) : Promise.resolve(0)
         ]);
 
         return NextResponse.json({
@@ -79,7 +97,8 @@ export async function GET(req: NextRequest) {
             total,
             page,
             limit,
-            pages: Math.ceil(total / limit)
+            pages: Math.ceil(total / limit),
+            ...(disputesOnly ? { summary: { holdsCount, reversedCount, flaggedCount } } : {})
         });
 
     } catch (err: any) {

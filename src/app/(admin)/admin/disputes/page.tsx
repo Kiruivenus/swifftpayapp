@@ -32,7 +32,7 @@ export default function AdminDisputesPage() {
     const [loading, setLoading] = useState(true);
     const [txLoading, setTxLoading] = useState(true);
     const [transactions, setTransactions] = useState<any[]>([]);
-    const [disputes, setDisputes] = useState<any[]>([]);
+    const [summary, setSummary] = useState({ holdsCount: 0, reversedCount: 0, flaggedCount: 0 });
     
     // Filters & Pagination
     const [search, setSearch] = useState('');
@@ -67,27 +67,23 @@ export default function AdminDisputesPage() {
         username: string;
     } | null>(null);
 
-    // Fetch the filterable transaction list
+    // Fetch real disputed/flagged transactions directly from MongoDB
     const fetchDisputesList = useCallback(async () => {
         try {
             setTxLoading(true);
-            // Fetch transactions (disputes are filtered client-side to ensure all flagged & held items show)
             const res = await adminService.getTransactions({
-                q: search,
+                q: search || undefined,
                 page: filters.page,
                 limit: filters.limit,
-                currency: filters.currency,
-                status: filters.status || undefined // If status is selected, let API filter it
+                currency: filters.currency || undefined,
+                status: filters.status || undefined,
+                disputesOnly: true
             });
             
-            const rawItems = res.items || [];
-            
-            // If status filter is empty, restrict results to disputed transactions (HOLD, ESCALATED, REVERSED, or isFlagged)
-            const filtered = !filters.status 
-                ? rawItems.filter((t: any) => t.isFlagged || ['HOLD', 'ESCALATED', 'REVERSED'].includes(t.status))
-                : rawItems;
-
-            setTransactions(filtered);
+            setTransactions(res.items || []);
+            if (res.summary) {
+                setSummary(res.summary);
+            }
         } catch (err) {
             console.error('Failed to load disputes ledger:', err);
         } finally {
@@ -197,165 +193,146 @@ export default function AdminDisputesPage() {
         }
     };
 
-    // Calculate executive KPIs
-    const holdsCount = transactions.filter(t => t.status === 'HOLD').length;
-    const reversedCount = transactions.filter(t => t.status === 'REVERSED').length;
-    const flaggedCount = transactions.filter(t => t.isFlagged).length;
+    // Real DB-backed KPIs
+    const { holdsCount, reversedCount, flaggedCount } = summary;
 
     return (
-        <div className="space-y-8 animate-in fade-in duration-500 text-slate-100 font-sans max-w-[1600px] mx-auto pb-20">
-            {/* Header section */}
-            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 border-b border-[#1F1F1F] pb-6">
+        <div className="space-y-5 text-zinc-100 font-sans pb-16">
+            {/* Compact Header */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1A1A1D] pb-4">
                 <div>
-                    <h2 className="text-3xl font-black text-white tracking-tight uppercase">Disputes & Fraud Operations</h2>
-                    <p className="text-slate-400 mt-1 text-xs font-semibold uppercase tracking-widest">Inspect disputed peer-to-peer transfers, review fraud logs, and resolve wallet holds.</p>
+                    <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Disputes & Holds</h2>
+                    <p className="text-zinc-400 mt-0.5 text-xs sm:text-sm">Inspect flagged transfers, review risk alerts, and resolve holds.</p>
                 </div>
-                <div>
-                    <button 
-                        onClick={fetchDisputesList}
-                        className="flex items-center gap-2 px-6 py-2.5 bg-[#FF6B00] hover:bg-[#E05E00] text-white font-black text-xs uppercase tracking-widest rounded-xl transition-all shadow-lg shadow-[#FF6B00]/20"
-                    >
-                        <RefreshCcw size={14} />
-                        Refresh Ledger
-                    </button>
-                </div>
+                <button 
+                    onClick={fetchDisputesList}
+                    className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3.5 py-2 bg-[#FF7A00] hover:bg-[#e56c00] text-white font-semibold text-xs rounded-lg transition-colors"
+                >
+                    <RefreshCcw size={14} />
+                    Refresh
+                </button>
             </div>
 
-            {/* KPI Ribbon */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div className="bg-[#0A0A0A] border border-[#1A233A] rounded-lg p-5">
-                    <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Active Funds Held</span>
-                    <h4 className="text-2xl font-black text-white mt-1">{holdsCount} Transactions</h4>
-                    <p className="text-[10px] text-slate-400 mt-1">Pending administrative dispute review</p>
+            {/* Compact KPI Strip */}
+            <div className="grid grid-cols-3 gap-2.5">
+                <div className="bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg px-3 py-2.5">
+                    <span className="text-[11px] font-medium text-zinc-400 block truncate">Held Funds</span>
+                    <p className="text-lg font-bold font-mono text-white mt-0.5">{holdsCount}</p>
                 </div>
-                <div className="bg-[#0A0A0A] border border-[#1A233A] rounded-lg p-5">
-                    <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Total Resolved (Reversed)</span>
-                    <h4 className="text-2xl font-black text-rose-400 mt-1">{reversedCount} Transactions</h4>
-                    <p className="text-[10px] text-slate-400 mt-1">Refunded to original senders</p>
+                <div className="bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg px-3 py-2.5">
+                    <span className="text-[11px] font-medium text-zinc-400 block truncate">Reversed</span>
+                    <p className="text-lg font-bold font-mono text-rose-400 mt-0.5">{reversedCount}</p>
                 </div>
-                <div className="bg-[#0A0A0A] border border-[#1A233A] rounded-lg p-5">
-                    <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Flagged Risk Alerts</span>
-                    <h4 className="text-2xl font-black text-amber-400 mt-1">{flaggedCount} Cases</h4>
-                    <p className="text-[10px] text-slate-400 mt-1">Auto-flagged or user-reported disputes</p>
+                <div className="bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg px-3 py-2.5">
+                    <span className="text-[11px] font-medium text-zinc-400 block truncate">Flagged</span>
+                    <p className="text-lg font-bold font-mono text-amber-400 mt-0.5">{flaggedCount}</p>
                 </div>
             </div>
 
             {/* Split Screen Layout: Disputes Ledger + Intelligence Panel */}
-            <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
                 
-                {/* Ledger Panel (Left 2 Columns) */}
-                <div className="xl:col-span-2 bg-[#0A0A0A]/80 border border-[#1F1F1F] rounded-xl overflow-hidden shadow-2xl flex flex-col min-h-[600px]">
-                    <div className="p-6 border-b border-[#1F1F1F] flex flex-col gap-4 bg-gradient-to-r from-white/[0.005] to-transparent">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <h3 className="text-base font-bold text-white uppercase tracking-wider">Disputed Transactions Ledger</h3>
-                            <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">
-                                Loaded: {transactions.length} entries
-                            </span>
+                {/* Ledger Panel (Left 2 Columns, flat on canvas) */}
+                <div className="xl:col-span-2 flex flex-col space-y-3">
+                    {/* Search & Filters */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div className="relative">
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={14} />
+                            <input 
+                                type="text"
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                                placeholder="Search TxID or user..."
+                                className="w-full pl-9 pr-3 py-2 bg-[#0A0A0C] border border-[#1A1A1D] rounded-lg text-xs text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-[#FF7A00]"
+                            />
                         </div>
+                        
+                        <select 
+                            value={filters.status}
+                            onChange={(e) => setFilters(prev => ({ ...prev, status: e.target.value, page: 1 }))}
+                            className="bg-[#0A0A0C] border border-[#1A1A1D] text-zinc-200 rounded-lg px-3 py-2 text-xs font-medium outline-none focus:border-[#FF7A00] cursor-pointer"
+                        >
+                            <option value="">Disputes Queue (All)</option>
+                            <option value="HOLD">Held</option>
+                            <option value="ESCALATED">Escalated</option>
+                            <option value="REVERSED">Reversed</option>
+                            <option value="SUCCESS">Success (Released)</option>
+                        </select>
 
-                        {/* Search & Filters */}
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                            <div className="relative">
-                                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" size={14} />
-                                <input 
-                                    type="text"
-                                    value={search}
-                                    onChange={(e) => setSearch(e.target.value)}
-                                    placeholder="Search by TxID or User..."
-                                    className="w-full pl-9 pr-4 py-2.5 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-[#FF6B00]"
-                                />
-                            </div>
-                            
-                            <select 
-                                value={filters.status}
-                                onChange={(e) => setFilters(prev => ({ ...prev, status: e.target.value, page: 1 }))}
-                                className="bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider outline-none focus:border-[#FF6B00] cursor-pointer"
-                            >
-                                <option value="">Disputes Queue (All)</option>
-                                <option value="HOLD">Held</option>
-                                <option value="ESCALATED">Escalated</option>
-                                <option value="REVERSED">Reversed</option>
-                                <option value="SUCCESS">Success (Released)</option>
-                            </select>
-
-                            <select 
-                                value={filters.currency}
-                                onChange={(e) => setFilters(prev => ({ ...prev, currency: e.target.value, page: 1 }))}
-                                className="bg-[#000000] border border-[#1F1F1F] text-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider outline-none focus:border-[#FF6B00] cursor-pointer"
-                            >
-                                <option value="">All Currencies</option>
-                                <option value="KES">KES</option>
-                                <option value="USDT">USDT</option>
-                            </select>
-                        </div>
+                        <select 
+                            value={filters.currency}
+                            onChange={(e) => setFilters(prev => ({ ...prev, currency: e.target.value, page: 1 }))}
+                            className="bg-[#0A0A0C] border border-[#1A1A1D] text-zinc-200 rounded-lg px-3 py-2 text-xs font-medium outline-none focus:border-[#FF7A00] cursor-pointer"
+                        >
+                            <option value="">All Currencies</option>
+                            <option value="KES">KES</option>
+                            <option value="USDT">USDT</option>
+                        </select>
                     </div>
 
-                    <div className="overflow-x-auto flex-1">
+                    {/* Desktop Table */}
+                    <div className="hidden md:block overflow-x-auto border-t border-b border-[#1A1A1D]">
                         <table className="w-full text-left">
                             <thead>
-                                <tr className="bg-white/[0.01] text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-[#1F1F1F]">
-                                    <th className="px-6 py-4">Transaction Details</th>
-                                    <th className="px-6 py-4">Sender / Recipient</th>
-                                    <th className="px-6 py-4">Disputed Amount</th>
-                                    <th className="px-6 py-4">Dispute Reason</th>
-                                    <th className="px-6 py-4">Status</th>
-                                    <th className="px-6 py-4"></th>
+                                <tr className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider border-b border-[#1A1A1D]">
+                                    <th className="py-3 pr-4">Tx ID</th>
+                                    <th className="py-3 px-4">Parties</th>
+                                    <th className="py-3 px-4">Amount</th>
+                                    <th className="py-3 px-4">Reason</th>
+                                    <th className="py-3 px-4">Status</th>
+                                    <th className="py-3 pl-4 text-right">Action</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-[#1F1F1F]">
+                            <tbody className="divide-y divide-[#1A1A1D]">
                                 {txLoading ? (
                                     <tr>
-                                        <td colSpan={6} className="py-28 text-center">
-                                            <Loader2 className="animate-spin text-[#FF6B00] mx-auto" size={32} />
+                                        <td colSpan={6} className="py-16 text-center">
+                                            <Loader2 className="animate-spin text-[#FF7A00] mx-auto" size={24} />
                                         </td>
                                     </tr>
                                 ) : transactions.length === 0 ? (
                                     <tr>
-                                        <td colSpan={6} className="py-28 text-center text-slate-500 text-xs font-black uppercase tracking-widest">
-                                            No dispute records matched selection
+                                        <td colSpan={6} className="py-16 text-center text-zinc-500 text-xs">
+                                            No disputed or flagged transactions found.
                                         </td>
                                     </tr>
                                 ) : transactions.map(tx => {
                                     const senderName = tx.userId?.username || 'Unknown';
-                                    const receiverName = tx.recipientUsername || tx.recipientId || 'Unknown';
+                                    const receiverName = tx.recipientUsername || tx.recipientId || 'N/A';
                                     
                                     return (
-                                        <tr key={tx._id} className={`hover:bg-white/[0.01] transition-all duration-300 ${selectedTx?._id === tx._id ? 'bg-[#FF6B00]/[0.03]' : ''}`}>
-                                            <td className="px-6 py-4">
-                                                <div>
-                                                    <p className="text-xs font-bold text-white font-mono">{tx._id.slice(-10)}</p>
-                                                    <p className="text-[9px] text-slate-500 font-bold mt-1 font-mono">{new Date(tx.createdAt).toLocaleDateString()}</p>
-                                                </div>
+                                        <tr key={tx._id} className={`hover:bg-white/[0.02] transition-colors ${selectedTx?._id === tx._id ? 'bg-[#FF7A00]/[0.05]' : ''}`}>
+                                            <td className="py-3 pr-4">
+                                                <p className="text-xs font-semibold text-white font-mono">{tx._id.slice(-10)}</p>
+                                                <p className="text-[11px] text-zinc-500 font-mono">{new Date(tx.createdAt).toLocaleDateString()}</p>
                                             </td>
-                                            <td className="px-6 py-4">
-                                                <div className="text-xs font-bold text-slate-300">
-                                                    <span className="text-white">{senderName}</span>
-                                                    <p className="text-[9px] text-slate-500 mt-0.5">Recipient: {receiverName}</p>
-                                                </div>
+                                            <td className="py-3 px-4">
+                                                <p className="text-xs font-medium text-white">{senderName}</p>
+                                                <p className="text-[11px] text-zinc-500">To: {receiverName}</p>
                                             </td>
-                                            <td className="px-6 py-4 font-mono text-xs font-bold text-white">
-                                                {tx.currency} {tx.amount.toLocaleString()}
+                                            <td className="py-3 px-4 font-mono text-xs font-semibold text-white whitespace-nowrap">
+                                                {tx.currency} {tx.amount?.toLocaleString()}
                                             </td>
-                                            <td className="px-6 py-4 max-w-[200px] truncate text-xs text-slate-400">
+                                            <td className="py-3 px-4 max-w-[180px] truncate text-xs text-zinc-400">
                                                 {tx.flagReason || tx.description || 'N/A'}
                                             </td>
-                                            <td className="px-6 py-4">
-                                                <span className={`inline-flex px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest border
+                                            <td className="py-3 px-4">
+                                                <span className={`inline-flex px-2 py-0.5 rounded text-[10px] font-semibold uppercase border
                                                     ${tx.status === 'SUCCESS' ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' :
                                                       tx.status === 'HOLD' ? 'text-rose-400 bg-rose-500/10 border-rose-500/20' :
                                                       tx.status === 'ESCALATED' ? 'text-purple-400 bg-purple-500/10 border-purple-500/20' :
                                                       tx.status === 'REVERSED' ? 'text-blue-400 bg-blue-500/10 border-blue-500/20' :
-                                                      'text-slate-400 bg-slate-500/10 border-slate-500/20'}
+                                                      'text-zinc-400 bg-zinc-500/10 border-zinc-500/20'}
                                                 `}>
                                                     {tx.status}
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-4 text-right">
+                                            <td className="py-3 pl-4 text-right">
                                                 <button 
                                                     onClick={() => handleSelectDispute(tx)}
-                                                    className="px-3 py-1 bg-[#0A0A0A] hover:bg-white/[0.04] text-slate-400 hover:text-white border border-[#1F1F1F] text-[9px] font-black uppercase tracking-widest rounded-lg transition-all flex items-center gap-1.5"
+                                                    className="px-3 py-1.5 bg-[#0A0A0C] hover:bg-white/[0.04] text-zinc-200 hover:text-white border border-[#1A1A1D] text-xs font-medium rounded-lg transition-colors inline-flex items-center gap-1"
                                                 >
-                                                    <Eye size={10} />
+                                                    <Eye size={12} />
                                                     Inspect
                                                 </button>
                                             </td>
@@ -364,6 +341,51 @@ export default function AdminDisputesPage() {
                                 })}
                             </tbody>
                         </table>
+                    </div>
+
+                    {/* Mobile Flat List (No horizontal cutoff!) */}
+                    <div className="block md:hidden divide-y divide-[#1A1A1D] border-t border-b border-[#1A1A1D]">
+                        {txLoading ? (
+                            <div className="py-12 text-center">
+                                <Loader2 className="animate-spin text-[#FF7A00] mx-auto" size={24} />
+                            </div>
+                        ) : transactions.length === 0 ? (
+                            <div className="py-12 text-center text-zinc-500 text-xs">
+                                No disputed or flagged transactions found.
+                            </div>
+                        ) : transactions.map(tx => {
+                            const senderName = tx.userId?.username || 'Unknown';
+                            const receiverName = tx.recipientUsername || tx.recipientId || 'N/A';
+                            return (
+                                <div key={tx._id} className={`py-3.5 space-y-2 ${selectedTx?._id === tx._id ? 'bg-[#FF7A00]/[0.04]' : ''}`}>
+                                    <div className="flex items-center justify-between gap-2">
+                                        <span className="text-xs font-mono font-semibold text-white">{tx._id.slice(-10)}</span>
+                                        <span className={`px-2 py-0.5 rounded text-[10px] font-semibold uppercase border
+                                            ${tx.status === 'SUCCESS' ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' :
+                                              tx.status === 'HOLD' ? 'text-rose-400 bg-rose-500/10 border-rose-500/20' :
+                                              tx.status === 'ESCALATED' ? 'text-purple-400 bg-purple-500/10 border-purple-500/20' :
+                                              tx.status === 'REVERSED' ? 'text-blue-400 bg-blue-500/10 border-blue-500/20' :
+                                              'text-zinc-400 bg-zinc-500/10 border-zinc-500/20'}
+                                        `}>
+                                            {tx.status}
+                                        </span>
+                                    </div>
+                                    <div className="flex items-center justify-between gap-2 text-xs">
+                                        <span className="text-zinc-300 truncate">{senderName} → {receiverName}</span>
+                                        <span className="font-mono font-semibold text-white shrink-0">{tx.currency} {tx.amount?.toLocaleString()}</span>
+                                    </div>
+                                    <div className="flex items-center justify-between gap-2">
+                                        <span className="text-[11px] text-zinc-500 truncate">{tx.flagReason || tx.description || new Date(tx.createdAt).toLocaleDateString()}</span>
+                                        <button
+                                            onClick={() => handleSelectDispute(tx)}
+                                            className="px-3 py-1 bg-[#FF7A00] text-white text-xs font-medium rounded-lg shrink-0"
+                                        >
+                                            Inspect
+                                        </button>
+                                    </div>
+                                </div>
+                            );
+                        })}
                     </div>
                 </div>
 
