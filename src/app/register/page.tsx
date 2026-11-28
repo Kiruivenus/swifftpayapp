@@ -227,8 +227,8 @@ export default function RegisterPage() {
             {/* 60 / 40 Split Body Below Fixed Header */}
             <div className="pt-16 flex-1 flex flex-col lg:flex-row lg:h-[calc(100vh-4rem)] lg:overflow-hidden">
 
-                {/* Left Brand Panel: 60% width on desktop, scrolls independently */}
-                <aside className="hidden lg:flex lg:w-[60%] lg:h-full lg:overflow-y-auto custom-scrollbar bg-[#050505] p-12 xl:p-20 flex-col justify-between gap-12 border-r border-[#1A1A1A] relative shrink-0">
+                {/* Left Brand Panel: 60% width on desktop, fixed (non-scrollable) */}
+                <aside className="hidden lg:flex lg:w-[60%] lg:h-full lg:overflow-hidden bg-[#050505] p-12 xl:p-20 flex-col justify-between gap-12 border-r border-[#1A1A1A] relative shrink-0">
                     <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-[#FF6B00]/10 blur-3xl rounded-full pointer-events-none" />
                     <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#FF6B00]/5 blur-3xl rounded-full pointer-events-none" />
 
