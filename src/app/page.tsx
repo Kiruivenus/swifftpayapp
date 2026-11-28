@@ -18,7 +18,12 @@ import {
   Lock,
   Check,
   Star,
-  ChevronRight
+  ChevronRight,
+  ChevronDown,
+  Gift,
+  HelpCircle,
+  Wallet,
+  Smartphone
 } from 'lucide-react';
 
 export default function LandingPage() {
@@ -481,6 +486,204 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Supported Currencies & Payment Rails Section */}
+      <section className="py-20 sm:py-28 px-4 sm:px-6 bg-[#000000] border-t border-[#1F1F1F]/50 overflow-hidden relative">
+        <div className="max-w-7xl mx-auto space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3 text-left">
+              <h2 className="text-xs uppercase tracking-widest font-black text-[#FF6B00]">Borderless Liquidity</h2>
+              <p className="text-3xl sm:text-4xl font-black tracking-tight text-white">Multi-currency wallets & instant rails.</p>
+              <p className="text-slate-400 text-sm sm:text-base max-w-xl">
+                Hold local African currencies alongside digital dollars and move value seamlessly across mobile money and blockchain rails.
+              </p>
+            </div>
+            <Link
+              href="/register"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#FF7A00] hover:text-orange-400 transition-colors shrink-0"
+            >
+              Open a free wallet <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            {[
+              { code: 'KES', name: 'Kenyan Shilling', badge: '🇰🇪', rail: 'M-Pesa STK' },
+              { code: 'USDT', name: 'Tether USD', badge: '₮', rail: 'TRC20 Instant' },
+              { code: 'USD', name: 'US Dollar', badge: '🇺🇸', rail: 'Global Wire' },
+              { code: 'UGX', name: 'Uganda Shilling', badge: '🇺🇬', rail: 'Mobile Money' },
+              { code: 'TZS', name: 'Tanzania Shilling', badge: '🇹🇿', rail: 'Mobile Money' },
+              { code: 'NGN', name: 'Nigerian Naira', badge: '🇳🇬', rail: 'Bank Transfer' },
+            ].map((item) => (
+              <div
+                key={item.code}
+                className="p-5 bg-[#0A0A0A] border border-[#1F1F1F] hover:border-[#FF6B00]/35 rounded-2xl transition-all text-left space-y-3 group"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="w-10 h-10 rounded-xl bg-[#141416] border border-[#222222] flex items-center justify-center text-lg font-black text-[#FF7A00]">
+                    {item.badge}
+                  </span>
+                  <span className="text-[10px] font-mono font-bold text-neutral-500 uppercase">{item.code}</span>
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-white leading-tight">{item.name}</p>
+                  <p className="text-[11px] text-[#FF7A00] font-semibold mt-1">{item.rail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Transparent Comparison Section */}
+      <section className="py-20 sm:py-28 px-4 sm:px-6 bg-[#000000] border-t border-[#1F1F1F]/50 overflow-hidden relative">
+        <div className="max-w-5xl mx-auto space-y-12">
+          <div className="text-center space-y-3">
+            <h2 className="text-xs uppercase tracking-widest font-black text-[#FF6B00]">Why Switch to SwiftPay</h2>
+            <p className="text-3xl sm:text-4xl font-black tracking-tight text-white">Built for speed, priced for transparency.</p>
+            <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">
+              See how SwiftPay compares against traditional banks and legacy remittance services.
+            </p>
+          </div>
+
+          <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl overflow-hidden">
+            <div className="grid grid-cols-3 px-5 sm:px-8 py-4 border-b border-[#1F1F1F] text-[11px] font-black uppercase tracking-widest text-neutral-500">
+              <span>Feature</span>
+              <span className="text-[#FF7A00]">SwiftPay</span>
+              <span>Traditional Banks</span>
+            </div>
+            {[
+              { label: 'Settlement Speed', swift: 'Instant (< 10 sec)', bank: '2–5 business days' },
+              { label: 'Internal Transfers', swift: '0% Free', bank: 'Up to 3.5% fee' },
+              { label: 'FX Conversion Rates', swift: 'Live Mid-Market', bank: '4%–7% hidden markup' },
+              { label: 'M-Pesa Deposits', swift: 'Instant STK Push', bank: 'Manual / Delayed' },
+              { label: 'Monthly Account Fee', swift: '$0 Forever', bank: '$5–$25 / month' },
+              { label: 'Availability', swift: '24/7 including weekends', bank: 'Business hours only' },
+            ].map((row, idx) => (
+              <div
+                key={row.label}
+                className={`grid grid-cols-3 px-5 sm:px-8 py-4 text-xs sm:text-sm items-center ${
+                  idx !== 0 ? 'border-t border-[#1A1A1A]' : ''
+                }`}
+              >
+                <span className="font-semibold text-neutral-300">{row.label}</span>
+                <span className="font-bold text-white flex items-center gap-2">
+                  <CheckCircle2 size={15} className="text-[#FF7A00] shrink-0 hidden sm:inline" />
+                  {row.swift}
+                </span>
+                <span className="text-neutral-500">{row.bank}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Invite & Earn Referral Highlight Section */}
+      <section className="py-20 sm:py-28 px-4 sm:px-6 bg-[#000000] border-t border-[#1F1F1F]/50 overflow-hidden relative">
+        <div className="max-w-6xl mx-auto bg-gradient-to-br from-[#0F0F11] via-[#0A0A0A] to-[#140B04] border border-[#FF6B00]/25 rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+          <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#FF6B00]/15 blur-3xl rounded-full pointer-events-none" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+            <div className="lg:col-span-7 space-y-5 text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF6B00]/15 border border-[#FF6B00]/30 text-[#FF7A00] text-[11px] font-bold uppercase tracking-wider">
+                <Gift size={13} />
+                <span>Invite & Earn Program</span>
+              </div>
+              <h3 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+                Share SwiftPay and earn instant cash rewards.
+              </h3>
+              <p className="text-neutral-400 text-sm sm:text-base leading-relaxed max-w-xl">
+                Every friend who signs up with your referral code and completes their first qualifying transaction unlocks an automatic reward credited straight to your wallet.
+              </p>
+              <div className="pt-2 flex flex-wrap gap-3">
+                <Link
+                  href="/register"
+                  className="px-6 py-3.5 bg-gradient-to-r from-[#FF6B00] to-[#FF8500] hover:brightness-110 text-white font-bold text-sm rounded-xl inline-flex items-center gap-2 shadow-lg shadow-[#FF6B00]/20 transition-all"
+                >
+                  Get Your Referral Code <ArrowRight size={16} />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 space-y-3 text-left">
+              {[
+                { step: '01', title: 'Share your invite code', desc: 'Copy your unique code or invite link from the SwiftPay app.' },
+                { step: '02', title: 'Friend registers & transacts', desc: 'They verify their email and complete a qualifying deposit or transfer.' },
+                { step: '03', title: 'Reward credited automatically', desc: 'Your bonus lands directly in your default KES or USDT balance.' },
+              ].map((s) => (
+                <div key={s.step} className="flex items-start gap-4 p-4 rounded-2xl bg-[#000000]/80 border border-[#1F1F1F]">
+                  <span className="text-xs font-mono font-black text-[#FF7A00] bg-[#FF6B00]/10 border border-[#FF6B00]/25 px-2.5 py-1 rounded-lg shrink-0">
+                    {s.step}
+                  </span>
+                  <div>
+                    <p className="text-sm font-bold text-white">{s.title}</p>
+                    <p className="text-xs text-neutral-400 mt-0.5 leading-relaxed">{s.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Frequently Asked Questions Section */}
+      <section id="faq" className="py-20 sm:py-28 px-4 sm:px-6 bg-[#000000] border-t border-[#1F1F1F]/50 overflow-hidden relative">
+        <div className="max-w-4xl mx-auto space-y-12">
+          <div className="text-center space-y-3">
+            <h2 className="text-xs uppercase tracking-widest font-black text-[#FF6B00]">Got Questions?</h2>
+            <p className="text-3xl sm:text-4xl font-black tracking-tight text-white">Frequently asked questions</p>
+            <p className="text-slate-400 text-sm sm:text-base max-w-lg mx-auto">
+              Everything you need to know about funding, converting, security, and getting started with SwiftPay.
+            </p>
+          </div>
+
+          <div className="space-y-3 text-left">
+            {[
+              {
+                q: 'How fast are M-Pesa deposits and withdrawals?',
+                a: 'M-Pesa deposits via STK Push reflect in your SwiftPay KES wallet within seconds. Withdrawals to your registered M-Pesa number are processed automatically in 1–3 minutes, 24/7.'
+              },
+              {
+                q: 'How does KES to USDT conversion work?',
+                a: 'Open the Convert desk in the SwiftPay app, enter your amount, preview the live exchange rate with zero hidden fees, and confirm. Your converted balance is settled instantly.'
+              },
+              {
+                q: 'How is my account and balance protected?',
+                a: 'Every SwiftPay account is protected by 256-bit encryption, email two-factor authentication (2FA), a 4-digit Transaction PIN, biometric unlock, and real-time device session monitoring.'
+              },
+              {
+                q: 'How do I earn rewards with the Invite & Earn program?',
+                a: 'Share your personal referral code or invite link from the app. Once your invited friend registers, verifies their email, and completes the qualifying activity, your reward is credited automatically.'
+              },
+              {
+                q: 'Are there any monthly maintenance fees?',
+                a: 'No. Opening and holding KES and USDT wallets on SwiftPay is 100% free with zero monthly maintenance charges.'
+              },
+              {
+                q: 'What do I need to complete KYC verification?',
+                a: 'Just a valid government-issued ID (National ID or Passport) and a quick profile check inside the SwiftPay app. Verification unlocks higher transaction limits and full withdrawal access.'
+              },
+            ].map((item) => (
+              <details
+                key={item.q}
+                className="group bg-[#0A0A0A] border border-[#1F1F1F] open:border-[#FF6B00]/35 rounded-2xl transition-colors"
+              >
+                <summary className="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none select-none">
+                  <span className="text-sm sm:text-base font-bold text-white group-open:text-[#FF7A00] transition-colors">
+                    {item.q}
+                  </span>
+                  <ChevronDown
+                    size={18}
+                    className="text-neutral-500 group-open:rotate-180 group-open:text-[#FF7A00] transition-transform shrink-0"
+                  />
+                </summary>
+                <div className="px-6 pb-5 text-xs sm:text-sm text-neutral-400 leading-relaxed border-t border-[#1A1A1A] pt-4">
+                  {item.a}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Download App Section (Overflow clipped) */}
       <section id="download" className="py-24 sm:py-32 px-4 sm:px-6 overflow-hidden relative">
         <div className="max-w-5xl mx-auto bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-12">
@@ -526,6 +729,33 @@ export default function LandingPage() {
             </div>
           </div>
 
+        </div>
+      </section>
+
+      {/* Final High-Impact CTA Banner */}
+      <section className="py-16 sm:py-24 px-4 sm:px-6 bg-[#000000] overflow-hidden relative">
+        <div className="max-w-5xl mx-auto text-center bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-10 sm:p-16 relative overflow-hidden space-y-6">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,107,0,0.12)_0%,transparent_65%)] pointer-events-none" />
+          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight relative z-10">
+            Ready to move money <span className="text-[#FF6B00]">without borders</span>?
+          </h2>
+          <p className="text-neutral-400 text-sm sm:text-base max-w-xl mx-auto relative z-10">
+            Join thousands of freelancers, businesses, and everyday users moving KES and USDT effortlessly on SwiftPay.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 relative z-10">
+            <Link
+              href="/register"
+              className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-[#FF6B00] to-[#FF8500] hover:brightness-110 text-white font-bold text-sm rounded-xl inline-flex items-center justify-center gap-2 shadow-lg shadow-[#FF6B00]/25 transition-all"
+            >
+              Create Free Account <ArrowRight size={18} />
+            </Link>
+            <Link
+              href="/login"
+              className="w-full sm:w-auto px-8 py-4 bg-[#111113] hover:bg-[#1A1A1D] border border-[#262626] text-white font-bold text-sm rounded-xl inline-flex items-center justify-center transition-colors"
+            >
+              Sign In
+            </Link>
+          </div>
         </div>
       </section>
 
