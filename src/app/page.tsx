@@ -410,38 +410,31 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Trust & Security Section (Overflow clipped) */}
-      <section id="security" className="py-24 sm:py-32 px-4 sm:px-6 overflow-hidden relative">
-        <div className="max-w-6xl mx-auto">
-          {/* Opaque container card to prevent GPU alpha blending artifacts */}
-          <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden flex flex-col lg:flex-row items-center gap-12">
-            
-            {/* Ambient Radial Glow */}
-            <div className="absolute top-0 right-0 w-80 h-80 bg-[radial-gradient(circle_at_center,rgba(255,107,0,0.05)_0%,transparent_70%)] pointer-events-none rounded-full" />
-            
-            <div className="flex-1 space-y-6">
-              <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight">
+      {/* Trust & Security Section (Cardless, Responsive) */}
+      <section id="security" className="py-20 sm:py-28 px-4 sm:px-6 bg-[#000000] border-t border-[#1F1F1F]/50 overflow-hidden relative">
+        <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12 relative">
+            <div className="flex-1 space-y-6 text-left">
+              <h2 className="text-xs uppercase tracking-widest font-black text-[#FF6B00]">Enterprise Security</h2>
+              <h3 className="text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">
                 Bank-level infrastructure, customized for African fintech.
               </h3>
-              <p className="text-slate-400 text-sm sm:text-base">
+              <p className="text-slate-400 text-sm sm:text-base max-w-xl leading-relaxed">
                 We leverage enterprise security systems to protect your balances. All operations are backed by dynamic fraud detection triggers and biometric barriers.
               </p>
 
-              <div className="grid grid-cols-2 gap-4 text-xs font-semibold text-slate-300">
-                <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-[#FF6B00]" /> 256-bit Encryption</span>
-                <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-[#FF6B00]" /> Multi-Factor Auth</span>
-                <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-[#FF6B00]" /> Biometric Protection</span>
-                <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-[#FF6B00]" /> Fraud Monitoring</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm font-semibold text-slate-300 pt-2">
+                <span className="flex items-center gap-2.5"><CheckCircle2 size={16} className="text-[#FF6B00] shrink-0" /> 256-bit Encryption</span>
+                <span className="flex items-center gap-2.5"><CheckCircle2 size={16} className="text-[#FF6B00] shrink-0" /> Multi-Factor Auth</span>
+                <span className="flex items-center gap-2.5"><CheckCircle2 size={16} className="text-[#FF6B00] shrink-0" /> Biometric Protection</span>
+                <span className="flex items-center gap-2.5"><CheckCircle2 size={16} className="text-[#FF6B00] shrink-0" /> Fraud Monitoring</span>
               </div>
             </div>
 
             {/* Shield Graphic */}
-            <div className="w-48 h-48 bg-[#000000] rounded-2xl border border-[#1F1F1F] flex items-center justify-center shadow-inner shrink-0 relative group">
-              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-[#FF6B00]/5 to-transparent rounded-2xl pointer-events-none" />
+            <div className="w-44 h-44 sm:w-48 sm:h-48 bg-[#0A0A0A] rounded-3xl border border-[#1F1F1F] flex items-center justify-center shrink-0 relative group">
+              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-[#FF6B00]/5 to-transparent rounded-3xl pointer-events-none" />
               <ShieldCheck size={72} className="text-[#FF6B00] group-hover:scale-105 transition-transform" />
             </div>
-
-          </div>
         </div>
       </section>
 
@@ -671,27 +664,27 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Download App Section (Overflow clipped) */}
-      <section id="download" className="py-24 sm:py-32 px-4 sm:px-6 overflow-hidden relative">
-        <div className="max-w-5xl mx-auto bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-12">
+      {/* Download App Section (Cardless, Responsive) */}
+      <section id="download" className="py-20 sm:py-28 px-4 sm:px-6 bg-[#000000] border-t border-[#1F1F1F]/50 overflow-hidden relative">
+        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
           
           <div className="space-y-6 flex-1 text-center md:text-left">
             <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
               Take your finances anywhere.
             </h2>
-            <p className="text-slate-400 text-sm sm:text-base max-w-md">
+            <p className="text-slate-400 text-sm sm:text-base max-w-md mx-auto md:mx-0">
               Download SwiftPay on iOS and Android. Open a global multi-currency account in less than two minutes.
             </p>
             
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
-              <button className="flex items-center gap-3 px-6 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl hover:border-[#262626] transition-all select-none">
+              <button className="flex items-center gap-3 px-6 py-3 bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl hover:border-[#FF6B00]/40 transition-all select-none cursor-pointer">
                 <Play size={20} className="text-[#FF6B00]" fill="currentColor" />
                 <div className="text-left">
                   <p className="text-[8px] uppercase font-black text-slate-500 leading-none mb-1">Get it on</p>
                   <p className="text-xs font-bold text-white leading-none">Google Play</p>
                 </div>
               </button>
-              <button className="flex items-center gap-3 px-6 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl hover:border-[#262626] transition-all select-none">
+              <button className="flex items-center gap-3 px-6 py-3 bg-[#0A0A0A] border border-[#1F1F1F] rounded-xl hover:border-[#FF6B00]/40 transition-all select-none cursor-pointer">
                 <Apple size={20} className="text-white" fill="currentColor" />
                 <div className="text-left">
                   <p className="text-[8px] uppercase font-black text-slate-500 leading-none mb-1">Download on the</p>
@@ -719,17 +712,16 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Final High-Impact CTA Banner */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 bg-[#000000] overflow-hidden relative">
-        <div className="max-w-5xl mx-auto text-center bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl p-10 sm:p-16 relative overflow-hidden space-y-6">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,107,0,0.12)_0%,transparent_65%)] pointer-events-none" />
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight relative z-10">
+      {/* Final High-Impact CTA Banner (Cardless, Responsive) */}
+      <section className="py-20 sm:py-28 px-4 sm:px-6 bg-[#000000] border-t border-[#1F1F1F]/50 overflow-hidden relative">
+        <div className="max-w-4xl mx-auto text-center relative space-y-6">
+          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
             Ready to move money <span className="text-[#FF6B00]">without borders</span>?
           </h2>
-          <p className="text-neutral-400 text-sm sm:text-base max-w-xl mx-auto relative z-10">
+          <p className="text-neutral-400 text-sm sm:text-base max-w-xl mx-auto">
             Join thousands of freelancers, businesses, and everyday users moving KES and USDT effortlessly on SwiftPay.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 relative z-10">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link
               href="/register"
               className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-[#FF6B00] to-[#FF8500] hover:brightness-110 text-white font-bold text-sm rounded-xl inline-flex items-center justify-center gap-2 shadow-lg shadow-[#FF6B00]/25 transition-all"
