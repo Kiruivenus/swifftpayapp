@@ -101,78 +101,59 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#000000] text-[#F3F4F6] flex flex-col lg:flex-row relative font-sans selection:bg-[#FF6B00]/30">
-            
-            {/* Split Left Column: Independent Scrollable Brand Panel */}
-            <aside className="hidden lg:flex lg:w-[44%] xl:w-[42%] lg:h-screen lg:overflow-y-auto custom-scrollbar bg-[#050505] p-12 xl:p-16 flex-col justify-between gap-12 border-r border-[#1A1A1A] relative shrink-0">
-                {/* Ambient lights */}
-                <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-[#FF6B00]/10 blur-3xl rounded-full pointer-events-none" />
-                <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#FF6B00]/5 blur-3xl rounded-full pointer-events-none" />
+        <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#000000] text-[#F3F4F6] flex flex-col relative font-sans selection:bg-[#FF6B00]/30">
 
-                {/* Branding Logo */}
-                <Link href="/" className="flex items-center gap-3 relative z-10 w-fit">
-                    <img src="/logo.png" alt="SwiftPay Logo" className="w-10 h-10 object-contain rounded-xl shadow-lg shadow-[#FF6B00]/15" />
-                    <span className="text-xl font-extrabold tracking-tight text-white">SwiftPay</span>
+            {/* Fixed Responsive Top Header */}
+            <header className="fixed top-0 left-0 right-0 h-16 px-5 sm:px-8 lg:px-10 bg-[#000000]/85 backdrop-blur-xl border-b border-[#1A1A1A] flex items-center justify-between z-50">
+                <Link href="/" className="flex items-center gap-2.5">
+                    <img src="/logo.png" alt="SwiftPay Logo" className="w-8 h-8 object-contain rounded-xl shadow-lg shadow-[#FF6B00]/15" />
+                    <span className="text-lg font-extrabold tracking-tight text-white">SwiftPay</span>
                 </Link>
-
-                {/* Promotional Value Text */}
-                <div className="space-y-6 max-w-md my-auto relative z-10">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF6B00]/10 border border-[#FF6B00]/25 text-[#FF7A00] text-[11px] font-bold tracking-wide">
-                        <Zap size={12} />
-                        <span>Instant Multi-Currency Wallet</span>
-                    </div>
-                    <h2 className="text-4xl xl:text-[42px] font-extrabold tracking-tight text-white leading-[1.12]">
-                        The fastest way to <span className="text-[#FF6B00]">move money</span> across Africa.
-                    </h2>
-                    <p className="text-neutral-400 text-sm xl:text-[15px] leading-relaxed font-normal">
-                        Send, receive, convert and spend KES, USD and USDT from one secure financial platform built for modern African businesses, creators, and remote teams.
-                    </p>
-                </div>
-
-                {/* Trust Indicators */}
-                <div className="space-y-3 border-t border-[#1A1A1A] pt-8 text-[11px] font-semibold text-neutral-500 uppercase tracking-widest relative z-10">
-                    <div className="flex items-center gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00]" />
-                        <span>Bank-Level Security</span>
-                    </div>
-                    <div className="flex items-center gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00]" />
-                        <span>Encrypted Authentication</span>
-                    </div>
-                    <div className="flex items-center gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00]" />
-                        <span>Instant Settlements</span>
-                    </div>
-                </div>
-            </aside>
-
-            {/* Split Right Column: Independent Scrollable Form Area (Cardless) */}
-            <main className="w-full lg:w-[56%] xl:w-[58%] min-h-screen lg:h-screen lg:overflow-y-auto custom-scrollbar flex flex-col bg-[#000000] relative">
-                
-                {/* Mobile Header */}
-                <header className="sticky top-0 flex lg:hidden items-center justify-between w-full h-16 px-5 bg-[#000000]/85 backdrop-blur-xl border-b border-[#1A1A1A] z-40 shrink-0">
-                    <Link href="/" className="flex items-center gap-2.5">
-                        <img src="/logo.png" alt="SwiftPay Logo" className="w-8 h-8 object-contain rounded-xl" />
-                        <span className="text-lg font-extrabold tracking-tight text-white">SwiftPay</span>
-                    </Link>
-                    <Link href="/register" className="text-xs font-bold text-[#FF7A00] hover:text-orange-400 bg-[#121212] px-3.5 py-2 rounded-xl border border-[#222222] transition-colors">
+                <div className="flex items-center gap-3">
+                    <span className="hidden sm:inline text-xs text-neutral-500 font-medium">Don&apos;t have an account?</span>
+                    <Link href="/register" className="text-xs font-bold text-[#FF7A00] hover:text-orange-400 transition-colors bg-[#111113] px-3.5 sm:px-4 py-2 rounded-xl border border-[#222222] hover:border-[#FF6B00]/40">
                         Create Account
                     </Link>
-                </header>
-
-                {/* Desktop Top Bar */}
-                <div className="hidden lg:flex justify-end items-center px-10 pt-8 shrink-0">
-                    <div className="flex items-center gap-3">
-                        <span className="text-xs text-neutral-500 font-medium">Don&apos;t have an account?</span>
-                        <Link href="/register" className="text-xs font-bold text-[#FF7A00] hover:text-orange-400 transition-colors bg-[#0E0E10] px-4 py-2 rounded-xl border border-[#222222] hover:border-[#FF6B00]/40">
-                            Create Account
-                        </Link>
-                    </div>
                 </div>
+            </header>
 
-                {/* Cardless Centered Form */}
-                <div className="flex-1 flex items-center justify-center px-5 sm:px-8 py-10 lg:py-12">
-                    <div className="w-full max-w-[420px] space-y-7">
+            {/* 60 / 40 Split Body Below Fixed Header */}
+            <div className="pt-16 flex-1 flex flex-col lg:flex-row lg:h-[calc(100vh-4rem)] lg:overflow-hidden">
+
+                {/* Left Brand Panel: 60% width on desktop, scrolls independently */}
+                <aside className="hidden lg:flex lg:w-[60%] lg:h-full lg:overflow-y-auto custom-scrollbar bg-[#050505] p-12 xl:p-20 flex-col justify-between gap-12 border-r border-[#1A1A1A] relative shrink-0">
+                    <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-[#FF6B00]/10 blur-3xl rounded-full pointer-events-none" />
+                    <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#FF6B00]/5 blur-3xl rounded-full pointer-events-none" />
+
+                    <div className="space-y-6 max-w-xl my-auto relative z-10">
+                        <h2 className="text-4xl xl:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+                            The fastest way to <span className="text-[#FF6B00]">move money</span> across Africa.
+                        </h2>
+                        <p className="text-neutral-400 text-sm xl:text-base leading-relaxed font-normal max-w-lg">
+                            Send, receive, convert and spend KES, USD and USDT from one secure financial platform built for modern African businesses, creators, and remote teams.
+                        </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[#1A1A1A] pt-8 text-[11px] font-semibold text-neutral-500 uppercase tracking-widest relative z-10">
+                        <div className="flex items-center gap-2.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00]" />
+                            <span>Bank-Level Security</span>
+                        </div>
+                        <div className="flex items-center gap-2.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00]" />
+                            <span>Encrypted Authentication</span>
+                        </div>
+                        <div className="flex items-center gap-2.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00]" />
+                            <span>Instant Settlements</span>
+                        </div>
+                    </div>
+                </aside>
+
+                {/* Right Form Panel: 40% width on desktop, full width on mobile, scrolls independently */}
+                <main className="w-full lg:w-[40%] flex-1 lg:h-full lg:overflow-y-auto custom-scrollbar flex flex-col bg-[#000000] relative">
+                    <div className="flex-1 flex items-center justify-center px-5 sm:px-8 lg:px-10 py-10 lg:py-12">
+                        <div className="w-full max-w-[400px] space-y-7">
                         
                         {/* Heading */}
                         <div className="space-y-2 text-center lg:text-left">
@@ -305,6 +286,7 @@ export default function LoginPage() {
                     SwiftPay Security Protocol v1.2
                 </div>
             </main>
+            </div>
         </div>
     );
 }
