@@ -43,10 +43,6 @@ export default function LandingPage() {
           
           {/* Left Side: Copywriting */}
           <div className="lg:col-span-6 space-y-6 text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FF6B00]/10 border border-[#FF6B00]/20 rounded-full text-[11px] font-bold uppercase tracking-widest text-[#FF6B00] animate-pulse">
-              <span className="w-1.5 h-1.5 bg-[#FF6B00] rounded-full" /> Trusted by African Businesses
-            </div>
-
             <h1 className="text-4xl sm:text-5xl md:text-[54px] font-black tracking-tight leading-[1.05] text-white">
               The fastest way to move money <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-[#FF6B00]">across Africa.</span>
             </h1>
@@ -424,9 +420,6 @@ export default function LandingPage() {
             <div className="absolute top-0 right-0 w-80 h-80 bg-[radial-gradient(circle_at_center,rgba(255,107,0,0.05)_0%,transparent_70%)] pointer-events-none rounded-full" />
             
             <div className="flex-1 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-[10px] font-black uppercase tracking-wider text-emerald-400">
-                <Lock size={12} /> SECURE CRYPTOGRAPHIC PROTOCOL
-              </div>
               <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight">
                 Bank-level infrastructure, customized for African fintech.
               </h3>
@@ -534,7 +527,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Transparent Comparison Section */}
+      {/* Transparent Comparison Section (Cardless, Responsive) */}
       <section className="py-20 sm:py-28 px-4 sm:px-6 bg-[#000000] border-t border-[#1F1F1F]/50 overflow-hidden relative">
         <div className="max-w-5xl mx-auto space-y-12">
           <div className="text-center space-y-3">
@@ -545,81 +538,75 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="bg-[#0A0A0A] border border-[#1F1F1F] rounded-3xl overflow-hidden">
-            <div className="grid grid-cols-3 px-5 sm:px-8 py-4 border-b border-[#1F1F1F] text-[11px] font-black uppercase tracking-widest text-neutral-500">
-              <span>Feature</span>
-              <span className="text-[#FF7A00]">SwiftPay</span>
-              <span>Traditional Banks</span>
-            </div>
-            {[
-              { label: 'Settlement Speed', swift: 'Instant (< 10 sec)', bank: '2–5 business days' },
-              { label: 'Internal Transfers', swift: '0% Free', bank: 'Up to 3.5% fee' },
-              { label: 'FX Conversion Rates', swift: 'Live Mid-Market', bank: '4%–7% hidden markup' },
-              { label: 'M-Pesa Deposits', swift: 'Instant STK Push', bank: 'Manual / Delayed' },
-              { label: 'Monthly Account Fee', swift: '$0 Forever', bank: '$5–$25 / month' },
-              { label: 'Availability', swift: '24/7 including weekends', bank: 'Business hours only' },
-            ].map((row, idx) => (
-              <div
-                key={row.label}
-                className={`grid grid-cols-3 px-5 sm:px-8 py-4 text-xs sm:text-sm items-center ${
-                  idx !== 0 ? 'border-t border-[#1A1A1A]' : ''
-                }`}
-              >
-                <span className="font-semibold text-neutral-300">{row.label}</span>
-                <span className="font-bold text-white flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-[#FF7A00] shrink-0 hidden sm:inline" />
-                  {row.swift}
-                </span>
-                <span className="text-neutral-500">{row.bank}</span>
+          <div className="w-full overflow-x-auto">
+            <div className="min-w-[320px]">
+              <div className="grid grid-cols-3 gap-3 sm:gap-6 px-2 sm:px-4 pb-4 border-b border-[#1F1F1F] text-[10px] sm:text-xs font-black uppercase tracking-widest text-neutral-500">
+                <span>Feature</span>
+                <span className="text-[#FF7A00]">SwiftPay</span>
+                <span>Traditional Banks</span>
               </div>
-            ))}
+              {[
+                { label: 'Settlement Speed', swift: 'Instant (< 10 sec)', bank: '2–5 business days' },
+                { label: 'Internal Transfers', swift: '0% Free', bank: 'Up to 3.5% fee' },
+                { label: 'FX Conversion Rates', swift: 'Live Mid-Market', bank: '4%–7% hidden markup' },
+                { label: 'M-Pesa Deposits', swift: 'Instant STK Push', bank: 'Manual / Delayed' },
+                { label: 'Monthly Account Fee', swift: '$0 Forever', bank: '$5–$25 / month' },
+                { label: 'Availability', swift: '24/7 including weekends', bank: 'Business hours only' },
+              ].map((row) => (
+                <div
+                  key={row.label}
+                  className="grid grid-cols-3 gap-3 sm:gap-6 px-2 sm:px-4 py-4 sm:py-5 border-b border-[#1A1A1A] text-xs sm:text-sm items-center"
+                >
+                  <span className="font-semibold text-neutral-300">{row.label}</span>
+                  <span className="font-bold text-white flex items-center gap-2">
+                    <CheckCircle2 size={15} className="text-[#FF7A00] shrink-0 hidden sm:inline" />
+                    <span>{row.swift}</span>
+                  </span>
+                  <span className="text-neutral-500">{row.bank}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Invite & Earn Referral Highlight Section */}
+      {/* Invite & Earn Referral Highlight Section (Cardless, Responsive) */}
       <section className="py-20 sm:py-28 px-4 sm:px-6 bg-[#000000] border-t border-[#1F1F1F]/50 overflow-hidden relative">
-        <div className="max-w-6xl mx-auto bg-gradient-to-br from-[#0F0F11] via-[#0A0A0A] to-[#140B04] border border-[#FF6B00]/25 rounded-3xl p-8 sm:p-12 relative overflow-hidden">
-          <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#FF6B00]/15 blur-3xl rounded-full pointer-events-none" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
-            <div className="lg:col-span-7 space-y-5 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF6B00]/15 border border-[#FF6B00]/30 text-[#FF7A00] text-[11px] font-bold uppercase tracking-wider">
-                <Gift size={13} />
-                <span>Invite & Earn Program</span>
-              </div>
-              <h3 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
-                Share SwiftPay and earn instant cash rewards.
-              </h3>
-              <p className="text-neutral-400 text-sm sm:text-base leading-relaxed max-w-xl">
-                Every friend who signs up with your referral code and completes their first qualifying transaction unlocks an automatic reward credited straight to your wallet.
-              </p>
-              <div className="pt-2 flex flex-wrap gap-3">
-                <Link
-                  href="/register"
-                  className="px-6 py-3.5 bg-gradient-to-r from-[#FF6B00] to-[#FF8500] hover:brightness-110 text-white font-bold text-sm rounded-xl inline-flex items-center gap-2 shadow-lg shadow-[#FF6B00]/20 transition-all"
-                >
-                  Get Your Referral Code <ArrowRight size={16} />
-                </Link>
-              </div>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center relative">
+          <div className="lg:col-span-7 space-y-5 text-left">
+            <h2 className="text-xs uppercase tracking-widest font-black text-[#FF6B00]">Invite & Earn</h2>
+            <h3 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+              Share SwiftPay and earn instant cash rewards.
+            </h3>
+            <p className="text-neutral-400 text-sm sm:text-base leading-relaxed max-w-xl">
+              Every friend who signs up with your referral code and completes their first qualifying transaction unlocks an automatic reward credited straight to your wallet.
+            </p>
+            <div className="pt-2 flex flex-wrap gap-3">
+              <Link
+                href="/register"
+                className="w-full sm:w-auto px-6 py-3.5 bg-gradient-to-r from-[#FF6B00] to-[#FF8500] hover:brightness-110 text-white font-bold text-sm rounded-xl inline-flex items-center justify-center gap-2 shadow-lg shadow-[#FF6B00]/20 transition-all"
+              >
+                Get Your Referral Code <ArrowRight size={16} />
+              </Link>
             </div>
+          </div>
 
-            <div className="lg:col-span-5 space-y-3 text-left">
-              {[
-                { step: '01', title: 'Share your invite code', desc: 'Copy your unique code or invite link from the SwiftPay app.' },
-                { step: '02', title: 'Friend registers & transacts', desc: 'They verify their email and complete a qualifying deposit or transfer.' },
-                { step: '03', title: 'Reward credited automatically', desc: 'Your bonus lands directly in your default KES or USDT balance.' },
-              ].map((s) => (
-                <div key={s.step} className="flex items-start gap-4 p-4 rounded-2xl bg-[#000000]/80 border border-[#1F1F1F]">
-                  <span className="text-xs font-mono font-black text-[#FF7A00] bg-[#FF6B00]/10 border border-[#FF6B00]/25 px-2.5 py-1 rounded-lg shrink-0">
-                    {s.step}
-                  </span>
-                  <div>
-                    <p className="text-sm font-bold text-white">{s.title}</p>
-                    <p className="text-xs text-neutral-400 mt-0.5 leading-relaxed">{s.desc}</p>
-                  </div>
+          <div className="lg:col-span-5 divide-y divide-[#1A1A1A] text-left">
+            {[
+              { step: '01', title: 'Share your invite code', desc: 'Copy your unique code or invite link from the SwiftPay app.' },
+              { step: '02', title: 'Friend registers & transacts', desc: 'They verify their email and complete a qualifying deposit or transfer.' },
+              { step: '03', title: 'Reward credited automatically', desc: 'Your bonus lands directly in your default KES or USDT balance.' },
+            ].map((s) => (
+              <div key={s.step} className="flex items-start gap-4 py-5 first:pt-0 last:pb-0">
+                <span className="text-xs font-mono font-black text-[#FF7A00] pt-0.5 shrink-0">
+                  {s.step}
+                </span>
+                <div>
+                  <p className="text-sm sm:text-base font-bold text-white">{s.title}</p>
+                  <p className="text-xs sm:text-sm text-neutral-400 mt-1 leading-relaxed">{s.desc}</p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
