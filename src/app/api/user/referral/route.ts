@@ -31,6 +31,15 @@ export async function GET(req: NextRequest) {
 
         const settings = await (PlatformSettings as any).getSettings();
 
+        // Lazily evaluate any pending referrals so rewards are always up-to-date
+        const pendingReferrals = await Referral.find({ referrerId: user._id, status: 'PENDING' });
+        if (pendingReferrals.length > 0 && settings.referralEnabled) {
+            const { checkAndProcessReferral } = await import('@/lib/referralEngine');
+            for (const pending of pendingReferrals) {
+                await checkAndProcessReferral(pending.referredUserId.toString());
+            }
+        }
+
         // Get total referred count and completed earnings
         const referrals = await Referral.find({ referrerId: user._id })
             .populate('referredUserId', 'username email createdAt status')
@@ -62,8 +71,8 @@ export async function GET(req: NextRequest) {
             };
         });
 
-        // Construct invite link
-        const baseUrl = settings.callbackBaseUrl || 'https://swiftpay.ke';
+        // Construct invite link using configured base URL or live request origin
+        const baseUrl = (settings.callbackBaseUrl || req.nextUrl.origin || 'https://swifftpayapp.vercel.app').replace(/\/+$/, '');
         const inviteLink = `${baseUrl}/register?inviteCode=${user.referralCode}`;
 
         return NextResponse.json({

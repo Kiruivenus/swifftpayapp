@@ -947,24 +947,31 @@ export default function SettingsPage() {
                                     <div className="space-y-6 animate-in slide-in-from-top-3">
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                             <div className="space-y-2">
-                                                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5 font-mono">Min Reward Reward (USD)</label>
+                                                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5 font-mono">Min Reward (USD)</label>
                                                 <input
                                                     type="number"
+                                                    step="0.5"
+                                                    min="0"
                                                     value={referralMinRewardUsd}
                                                     onChange={(e) => setReferralMinRewardUsd(Number(e.target.value))}
                                                     className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
                                                 />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5 font-mono">Max Reward Reward (USD)</label>
+                                                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-0.5 font-mono">Max Reward (USD)</label>
                                                 <input
                                                     type="number"
+                                                    step="0.5"
+                                                    min="0"
                                                     value={referralMaxRewardUsd}
                                                     onChange={(e) => setReferralMaxRewardUsd(Number(e.target.value))}
                                                     className="w-full px-4 py-3 bg-[#000000] border border-[#1F1F1F] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-primary-orange font-bold font-mono"
                                                 />
                                             </div>
                                         </div>
+                                        <p className="text-[11px] text-slate-400">
+                                            Tip: Set Min and Max to the same amount for a fixed reward. Rewards are credited automatically when a referred user fulfills either requirement below.
+                                        </p>
 
                                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                             <div className="space-y-2">

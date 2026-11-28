@@ -84,46 +84,63 @@ export async function GET(req: NextRequest) {
             };
         });
 
-        // Map pairs with rates, fees, and limits
-        const mappedPairs = pairs.map(pair => {
-            const from = pair.fromCurrency.toUpperCase();
-            const to = pair.toCurrency.toUpperCase();
+        // Map pairs with active rates, fees, and limits (only include pairs that actually have a valid active rate)
+        const enabledCodes = new Set(mappedCurrencies.map(c => c.code));
+        const mappedPairs = pairs
+            .map(pair => {
+                const from = pair.fromCurrency.toUpperCase();
+                const to = pair.toCurrency.toUpperCase();
 
-            // Find matching rate
-            const rateObj = rates.find(r => r.fromCurrency === from && r.toCurrency === to);
-            const rate = rateObj ? rateObj.rate : 1.0;
-            const changePercentage = rateObj ? rateObj.changePercentage : 0.0;
+                if (!enabledCodes.has(from) || !enabledCodes.has(to)) return null;
 
-            // Find matching fee
-            const feeObj = fees.find(f => f.fromCurrency === from && f.toCurrency === to);
-            const feePercent = feeObj ? feeObj.exchangeFeePercent : 0.0;
-            const feeFlat = feeObj ? feeObj.exchangeFeeFlat : 0.0;
-            const networkFee = feeObj ? feeObj.networkFee : 0.0;
+                // Find matching active rate
+                const rateObj = rates.find(r => r.fromCurrency.toUpperCase() === from && r.toCurrency.toUpperCase() === to);
+                if (!rateObj || !rateObj.rate || rateObj.rate <= 0) return null;
 
-            // Find matching limits
-            const limitObj = limits.find(l => l.currency === from);
-            const minLimit = limitObj ? limitObj.minLimit : 0.0;
-            const maxLimit = limitObj ? limitObj.maxLimit : 1000000.0;
-            const dailyLimit = limitObj ? limitObj.dailyLimit : 5000000.0;
+                const rate = rateObj.rate;
+                const changePercentage = rateObj.changePercentage || 0.0;
 
-            return {
-                id: pair._id,
-                fromCurrency: from,
-                toCurrency: to,
-                rate,
-                changePercentage,
-                exchangeFeePercent: feePercent,
-                exchangeFeeFlat: feeFlat,
-                networkFee,
-                minLimit,
-                maxLimit,
-                dailyLimit
-            };
+                // Find matching fee
+                const feeObj = fees.find(f => f.fromCurrency.toUpperCase() === from && f.toCurrency.toUpperCase() === to);
+                const feePercent = feeObj ? feeObj.exchangeFeePercent : 0.0;
+                const feeFlat = feeObj ? feeObj.exchangeFeeFlat : 0.0;
+                const networkFee = feeObj ? feeObj.networkFee : 0.0;
+
+                // Find matching limits
+                const limitObj = limits.find(l => l.currency.toUpperCase() === from);
+                const minLimit = limitObj ? limitObj.minLimit : 0.0;
+                const maxLimit = limitObj ? limitObj.maxLimit : 1000000.0;
+                const dailyLimit = limitObj ? limitObj.dailyLimit : 5000000.0;
+
+                return {
+                    id: pair._id,
+                    fromCurrency: from,
+                    toCurrency: to,
+                    rate,
+                    changePercentage,
+                    exchangeFeePercent: feePercent,
+                    exchangeFeeFlat: feeFlat,
+                    networkFee,
+                    minLimit,
+                    maxLimit,
+                    dailyLimit
+                };
+            })
+            .filter(Boolean);
+
+        // Only return currencies that belong to at least one active swap pair
+        const activePairCodes = new Set<string>();
+        mappedPairs.forEach((p: any) => {
+            activePairCodes.add(p.fromCurrency);
+            activePairCodes.add(p.toCurrency);
         });
+        const filteredCurrencies = activePairCodes.size > 0
+            ? mappedCurrencies.filter(c => activePairCodes.has(c.code))
+            : mappedCurrencies;
 
         return NextResponse.json({
             success: true,
-            currencies: mappedCurrencies,
+            currencies: filteredCurrencies,
             pairs: mappedPairs
         });
 

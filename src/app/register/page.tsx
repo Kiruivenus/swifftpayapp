@@ -28,6 +28,7 @@ export default function RegisterPage() {
         phone: '',
         password: '',
         confirmPassword: '',
+        inviteCode: '',
     });
     const [countries, setCountries] = useState<any[]>([]);
     const [searchQuery, setSearchQuery] = useState('');
@@ -40,6 +41,13 @@ export default function RegisterPage() {
     const router = useRouter();
 
     useEffect(() => {
+        if (typeof window !== 'undefined') {
+            const params = new URLSearchParams(window.location.search);
+            const codeFromUrl = params.get('inviteCode') || params.get('ref');
+            if (codeFromUrl) {
+                setFormData(prev => ({ ...prev, inviteCode: codeFromUrl.trim().toUpperCase() }));
+            }
+        }
         const fetchCountries = async () => {
             try {
                 const res = await fetch('/api/public/regions');
@@ -110,7 +118,8 @@ export default function RegisterPage() {
                         phone: formData.phone,
                         password: formData.password,
                         countryCode: formData.countryCode,
-                        currency: formData.currency
+                        currency: formData.currency,
+                        inviteCode: formData.inviteCode.trim() || undefined
                     }),
                 });
 
@@ -459,6 +468,17 @@ export default function RegisterPage() {
                                                 {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                                             </button>
                                         </div>
+                                    </div>
+
+                                    <div className="space-y-1">
+                                        <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest pl-1">Invitation Code (Optional)</label>
+                                        <input
+                                            type="text"
+                                            placeholder="Enter referral code"
+                                            value={formData.inviteCode}
+                                            onChange={(e) => setFormData({ ...formData, inviteCode: e.target.value.toUpperCase() })}
+                                            className="w-full px-4 py-3.5 bg-[#000000] border border-[#1F1F1F] focus:border-[#FF6B00] rounded-xl text-white placeholder:text-slate-600 focus:outline-none transition-all font-mono font-bold tracking-wider text-sm"
+                                        />
                                     </div>
 
                                     <div className="flex items-start gap-3 p-3 bg-[#000000] border border-[#1F1F1F] rounded-xl">
